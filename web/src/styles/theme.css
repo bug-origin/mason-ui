@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Mason UI (石匠 UI) — Tailwind CSS v4 @theme Design Token Bridge
+   Maps every calibrated --mason-* CSS variable into native Tailwind v4 tokens
+   so both Mason UI components and consumer business UI share one unified system.
+   All values are `inline` references to var(--mason-*), so Basalt Dark,
+   Limestone Light, scoped MasonSurfaceProvider, and custom registered stones
+   automatically propagate to every Tailwind utility (`bg-mason-*`, `text-mason-*`,
+   `border-mason-*`, `rounded-mason-*`, `h-mason-*`, `font-mason-*`).
+   ========================================================================== */
+
+@theme inline {
+  /* --- Surface & Structural Colors --- */
+  --color-mason-canvas: var(--mason-canvas);
+  --color-mason-sheet: var(--mason-sheet);
+  --color-mason-sheet-header: var(--mason-sheet-header);
+  --color-mason-well: var(--mason-well);
+  --color-mason-well-soft: var(--mason-well-soft);
+  --color-mason-well-focus: var(--mason-well-focus);
+  --color-mason-inspector: var(--mason-inspector);
+  --color-mason-subtle: var(--mason-subtle);
+  --color-mason-hover: var(--mason-hover-bg);
+  --color-mason-backdrop: var(--mason-backdrop-bg);
+  --color-mason-statusbar: var(--mason-statusbar-bg);
+
+  /* --- Rail & Sidebar Colors --- */
+  --color-mason-rail: var(--mason-rail-solid);
+  --color-mason-rail-elevated: var(--mason-rail-elevated);
+  --color-mason-rail-active: var(--mason-rail-active);
+  --color-mason-rail-border: var(--mason-rail-border);
+  --color-mason-rail-ink: var(--mason-rail-ink);
+  --color-mason-rail-muted: var(--mason-rail-muted);
+
+  /* --- Typography & Ink Colors --- */
+  --color-mason-ink: var(--mason-ink);
+  --color-mason-body: var(--mason-body);
+  --color-mason-muted: var(--mason-muted);
+  --color-mason-placeholder: var(--mason-placeholder);
+  --color-mason-link: var(--mason-link);
+  --color-mason-cta-ink: var(--mason-cta-ink);
+  --color-mason-slab-ink: var(--mason-slab-ink);
+  --color-mason-slab-muted: var(--mason-slab-muted);
+
+  /* --- Borders, Dividers & Focus --- */
+  --color-mason-border: var(--mason-border);
+  --color-mason-border-strong: var(--mason-border-strong);
+  --color-mason-divider: var(--mason-divider);
+  --color-mason-seam: var(--mason-sheet-seam, var(--mason-divider));
+  --color-mason-focus: var(--mason-focus-ring);
+
+  /* --- Semantic Mineral Accents --- */
+  --color-mason-emerald: var(--mason-emerald);
+  --color-mason-emerald-bg: var(--mason-emerald-bg);
+  --color-mason-emerald-border: var(--mason-emerald-border);
+  --color-mason-beacon: var(--mason-emerald-beacon);
+
+  --color-mason-amber: var(--mason-amber);
+  --color-mason-amber-bg: var(--mason-amber-bg);
+  --color-mason-amber-border: var(--mason-amber-border);
+
+  --color-mason-lavender: var(--mason-lavender);
+  --color-mason-lavender-bg: var(--mason-lavender-bg);
+  --color-mason-lavender-border: var(--mason-lavender-border);
+
+  --color-mason-rose: var(--mason-rose);
+  --color-mason-rose-bg: var(--mason-rose-bg);
+  --color-mason-rose-border: var(--mason-rose-border);
+
+  --color-mason-blue: var(--mason-blue);
+  --color-mason-blue-bg: var(--mason-blue-bg);
+  --color-mason-blue-border: var(--mason-blue-border);
+
+  /* --- Unified Concentric Radius Scale --- */
+  --radius-mason-xs: var(--mason-radius-xs);
+  --radius-mason-sm: var(--mason-radius-sm);
+  --radius-mason-md: var(--mason-radius-md);
+  --radius-mason-lg: var(--mason-radius-lg);
+  --radius-mason-panel: var(--mason-radius-panel);
+
+  /* --- Unified Control Height & Horizontal Rhythm --- */
+  --spacing-mason-sm: var(--mason-h-sm);
+  --spacing-mason-md: var(--mason-h-md);
+  --spacing-mason-lg: var(--mason-h-lg);
+  --spacing-mason-control: var(--mason-control-h);
+  --spacing-mason-px-sm: var(--mason-px-sm);
+  --spacing-mason-px-md: var(--mason-px-md);
+  --spacing-mason-px-lg: var(--mason-px-lg);
+
+  /* --- Typography Scale & Families --- */
+  --font-mason-display: var(--mason-font-display);
+  --font-mason-sans: var(--mason-font-sans);
+  --font-mason-mono: var(--mason-font-mono);
+  --text-mason-sm: var(--mason-fs-sm);
+  --text-mason-md: var(--mason-fs-md);
+  --text-mason-lg: var(--mason-fs-lg);
+
+  /* --- Motion Easing Curves --- */
+  --ease-mason-out: var(--mason-ease-out);
+  --ease-mason-depth: var(--mason-ease-depth);
+  --ease-mason-panel: var(--mason-ease-panel);
+}

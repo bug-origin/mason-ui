@@ -11,7 +11,7 @@ import {
 } from 'react';
 import { AnimatePresence, motion, type PanInfo } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react';
-import { assignRef, useCarvedPointerLightRef, useMasonMessages } from '../core';
+import { assignRef, cn, useCarvedPointerLightRef, useMasonMessages } from '../core';
 import { masonSpringStone, masonToast, useReducedMotionPreference } from '../motion';
 
 export type MasonToastTone = 'neutral' | 'emerald' | 'amber' | 'rose';
@@ -239,19 +239,28 @@ const ToastCard = forwardRef<
       animate="animate"
       exit="exit"
       transition={{ layout: masonSpringStone }}
-      className={`mason-toast mason-toast--${item.tone}`}
+      className={cn(
+        'mason-toast pointer-events-auto flex items-start gap-2.5 px-3 py-[11px] rounded-[13px] mason-sheet text-mason-ink touch-pan-y cursor-grab active:cursor-grabbing',
+        `mason-toast--${item.tone}`,
+      )}
     >
-      <span className="mason-toast-icon" aria-hidden="true">
+      <span className="mason-toast-icon mt-px shrink-0" aria-hidden="true">
         <Icon size={15} />
       </span>
-      <div className="mason-toast-content">
-        <strong className="mason-toast-title">{item.title}</strong>
-        {item.description && <p className="mason-toast-desc">{item.description}</p>}
+      <div className="mason-toast-content flex-1 min-w-0">
+        <strong className="mason-toast-title block text-[12.5px] font-semibold text-mason-ink leading-[1.35]">
+          {item.title}
+        </strong>
+        {item.description && (
+          <p className="mason-toast-desc mt-[3px] mb-0 text-[11.5px] text-mason-muted leading-[1.45]">
+            {item.description}
+          </p>
+        )}
       </div>
       {item.action && (
         <button
           type="button"
-          className="mason-toast-action"
+          className="mason-toast-action self-center h-[25px] px-[9px] rounded-[6px] border border-mason-border-strong bg-mason-well text-mason-ink text-[11px] font-semibold cursor-pointer"
           onClick={() => {
             item.action?.onClick();
             onDismiss(item.id);
@@ -262,7 +271,7 @@ const ToastCard = forwardRef<
       )}
       <button
         type="button"
-        className="mason-toast-close"
+        className="mason-toast-close inline-grid place-items-center size-[22px] border-0 rounded-[6px] bg-transparent text-mason-muted cursor-pointer"
         aria-label={messages.toastClose}
         onClick={() => onDismiss(item.id)}
       >
@@ -301,7 +310,14 @@ export const MasonToaster = forwardRef<HTMLDivElement, MasonToasterProps>(functi
     <div
       ref={ref}
       data-slot="toaster"
-      className={`mason-toaster mason-toaster--${position} ${className}`.trim()}
+      className={cn(
+        'mason-toaster fixed z-[110] flex flex-col gap-2 w-[min(360px,calc(100vw-28px))] pointer-events-none',
+        position === 'bottom-right' && 'mason-toaster--bottom-right right-[18px] bottom-[18px]',
+        position === 'bottom-center' &&
+          'mason-toaster--bottom-center left-1/2 bottom-[18px] -translate-x-1/2',
+        position === 'top-right' && 'mason-toaster--top-right right-[18px] top-[18px]',
+        className,
+      )}
       aria-live="polite"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

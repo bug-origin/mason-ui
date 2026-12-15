@@ -31,18 +31,35 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
       orientation={orientation}
       data-slot="radio-group"
       className={cn(
-        'mason-radio-group',
+        'mason-radio-group flex flex-col gap-2.5',
         `mason-radio-group--${orientation}`,
         classNames?.root,
         className,
       )}
     >
       {label && (
-        <AriaLabel data-slot="label" className={slotClass('mason-label', classNames, 'label')}>
+        <AriaLabel
+          data-slot="label"
+          className={slotClass(
+            'mason-label text-[12px] font-semibold text-mason-ink tracking-[-0.01em]',
+            classNames,
+            'label',
+          )}
+        >
           {label}
         </AriaLabel>
       )}
-      <div data-slot="items" className={slotClass('mason-radio-items', classNames, 'items')}>
+      <div
+        data-slot="items"
+        className={slotClass(
+          cn(
+            'mason-radio-items flex',
+            orientation === 'vertical' ? 'flex-col gap-2.5' : 'flex-wrap gap-[18px]',
+          ),
+          classNames,
+          'items',
+        )}
+      >
         {children}
       </div>
     </AriaRadioGroup>
@@ -73,7 +90,11 @@ export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
       {...props}
       ref={mergeRefs(rootRef, ref)}
       data-slot="radio"
-      className={cn('mason-radio', classNames?.root, className)}
+      className={cn(
+        'mason-radio relative inline-flex items-center gap-[9px] cursor-pointer select-none text-[13.5px] text-mason-ink',
+        classNames?.root,
+        className,
+      )}
     >
       {({ isSelected, isPressed, isHovered, isDisabled }) => (
         <>
@@ -81,7 +102,11 @@ export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
             ref={ringLightRef}
             data-slot="ring"
             data-mason-depth="carved"
-            className={slotClass('mason-radio-ring', classNames, 'ring')}
+            className={slotClass(
+              'mason-radio-ring inline-grid place-items-center size-5 rounded-full shrink-0 pointer-events-none',
+              classNames,
+              'ring',
+            )}
             aria-hidden="true"
             animate={{
               transform: isDisabled
@@ -96,7 +121,7 @@ export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
           >
             <motion.span
               data-slot="jewel"
-              className={slotClass('mason-radio-jewel', classNames, 'jewel')}
+              className={slotClass('mason-radio-jewel size-[9.5px] rounded-full', classNames, 'jewel')}
               initial={false}
               animate={
                 isSelected
@@ -107,7 +132,10 @@ export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
             />
           </motion.span>
           {children && (
-            <span data-slot="label" className={slotClass('mason-radio-label', classNames, 'label')}>
+            <span
+              data-slot="label"
+              className={slotClass('mason-radio-label font-medium', classNames, 'label')}
+            >
               {children}
             </span>
           )}

@@ -68,10 +68,21 @@ export interface DialogProps {
   classNames?: SlotClassNames<DialogSlot>;
 }
 
+const DIALOG_SIZE_CLASS = {
+  sm: 'mason-dialog--sm w-[min(100%,380px)]',
+  md: 'mason-dialog--md w-[min(100%,460px)]',
+  wide: 'mason-dialog--wide w-[min(100%,620px)]',
+} as const;
+
 export const DialogHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
   function DialogHeader({ className, children, ...props }, ref) {
     return (
-      <div ref={ref} data-slot="header" className={cn('mason-dialog-header', className)} {...props}>
+      <div
+        ref={ref}
+        data-slot="header"
+        className={cn('mason-dialog-header px-6 pt-[22px] pb-3.5 shrink-0', className)}
+        {...props}
+      >
         {children}
       </div>
     );
@@ -81,7 +92,12 @@ export const DialogHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<
 export const DialogBody = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
   function DialogBody({ className, children, ...props }, ref) {
     return (
-      <div ref={ref} data-slot="body" className={cn('mason-dialog-body', className)} {...props}>
+      <div
+        ref={ref}
+        data-slot="body"
+        className={cn('mason-dialog-body px-6 pt-1.5 pb-6 overflow-y-auto flex-1 min-h-0', className)}
+        {...props}
+      >
         {children}
       </div>
     );
@@ -91,7 +107,15 @@ export const DialogBody = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'d
 export const DialogFooter = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
   function DialogFooter({ className, children, ...props }, ref) {
     return (
-      <div ref={ref} data-slot="footer" className={cn('mason-dialog-footer', className)} {...props}>
+      <div
+        ref={ref}
+        data-slot="footer"
+        className={cn(
+          'mason-dialog-footer px-6 py-3.5 mason-seam-t bg-[var(--mason-sheet-footer-bg,transparent)] flex items-center justify-end gap-2.5 shrink-0',
+          className,
+        )}
+        {...props}
+      >
         {children}
       </div>
     );
@@ -182,7 +206,7 @@ const DialogBase = forwardRef<HTMLElement, DialogProps>(function DialogBase(
       data-slot="dialog"
       data-mason-depth="float"
       className={cn(
-        'mason-dialog',
+        'mason-dialog relative flex flex-col max-h-[calc(100dvh-48px)] rounded-[20px] max-[560px]:rounded-[16px] mason-sheet text-mason-ink outline-none overflow-hidden [contain:layout_style]',
         wide && 'mason-dialog--wide',
         instant && 'mason-instant',
         classNames?.dialog,
@@ -190,17 +214,32 @@ const DialogBase = forwardRef<HTMLElement, DialogProps>(function DialogBase(
       )}
     >
       {(title || subtitle || showCloseButton) && (
-        <div data-slot="header" className={slotClass('mason-dialog-header', classNames, 'header')}>
+        <div
+          data-slot="header"
+          className={slotClass(
+            'mason-dialog-header px-6 pt-[22px] pb-3.5 shrink-0',
+            classNames,
+            'header',
+          )}
+        >
           <div
             data-slot="heading"
-            className={cn('mason-dialog-heading-row', classNames?.heading, headingClassName)}
+            className={cn(
+              'mason-dialog-heading-row flex items-start justify-between gap-4',
+              classNames?.heading,
+              headingClassName,
+            )}
           >
-            <div className="mason-dialog-title-group">
+            <div className="mason-dialog-title-group min-w-0 flex-1">
               {title && (
                 <AriaHeading
                   slot="title"
                   data-slot="title"
-                  className={slotClass('mason-dialog-title', classNames, 'title')}
+                  className={slotClass(
+                    'mason-dialog-title m-0 font-mason-display text-[15.5px] font-semibold tracking-[-0.02em] leading-[1.35] text-mason-ink',
+                    classNames,
+                    'title',
+                  )}
                 >
                   {title}
                 </AriaHeading>
@@ -208,7 +247,11 @@ const DialogBase = forwardRef<HTMLElement, DialogProps>(function DialogBase(
               {subtitle && (
                 <p
                   data-slot="subtitle"
-                  className={slotClass('mason-dialog-subtitle', classNames, 'subtitle')}
+                  className={slotClass(
+                    'mason-dialog-subtitle mt-[5px] mb-0 text-[12.5px] text-mason-muted leading-[1.55]',
+                    classNames,
+                    'subtitle',
+                  )}
                 >
                   {subtitle}
                 </p>
@@ -219,7 +262,11 @@ const DialogBase = forwardRef<HTMLElement, DialogProps>(function DialogBase(
                 size="sm"
                 label={resolvedCloseLabel}
                 onPress={onClose}
-                className={slotClass('mason-dialog-close', classNames, 'close')}
+                className={slotClass(
+                  'mason-dialog-close w-7 h-7 min-w-7 -mt-0.5 -me-1 p-0 rounded-[9px] shrink-0',
+                  classNames,
+                  'close',
+                )}
               >
                 <X size={14} strokeWidth={2} aria-hidden="true" />
               </IconButton>
@@ -229,20 +276,32 @@ const DialogBase = forwardRef<HTMLElement, DialogProps>(function DialogBase(
       )}
       <div
         data-slot="body"
-        className={cn('mason-dialog-body', classNames?.body, bodyClassName)}
+        className={cn(
+          'mason-dialog-body px-6 pt-1.5 pb-6 overflow-y-auto flex-1 min-h-0',
+          classNames?.body,
+          bodyClassName,
+        )}
       >
         {children}
       </div>
       {footer && (
         <div
           data-slot="footer"
-          className={slotClass('mason-dialog-footer', classNames, 'footer')}
+          className={slotClass(
+            'mason-dialog-footer px-6 py-3.5 mason-seam-t bg-[var(--mason-sheet-footer-bg,transparent)] flex items-center justify-end gap-2.5 shrink-0',
+            classNames,
+            'footer',
+          )}
         >
           {footer}
         </div>
       )}
     </AriaDialog>
   );
+
+  const backdropBase =
+    'mason-dialog-backdrop fixed inset-0 z-[90] grid place-items-center p-6 max-[560px]:p-3.5 bg-[var(--mason-backdrop-scrim,var(--mason-backdrop-bg))] backdrop-blur-[10px] backdrop-saturate-[1.1]';
+  const modalBase = 'mason-dialog-modal max-h-[calc(100dvh-48px)] flex flex-col';
 
   if (instant) {
     return (
@@ -256,7 +315,7 @@ const DialogBase = forwardRef<HTMLElement, DialogProps>(function DialogBase(
         {...surfaceAttrs}
         data-slot="backdrop"
         className={cn(
-          'mason-dialog-backdrop',
+          backdropBase,
           'mason-instant',
           classNames?.backdrop,
           backdropClassName,
@@ -265,8 +324,8 @@ const DialogBase = forwardRef<HTMLElement, DialogProps>(function DialogBase(
         <AriaModal
           data-slot="modal"
           className={cn(
-            'mason-dialog-modal',
-            `mason-dialog--${resolvedSize}`,
+            modalBase,
+            DIALOG_SIZE_CLASS[resolvedSize],
             'mason-instant',
             classNames?.modal,
           )}
@@ -290,7 +349,7 @@ const DialogBase = forwardRef<HTMLElement, DialogProps>(function DialogBase(
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
           {...surfaceAttrs}
           data-slot="backdrop"
-          className={cn('mason-dialog-backdrop', classNames?.backdrop, backdropClassName)}
+          className={cn(backdropBase, classNames?.backdrop, backdropClassName)}
           variants={masonBackdrop}
           initial="initial"
           animate="animate"
@@ -299,8 +358,8 @@ const DialogBase = forwardRef<HTMLElement, DialogProps>(function DialogBase(
           <MotionModal
             data-slot="modal"
             className={cn(
-              'mason-dialog-modal',
-              `mason-dialog--${resolvedSize}`,
+              modalBase,
+              DIALOG_SIZE_CLASS[resolvedSize],
               classNames?.modal,
             )}
             variants={masonModal}

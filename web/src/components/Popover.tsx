@@ -67,13 +67,17 @@ export const Popover = forwardRef<HTMLElement, PopoverProps>(function Popover(
         isKeyboardDismissDisabled={isKeyboardDismissDisabled}
         stone={stone}
         className={cn(classNames?.popover, className)}
-        motionClassName="mason-popover-motion"
+        motionClassName="mason-popover-motion w-full"
       >
         <AriaDialog
           ref={ref}
           aria-label={title ? undefined : ariaLabel}
           data-slot="dialog"
-          className={cn('mason-popover-dialog', classNames?.dialog, dialogClassName)}
+          className={cn(
+            'mason-popover-dialog px-[18px] py-4 outline-none',
+            classNames?.dialog,
+            dialogClassName,
+          )}
         >
           {({ close }) => (
             <>
@@ -81,7 +85,11 @@ export const Popover = forwardRef<HTMLElement, PopoverProps>(function Popover(
                 <AriaHeading
                   slot="title"
                   data-slot="title"
-                  className={slotClass('mason-popover-title', classNames, 'title')}
+                  className={slotClass(
+                    'mason-popover-title mt-0 mb-1.5 text-[13.5px] font-semibold tracking-[-0.015em] text-mason-ink',
+                    classNames,
+                    'title',
+                  )}
                 >
                   {title}
                 </AriaHeading>

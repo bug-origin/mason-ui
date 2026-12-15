@@ -57,7 +57,12 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         ref={ref}
         data-slot="tabs"
         data-variant={variant}
-        className={cn('mason-tabs', `mason-tabs--${variant}`, classNames?.root, className)}
+        className={cn(
+          'mason-tabs flex flex-col gap-3',
+          `mason-tabs--${variant}`,
+          classNames?.root,
+          className,
+        )}
       >
         {children}
       </AriaTabs>
@@ -85,7 +90,14 @@ function TabListInner<T extends object>(
       ref={mergeRefs(listLightRef, ref)}
       data-slot="list"
       data-mason-depth={variant === 'pill' ? 'carved' : 'flush'}
-      className={cn('mason-tab-list', classNames?.list, className)}
+      className={cn(
+        'mason-tab-list',
+        variant === 'pill'
+          ? 'inline-flex items-center gap-[3px] h-mason-control p-[3px] rounded-mason-md mason-carved w-fit'
+          : 'flex items-center gap-1 border-b border-mason-border',
+        classNames?.list,
+        className,
+      )}
     />
   );
 }
@@ -109,7 +121,14 @@ export const Tab = forwardRef<HTMLDivElement, TabProps>(function Tab(
       {...props}
       ref={ref}
       data-slot="tab"
-      className={cn('mason-tab', classNames?.tab, className)}
+      className={cn(
+        'mason-tab relative inline-flex items-center justify-center cursor-pointer outline-none',
+        variant === 'pill'
+          ? 'h-full px-3 rounded-[calc(var(--mason-radius-md)-3px)] text-mason-sm'
+          : 'px-3 py-2 text-[12.5px] -mb-px',
+        classNames?.tab,
+        className,
+      )}
     >
       {({ isSelected }) => (
         <>
@@ -119,15 +138,21 @@ export const Tab = forwardRef<HTMLDivElement, TabProps>(function Tab(
               data-slot="indicator"
               className={cn(
                 variant === 'pill'
-                  ? 'mason-tab-pill-indicator'
-                  : 'mason-tab-underline-indicator',
+                  ? 'mason-tab-pill-indicator absolute inset-0 rounded-[inherit] mason-extruded-pill z-0'
+                  : 'mason-tab-underline-indicator absolute left-1.5 right-1.5 bottom-0 h-0.5 rounded-[2px] bg-[var(--mason-selection-border)] z-0',
                 classNames?.indicator,
               )}
               transition={variant === 'pill' ? masonSpringPill : masonSpringIndicator}
               aria-hidden="true"
             />
           )}
-          <span data-slot="label" className={cn('mason-tab-label', classNames?.label)}>
+          <span
+            data-slot="label"
+            className={cn(
+              'mason-tab-label relative z-[1] inline-flex items-center gap-1.5',
+              classNames?.label,
+            )}
+          >
             {children}
           </span>
         </>
@@ -150,7 +175,7 @@ export const TabPanel = forwardRef<HTMLDivElement, TabPanelProps>(function TabPa
       {...props}
       ref={ref}
       data-slot="panel"
-      className={cn('mason-tab-panel', classNames?.panel, className)}
+      className={cn('mason-tab-panel outline-none', classNames?.panel, className)}
     />
   );
 });

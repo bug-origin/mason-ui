@@ -97,12 +97,19 @@ function TableInner<T extends { id: Key }>(
       ref={mergeRefs(tableLightRef, ref)}
       data-slot="table-container"
       data-mason-depth="raised"
-      className={cn('mason-table-container', classNames?.root, className)}
+      className={cn(
+        'mason-table-container relative w-full max-w-full min-w-0 overflow-x-auto rounded-[14px] mason-extruded [overscroll-behavior-inline:contain] [contain:layout_style]',
+        classNames?.root,
+        className,
+      )}
     >
       <AriaTable
         {...props}
         data-slot="table"
-        className={cn('mason-data-table', classNames?.table)}
+        className={cn(
+          'mason-data-table w-full border-separate border-spacing-0 text-mason-body font-mason-sans text-mason-md leading-[1.45] tabular-nums text-start outline-none',
+          classNames?.table,
+        )}
         sortDescriptor={sort}
         onSortChange={(next) => {
           if (sortDescriptor === undefined) setLocalSort(next);
@@ -119,7 +126,11 @@ function TableInner<T extends { id: Key }>(
               isRowHeader={column.isRowHeader || (!hasRowHeader && index === 0)}
               data-slot="column"
               data-align={column.align}
-              className={cn('mason-table-column', classNames?.column)}
+              className={cn(
+                'mason-table-column px-[13px] py-[9px] bg-[var(--mason-sheet-footer-bg,var(--mason-well-soft))] mason-seam-b font-semibold text-[11.5px] tracking-[0.02em] whitespace-nowrap',
+                column.align === 'end' ? 'text-end' : 'text-start',
+                classNames?.column,
+              )}
             >
               {({ sortDirection }) => {
                 const Icon =
@@ -129,10 +140,10 @@ function TableInner<T extends { id: Key }>(
                       ? ArrowDown
                       : ChevronsUpDown;
                 return (
-                  <span className="mason-table-column-label">
+                  <span className="mason-table-column-label inline-flex items-center gap-[5px]">
                     {column.label}
                     {column.sortValue && (
-                      <Icon size={12} className="mason-table-sort-icon" aria-hidden="true" />
+                      <Icon size={12} className="mason-table-sort-icon shrink-0" aria-hidden="true" />
                     )}
                   </span>
                 );
@@ -146,23 +157,37 @@ function TableInner<T extends { id: Key }>(
           items={sortedRows}
           dependencies={[columns, classNames]}
           renderEmptyState={() => (
-            <span data-slot="empty" className={cn('mason-collection-empty', classNames?.empty)}>
+            <span
+              data-slot="empty"
+              className={cn(
+                'mason-collection-empty block px-3 py-5 text-mason-muted text-center font-mason-sans text-mason-sm leading-[1.5]',
+                classNames?.empty,
+              )}
+            >
               {resolvedEmpty}
             </span>
           )}
         >
           {(row) => (
             <Row id={row.id} data-slot="row" className={cn('mason-table-row', classNames?.row)}>
-              {columns.map((column) => (
-                <Cell
-                  key={column.id}
-                  data-slot="cell"
-                  data-align={column.align}
-                  className={cn('mason-table-cell', classNames?.cell)}
-                >
-                  {column.render(row)}
-                </Cell>
-              ))}
+              {columns.map((column, colIndex) => {
+                const isHeader = column.isRowHeader || (!hasRowHeader && colIndex === 0);
+                return (
+                  <Cell
+                    key={column.id}
+                    data-slot="cell"
+                    data-align={column.align}
+                    className={cn(
+                      'mason-table-cell px-[13px] py-2.5',
+                      column.align === 'end' ? 'text-end' : 'text-start',
+                      isHeader ? 'text-mason-ink font-[560]' : 'font-normal',
+                      classNames?.cell,
+                    )}
+                  >
+                    {column.render(row)}
+                  </Cell>
+                );
+              })}
             </Row>
           )}
         </TableBody>

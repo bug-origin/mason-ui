@@ -1,28 +1,34 @@
 # Mason UI（石匠 UI / `@mason-ui/react`）
 
 > 精磨黑石（Honed Black Basalt）× 精磨白石（Honed White Limestone）黑白双极建筑石材 React 设计系统与工程工作台组件库。
-> 融合 **HeroUI v3** 与 **shadcn/ui** 架构精髓：原生 CSS `@layer` 分层、物理语义属性、React Context 材质传承、Compound Primitives + High-Level Presets 双层 API、`data-slot` / `classNames` 槽位定制与 Open-Code `registry.json`。
+> 基于 **Tailwind CSS v4 核心引擎**（`@theme inline` + `@utility mason-*` + `tailwind-merge`）与 **原生 CSS `@layer`** 架构，融合 React Aria 无障碍原语、Motion 弹簧物理、React Context 材质传承、Compound Primitives + High-Level Presets 双层 API、`data-slot` / `classNames` 槽位定制与 Open-Code `registry.json`。
 
-## 核心架构（6 层解耦设计）
+## 核心架构（Tailwind CSS v4 核心 + 物理材质引擎）
 
-1. **原生 CSS `@layer` 确定性层叠（零结构性 `!important`）**：
-   - 顶层 `layers.css` 显式声明 7 层优先级：
-     `@layer mason.tokens, mason.base, mason.primitives, mason.components, mason.materials, mason.workbench, mason.overrides;`
-   - 外部用户自定义样式（未分层或放在 `mason.overrides`）无需 `!important` 即可 100% 稳定覆写任何组件细节；组件样式按职责拆分为 `styles/components/{button,surface,form,navigation,feedback,overlay}.css` 6 个模块。
-2. **正交物理语义原语（`physical-primitives.css`）**：
+1. **Tailwind CSS v4 核心与双模零妥协分发**：
+   - **`@theme inline` 令牌桥接（`theme.css`）**：将全部 `--mason-*` CSS 变量映射为原生 Tailwind v4 Token（`bg-mason-canvas`、`text-mason-ink`、`border-mason-border`、`rounded-mason-md`、`h-mason-md`、`px-mason-px-md`、`font-mason-mono`），自动随黑石/白石切换、`<MasonSurfaceProvider>` 局部材质与自定义注册石材同步响应。
+   - **一等物理材质 `@utility`（`utilities.css`）**：将 1.5px 倒角凸起、CNC 凹槽、凹凸形变动画与浮层石板封装为可组合 Tailwind Utility：`mason-extruded`、`mason-extruded-primary`、`mason-extruded-danger`、`mason-extruded-pill`、`mason-carved`、`mason-depth-morph`、`mason-is-carved`、`mason-is-extruded`、`mason-sheet`、`mason-obsidian-slab`、`mason-selected-surface`、`mason-seam-b`、`mason-seam-t`、`mason-focus-ring`。支持直接组合任意 Tailwind 变体（如 `hover:mason-is-carved`、`active:scale-95`）。
+   - **扩展 `tailwind-merge` 的 `cn()`**：完整识别 `mason-extruded` ↔ `mason-carved` ↔ `mason-depth-morph` ↔ `mason-selected-surface`、`mason-is-carved` ↔ `mason-is-extruded` 以及 `rounded-mason-*` / `h-mason-*` / `text-mason-*` 冲突组，消费者通过 `className` 或 `classNames` 传任意 Tailwind 类都能 100% 确定性覆写。
+   - **双模分发**：
+     - **Tailwind v4 宿主**：`@import "@mason-ui/react/tailwind.css"; @import "tailwindcss";`（内置 `@source "./*.js";`，共享唯一 JIT 工具池，零重复打包）。
+     - **非 Tailwind 宿主**：`import '@mason-ui/react/styles.css';`（通过 `@tailwindcss/cli` 预编译组件所需的 `@layer utilities` 且**不含 Preflight**，开箱即用不破坏宿主原有 Reset）。
+2. **原生 CSS `@layer` 确定性层叠（零结构性 `!important`）**：
+   - 顶层 `layers.css` 显式声明层叠顺序：
+     `@layer theme, base, mason.tokens, mason.base, mason.primitives, mason.components, mason.materials, mason.workbench, components, mason.overrides, utilities;`
+   - Tailwind `base`（Preflight）永远低于 Mason 组件层，而 Tailwind `utilities` 与未分层用户样式永远高于 Mason 组件与材质层，无需 `!important` 即可 100% 稳定覆写。
+   - 组件专属 CSS（`styles/components/*.css`、`workbench.css`）经由 Tailwind v4 全面瘦身，仅保留非原子的物理光影、状态机与微交互规则。
+3. **正交物理语义原语（`physical-primitives.css`）**：
    - 将凹凸物理规律抽象为可复用的属性契约：`data-mason-depth="carved | flush | raised | float"`、`data-mason-control="sm | md | lg"`、`data-mason-interactive="key | well"`。
-3. **React Context 材质传承与统一浮层原语（`MasonSurfaceProvider` + `MasonOverlayPopover`）**：
+4. **React Context 材质传承与统一浮层原语（`MasonSurfaceProvider` + `MasonOverlayPopover`）**：
    - `StoneCard` 与自定义石材容器通过 `<MasonSurfaceProvider stone="basalt" | "limestone">` 向下传播材质与明暗极性。
    - 所有 Portal 浮层（`Select`、`Menu`、`DropdownMenu`、`Popover`、`Tooltip`、`Dialog`、`Drawer`）通过 `useMasonSurface()` 自动继承父级黑白石材，彻底告别 fragile DOM `closest()` 查询。
-4. **双层组件 API（Compound Primitives + High-Level Presets）**：
+5. **双层组件 API（Compound Primitives + High-Level Presets）**：
    - **组合原语层**（极致扩展性）：`Select.Root / Label / Trigger / Value / Indicator / Popover / ListBox / Item`、`Menu.Root / Popover / Content / Section / SectionLabel / Item / Separator`、`Accordion.Root / Item / Trigger / Content`、`Dialog.Header / Body / Footer`、`Tabs / TabList / Tab / TabPanel`。
    - **便捷预设层**（开箱即用）：`SelectField`、`DropdownMenu`、`Accordion(items)`、`Dialog`、`Drawer` 均直接构建于组合原语之上，保持 100% 统一视觉与向后兼容。
-5. **通用 `data-slot` 契约与 `classNames` 槽位定制 + 零依赖 Recipe 引擎**：
-   - 内置轻量 `cn()`、`slotClass()`、`createVariants()`（`buttonVariants` / `surfaceVariants`）与 `createSlotVariants()`。
+6. **通用 `data-slot` 契约、`classNames` 槽位定制与 Open-Code `registry.json`**：
+   - 内置基于 `tailwind-merge` 扩展的 `cn()`、`slotClass()`、`createVariants()` 与 `createSlotVariants()`。
    - 所有复杂组件暴露语义化 `data-slot="..."` 属性与强类型 `classNames={{ trigger, popover, item, ... }}` 精细覆写接口。
-6. **子路径按需导入 + Open-Code `registry.json`**：
-   - 支持 `@mason-ui/react/core`、`/button`、`/surface`、`/field`、`/overlays`、`/controls`、`/feedback`、`/navigation`、`/workbench`、`/theme`、`/motion` 与模块化 CSS `@mason-ui/react/styles/components/*.css`。
-   - 每次构建自动校验源码并生成 `@mason-ui/react/registry.json`（完整记录组件文件、CSS 模块依赖、槽位清单与同行依赖）。
+   - 支持 `@mason-ui/react/core`、`/button`、`/surface`、`/layout`、`/field`、`/collections`、`/dates`、`/overlays`、`/controls`、`/feedback`、`/navigation`、`/workbench` 子路径导入及 `@mason-ui/react/registry.json` Open-Code 清单。
 
 ## 统一度量衡与凹凸物理规范（Design Grammar）
 
@@ -47,13 +53,29 @@
 
 > **布局提示（Sticky Header + 弹层防脱锚）**：所有浮层与模态框基于 React Aria 的 `usePreventScroll()` 锁定 `<html>` 滚动。若宿主页面包含 `position: sticky` 顶栏，请对 `body` 使用 `overflow-x: clip`（`base.css` 已默认配置），避免使用 `overflow-x: hidden` 导致弹窗打开时 `body` 被强制转为滚动容器而使顶栏脱锚。
 
-### 1. 基础使用（便捷预设层 + 自动材质继承）
+### 1. 样式引入（双模支持）
+
+**方式 A · Tailwind CSS v4 项目（推荐，共享 JIT 工具池）**
+
+在应用主 CSS 文件顶部引入 `@mason-ui/react/tailwind.css`（务必位于 `@import "tailwindcss";` 之前以保证 `@layer` 顺序）：
+
+```css
+/* app.css */
+@import "@mason-ui/react/tailwind.css";
+@import "tailwindcss";
+```
+
+**方式 B · 非 Tailwind 项目（零配置预编译，不含 Preflight）**
 
 ```tsx
 import '@mason-ui/react/styles.css';
+```
+
+### 2. 基础使用（便捷预设层 + Tailwind 自由组合 + 自动材质继承）
+
+```tsx
 import {
   MasonProvider,
-  MasonSurfaceProvider,
   StoneCard,
   Button,
   Field,
@@ -66,15 +88,21 @@ export function App() {
     <MasonProvider>
       {/* StoneCard 自动注入 MasonSurfaceProvider，内部 Select / Menu / Dialog 自动继承黑石极性 */}
       <StoneCard stone="basalt" title="建筑控制舱" shader interactiveLight>
-        <Field label="工作区名称" value="Obsidian" onChange={() => {}} />
-        <SelectField
-          label="模式"
-          value="auto"
-          onChange={() => {}}
-          options={[{ value: 'auto', label: '自动模式' }]}
-          classNames={{ trigger: 'custom-trigger-width' }}
-        />
-        <Button variant="primary" onPress={() => toast.success('Mason UI 已就绪')}>
+        <div className="mason-carved rounded-mason-lg p-4 flex flex-col gap-3">
+          <Field label="工作区名称" value="Obsidian" onChange={() => {}} />
+          <SelectField
+            label="模式"
+            value="auto"
+            onChange={() => {}}
+            options={[{ value: 'auto', label: '自动模式' }]}
+            classNames={{ trigger: 'w-56' }}
+          />
+        </div>
+        <Button
+          variant="primary"
+          className="px-6 rounded-full"
+          onPress={() => toast.success('Mason UI 已就绪')}
+        >
           保存
         </Button>
       </StoneCard>
@@ -83,7 +111,7 @@ export function App() {
 }
 ```
 
-### 2. 组合原语（Compound Primitives）精细扩展
+### 3. 组合原语（Compound Primitives）精细扩展
 
 ```tsx
 import { Select, Menu, Accordion, Button, Badge } from '@mason-ui/react';
@@ -120,12 +148,13 @@ export function CustomControls() {
 }
 ```
 
-### 3. 子路径按需引入
+### 4. 子路径按需引入
 
 ```tsx
-import '@mason-ui/react/styles/layers.css';
-import '@mason-ui/react/styles/tokens.css';
-import '@mason-ui/react/styles/physical-primitives.css';
+import '@mason-ui/react/layers.css';
+import '@mason-ui/react/tokens.css';
+import '@mason-ui/react/theme.css';
+import '@mason-ui/react/utilities.css';
 import '@mason-ui/react/styles/components/button.css';
 import { Button, buttonVariants } from '@mason-ui/react/button';
 import { Select } from '@mason-ui/react/field';

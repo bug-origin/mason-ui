@@ -41,6 +41,12 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'className'
   classNames?: SlotClassNames<NumberFieldSlot>;
 }
 
+const NUMBER_SIZE_CLASS: Record<MasonControlSize, string> = {
+  sm: 'mason-control--sm h-mason-sm text-mason-sm rounded-mason-sm',
+  md: 'mason-control--md h-mason-md text-mason-md rounded-mason-md',
+  lg: 'mason-control--lg h-mason-lg text-mason-lg rounded-mason-md',
+};
+
 export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberField(
   {
     label,
@@ -57,7 +63,9 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
 ) {
   const messages = useMasonMessages();
   const invalid = Boolean(errorMessage) || props.isInvalid;
-  const sizeClass = size ? `mason-control--${size}` : '';
+  const sizeClass = size
+    ? NUMBER_SIZE_CLASS[size]
+    : 'h-mason-control text-mason-md rounded-mason-md';
   const reducedMotion = useReducedMotionPreference();
   const groupLightRef = useCarvedPointerLight<HTMLDivElement>({
     disabled: Boolean(props.isDisabled),
@@ -104,10 +112,21 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
       }}
       isInvalid={invalid}
       data-slot="number-field"
-      className={cn('mason-field mason-number-field', classNames?.root, className)}
+      className={cn(
+        'mason-field mason-number-field flex flex-col gap-1.5',
+        classNames?.root,
+        className,
+      )}
     >
       {label && (
-        <AriaLabel data-slot="label" className={slotClass('mason-label', classNames, 'label')}>
+        <AriaLabel
+          data-slot="label"
+          className={slotClass(
+            'mason-label text-[12px] font-semibold text-mason-ink tracking-[-0.01em]',
+            classNames,
+            'label',
+          )}
+        >
           {label}
         </AriaLabel>
       )}
@@ -116,24 +135,46 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
         data-slot="group"
         data-mason-depth="carved"
         data-mason-control={size}
-        className={cn('mason-number-group', sizeClass, classNames?.group)}
+        className={cn(
+          'mason-number-group flex items-center p-[3px] gap-1',
+          sizeClass,
+          classNames?.group,
+        )}
       >
         <AriaButton
           ref={decLightRef}
           slot="decrement"
           data-slot="decrement"
-          className={slotClass('mason-number-step', classNames, 'decrement')}
+          className={slotClass(
+            'mason-number-step inline-grid place-items-center h-full aspect-square rounded-[calc(var(--mason-radius-md)-3px)] text-mason-ink cursor-pointer shrink-0',
+            classNames,
+            'decrement',
+          )}
           aria-label={messages.numberDecrement}
         >
           <Minus size={13} aria-hidden="true" />
         </AriaButton>
-        <motion.div className="mason-number-input-wrap" style={{ transform: bumpTransform }}>
+        <motion.div
+          className="mason-number-input-wrap flex-1 min-w-0 flex items-center justify-center gap-1 px-1.5"
+          style={{ transform: bumpTransform }}
+        >
           <AriaInput
             data-slot="input"
-            className={slotClass('mason-number-input mason-tabular', classNames, 'input')}
+            className={slotClass(
+              'mason-number-input mason-tabular w-full min-w-0 border-0 bg-transparent text-mason-ink caret-[var(--mason-caret)] font-mason-mono text-[length:inherit] font-semibold text-center outline-none',
+              classNames,
+              'input',
+            )}
           />
           {unit && (
-            <span data-slot="unit" className={slotClass('mason-number-unit', classNames, 'unit')}>
+            <span
+              data-slot="unit"
+              className={slotClass(
+                'mason-number-unit text-[11.5px] text-mason-muted shrink-0',
+                classNames,
+                'unit',
+              )}
+            >
               {unit}
             </span>
           )}
@@ -142,7 +183,11 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
           ref={incLightRef}
           slot="increment"
           data-slot="increment"
-          className={slotClass('mason-number-step', classNames, 'increment')}
+          className={slotClass(
+            'mason-number-step inline-grid place-items-center h-full aspect-square rounded-[calc(var(--mason-radius-md)-3px)] text-mason-ink cursor-pointer shrink-0',
+            classNames,
+            'increment',
+          )}
           aria-label={messages.numberIncrement}
         >
           <Plus size={13} aria-hidden="true" />
@@ -152,7 +197,11 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
         <AriaText
           slot="description"
           data-slot="description"
-          className={slotClass('mason-field-hint', classNames, 'description')}
+          className={slotClass(
+            'mason-field-hint text-[11.5px] text-mason-muted leading-[1.45]',
+            classNames,
+            'description',
+          )}
         >
           {description}
         </AriaText>
@@ -161,7 +210,11 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
         <AriaText
           slot="errorMessage"
           data-slot="error"
-          className={slotClass('mason-field-error', classNames, 'error')}
+          className={slotClass(
+            'mason-field-error text-[11.5px] text-mason-rose leading-[1.45]',
+            classNames,
+            'error',
+          )}
         >
           {errorMessage}
         </AriaText>

@@ -65,14 +65,17 @@ export function MasonOverlayPopover({
       {...surfaceAttrs}
       data-slot="popover"
       data-mason-depth="float"
-      className={cn('mason-popover', className)}
+      className={cn(
+        'mason-popover z-[100] rounded-[14px] mason-sheet text-mason-ink [contain:layout_style]',
+        className,
+      )}
     >
       {({ placement }) => {
         const content = typeof children === 'function' ? children({ placement }) : children;
         return (
           <div
             data-slot="popover-body"
-            className={cn('mason-overlay-body', motionClassName)}
+            className={cn('mason-overlay-body w-full', motionClassName)}
           >
             {content}
           </div>

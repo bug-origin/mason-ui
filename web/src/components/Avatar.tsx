@@ -1,5 +1,5 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
-import { useMasonMessages } from '../core';
+import { cn, useMasonMessages } from '../core';
 import type { MasonBeaconStatus } from './Badge';
 
 export type MasonAvatarSize = 'sm' | 'md' | 'lg';
@@ -35,7 +35,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
     tone = 'auto',
     status,
     alt,
-    className = '',
+    className,
     ...props
   },
   ref,
@@ -48,39 +48,42 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
     alt ?? (name ? messages.avatarNamedAlt(name) : messages.avatarDefaultAlt);
   const mediaKind = src ? 'photo' : emoji ? 'emoji' : undefined;
 
-  const classes = [
-    'mason-avatar',
-    `mason-avatar--${size}`,
-    resolvedTone === null ? 'mason-avatar--default' : `mason-avatar--tone-${resolvedTone}`,
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <span
       ref={ref}
-      className={classes}
+      className={cn(
+        'mason-avatar relative inline-flex items-center justify-center shrink-0 text-mason-ink font-[560] leading-none select-none',
+        `mason-avatar--${size}`,
+        resolvedTone === null ? 'mason-avatar--default' : `mason-avatar--tone-${resolvedTone}`,
+        className,
+      )}
       data-media={mediaKind}
       data-status={status || undefined}
       {...props}
     >
       {src ? (
-        <img className="mason-avatar-photo" src={src} alt={accessibleAlt} />
+        <img className="mason-avatar-photo size-full object-cover" src={src} alt={accessibleAlt} />
       ) : emoji ? (
-        <span className="mason-avatar-emoji" role="img" aria-label={accessibleAlt}>
+        <span
+          className="mason-avatar-emoji text-[1.15em] leading-none"
+          role="img"
+          aria-label={accessibleAlt}
+        >
           {emoji}
         </span>
       ) : fallback ? (
         fallback
       ) : (
-        <span className="mason-avatar-initials" aria-hidden="true">
+        <span className="mason-avatar-initials inline-block leading-none" aria-hidden="true">
           {initials || '?'}
         </span>
       )}
       {status && (
         <i
-          className={`mason-avatar-presence mason-status-dot--${status}`}
+          className={cn(
+            'mason-avatar-presence absolute -end-[2.5px] -bottom-[2.5px] z-[2] size-[9px] rounded-full border-2 border-[var(--mason-presence-ring)]',
+            `mason-status-dot--${status}`,
+          )}
           aria-hidden="true"
         />
       )}

@@ -96,7 +96,11 @@ export function AccordionTrigger({
       id={item?.headerId}
       type="button"
       data-slot="trigger"
-      className={cn('mason-accordion-trigger', root?.classNames?.trigger, className)}
+      className={cn(
+        'mason-accordion-trigger w-full flex items-center justify-between gap-3 px-4 py-[13px] border-0 bg-transparent text-mason-ink font-mason-sans text-start cursor-pointer',
+        root?.classNames?.trigger,
+        className,
+      )}
       aria-expanded={isOpen}
       aria-controls={item?.panelId}
       disabled={disabled}
@@ -104,34 +108,46 @@ export function AccordionTrigger({
         if (!disabled && item && root) root.toggle(item.id);
       }}
     >
-      <span className="mason-accordion-lead">
+      <span className="mason-accordion-lead inline-flex items-center gap-2.5 min-w-0">
         {icon && (
-          <span className="mason-accordion-icon" aria-hidden="true">
+          <span
+            className="mason-accordion-icon inline-grid place-items-center size-7 rounded-mason-sm mason-carved shrink-0"
+            aria-hidden="true"
+          >
             {icon}
           </span>
         )}
-        <span className="mason-accordion-copy">
+        <span className="mason-accordion-copy flex flex-col gap-0.5 min-w-0">
           <strong
             data-slot="title"
-            className={cn('mason-accordion-title', root?.classNames?.title)}
+            className={cn(
+              'mason-accordion-title text-mason-md font-semibold text-mason-ink',
+              root?.classNames?.title,
+            )}
           >
             {children}
           </strong>
           {subtitle && (
             <small
               data-slot="subtitle"
-              className={cn('mason-accordion-sub', root?.classNames?.subtitle)}
+              className={cn(
+                'mason-accordion-sub text-[11.5px] text-mason-muted',
+                root?.classNames?.subtitle,
+              )}
             >
               {subtitle}
             </small>
           )}
         </span>
       </span>
-      <span className="mason-accordion-trail">
+      <span className="mason-accordion-trail inline-flex items-center gap-2 shrink-0">
         {badge}
         <motion.span
           data-slot="indicator"
-          className={cn('mason-accordion-chevron', root?.classNames?.indicator)}
+          className={cn(
+            'mason-accordion-chevron inline-flex text-mason-muted',
+            root?.classNames?.indicator,
+          )}
           aria-hidden="true"
           initial={false}
           animate={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
@@ -163,7 +179,7 @@ export function AccordionContent({ className, children }: AccordionContentProps)
           role="region"
           aria-labelledby={item?.headerId}
           data-slot="collapse"
-          className={cn('mason-accordion-collapse', root?.classNames?.collapse)}
+          className={cn('mason-accordion-collapse overflow-hidden', root?.classNames?.collapse)}
           variants={masonAccordionBody}
           initial="initial"
           animate="animate"
@@ -171,7 +187,11 @@ export function AccordionContent({ className, children }: AccordionContentProps)
         >
           <div
             data-slot="body"
-            className={cn('mason-accordion-body', root?.classNames?.body, className)}
+            className={cn(
+              'mason-accordion-body px-4 pb-[15px] text-[12.5px] leading-[1.65] text-mason-body',
+              root?.classNames?.body,
+              className,
+            )}
           >
             {children}
           </div>
@@ -240,8 +260,10 @@ const AccordionBase = forwardRef<HTMLDivElement, AccordionProps>(function Accord
         data-variant={variant}
         data-mason-depth={variant === 'carved' ? 'carved' : 'raised'}
         className={cn(
-          'mason-accordion',
-          `mason-accordion--${variant}`,
+          'mason-accordion flex flex-col rounded-mason-lg mason-depth-morph overflow-hidden [contain:layout_style]',
+          variant === 'carved'
+            ? 'mason-accordion--carved mason-is-carved'
+            : 'mason-accordion--plate',
           classNames?.root,
           className,
         )}

@@ -1,98 +1,26 @@
 /* ==========================================================================
-   Mason UI — Calendar, RangeCalendar, DateField, TimeField & DatePickers
+   Mason UI — Calendar & Date Segment Mechanics (@layer mason.components)
+   Outer card bevel (`mason-extruded`), carved month bed (`mason-carved`),
+   header seam (`mason-seam-b`), and flex layouts live in Tailwind v4 utilities
+   (`Calendar.tsx`, `DateFields.tsx`). This module retains day-cell extrusion
+   morphs, range ribbon inlays, RTL nav arrows, and coarse-pointer sizing.
    ========================================================================== */
 
 @layer mason.components {
-  /* --- Calendar & RangeCalendar (Monolithic Extruded Button Bevel + Carved Date Bed) --- */
   .mason-calendar {
-    --mason-lx: 0;
-    --mason-ly: -1;
-    --mason-light-angle: 180deg;
     --mason-day-size: 33px;
-    position: relative;
-    inline-size: min(278px, 100%);
-    max-inline-size: 100%;
-    padding: 12px;
-    border-radius: 16px;
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(
-        var(--mason-light-angle, 180deg),
-        var(--mason-bs-face-top) 0%,
-        var(--mason-bs-face-mid) 54%,
-        var(--mason-bs-face-bot) 100%
-      ) padding-box,
-      linear-gradient(
-        var(--mason-light-angle, 180deg),
-        var(--mason-bs-lip-hi) 0%,
-        var(--mason-bs-lip-mid1) 24%,
-        var(--mason-bs-lip-mid2) 70%,
-        var(--mason-bs-lip-lo) 100%
-      ) border-box;
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
-        var(--mason-bs-in-hi),
-      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
-        var(--mason-bs-in-lo),
-      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
-        var(--mason-bs-out-hi),
-      calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
-        var(--mason-bs-crease),
-      calc(var(--mason-lx, 0) * -3px) calc(var(--mason-ly, -1) * -3px) 5.5px -1px
-        var(--mason-bs-cast);
-    color: var(--mason-ink);
-    font-family: var(--mason-font-sans);
-    font-variant-numeric: tabular-nums;
-    contain: layout style;
-  }
-
-  /* Inside a floating DatePicker / DateRangePicker popover, stay flush so there is no double frame */
-  .mason-date-popover .mason-calendar {
-    inline-size: 100%;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .mason-calendar-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 2px 2px 10px;
-    margin-block-end: 10px;
-    border-block-end: 1px solid var(--mason-sheet-seam, var(--mason-divider));
-    box-shadow: 0 1px 0 var(--mason-sheet-seam-etch, transparent);
-  }
-
-  .mason-calendar-heading {
-    flex: 1;
-    margin: 0;
-    font: 600 14.5px / 1.3 var(--mason-font-display);
-    letter-spacing: -0.02em;
-    color: var(--mason-ink);
-  }
-
-  .mason-calendar-nav {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
   }
 
   .mason-calendar-head:dir(rtl) svg {
     transform: scaleX(-1);
   }
 
-  /* Mini extruded ↔ carved stone stepper keys for Prev / Next month */
+  /* Mini extruded <-> carved stone stepper keys for Prev / Next month */
   .mason-calendar-nav-btn.mason-field-action {
     --mason-carve: 0;
     --mason-carve-mix: 0%;
     width: 28px;
     height: 28px;
-    border-radius: 8px;
     border: 1.5px solid transparent;
     background:
       linear-gradient(
@@ -149,47 +77,8 @@
       color 90ms var(--mason-ease-out);
   }
 
-  /* Recessed carved mineral bed framing the month grid */
-  .mason-calendar-bed {
-    --mason-rim-power: 0%;
-    --mason-lx: 0;
-    --mason-ly: 1;
-    --mason-light-angle: 0deg;
-    padding: 6px 5px 5px;
-    border-radius: 12px;
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        var(--mason-cw-face-lit) 0%,
-        var(--mason-cw-face-mid) 48%,
-        var(--mason-cw-face-dark) 100%
-      ) padding-box,
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        var(--mason-cw-lip-hi) 0%,
-        var(--mason-cw-lip-mid1) 32%,
-        var(--mason-cw-lip-mid2) 76%,
-        var(--mason-cw-lip-lo) 100%
-      ) border-box;
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * 4px) calc(var(--mason-ly, 1) * 4px) 9px
-        var(--mason-cw-in-deep),
-      inset calc(var(--mason-lx, 0) * 1.4px) calc(var(--mason-ly, 1) * 1.4px) 2.5px
-        var(--mason-cw-in-crease),
-      inset calc(var(--mason-lx, 0) * -1.1px) calc(var(--mason-ly, 1) * -1.1px) 1.5px
-        var(--mason-cw-in-hi),
-      calc(var(--mason-lx, 0) * 1.2px) calc(var(--mason-ly, 1) * 1.2px) 2.5px
-        var(--mason-cw-out-hi);
-  }
-
   .mason-calendar-grid {
-    inline-size: 100%;
     min-block-size: calc(6 * var(--mason-day-size) + 26px);
-    table-layout: fixed;
-    border-collapse: collapse;
-    border-spacing: 0;
-    text-align: center;
   }
 
   .mason-calendar-grid th {
@@ -206,16 +95,8 @@
   }
 
   .mason-calendar-day {
-    position: relative;
-    display: grid;
-    place-items: center;
     block-size: var(--mason-day-size);
-    font-size: 12.5px;
-    line-height: 1;
     color: var(--mason-body);
-    cursor: pointer;
-    outline: none;
-    user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -275,7 +156,6 @@
     transform: scale(0.91);
   }
 
-  /* Selected day & range endpoints: smoothly extrude into monolithic stone keycap (--mason-pill-*) */
   .mason-calendar-day[data-selected] > span {
     --mason-day-outline: var(--mason-rail-active-ink);
     --mason-extrude: 1;
@@ -284,7 +164,6 @@
     font-weight: 600;
   }
 
-  /* Signature emerald jewel dot for Today — optically offset so it never collides with digit baseline */
   .mason-calendar-day[data-today] > span {
     padding-block-end: 2px;
     color: var(--mason-ink);
@@ -382,47 +261,8 @@
     outline-offset: -3px;
   }
 
-  /* --- DateField, TimeField, DatePicker & DateRangePicker Segmented Inputs --- */
-  .mason-date-group {
-    min-inline-size: 0;
-    block-size: auto;
-    min-block-size: var(--mason-control-h);
-    padding-block: 4px;
-    gap: 8px;
-  }
-
-  .mason-date-group > .mason-field-action {
-    margin-inline-start: auto;
-  }
-
-  .mason-date-range-inputs,
-  .mason-date-segments {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    min-inline-size: 0;
-  }
-
-  .mason-date-range-inputs {
-    flex: 1;
-    column-gap: 5px;
-    row-gap: 2px;
-  }
-
-  .mason-date-range-divider {
-    color: var(--mason-muted);
-    font-weight: 500;
-  }
-
-  .mason-date-segments {
-    font-variant-numeric: tabular-nums;
-    line-height: 1.55;
-  }
-
+  /* --- DateSegment Focus & Literal States --- */
   .mason-date-segment {
-    border-radius: 5px;
-    padding: 1px 2.5px;
-    outline: none;
     transition:
       background-color 120ms var(--mason-ease-out),
       color 120ms var(--mason-ease-out),
@@ -438,24 +278,12 @@
     color: var(--mason-placeholder);
   }
 
-  /* Machined micro-pill focus highlight matching extruded stone pills */
   .mason-date-segment[data-focused] {
     background: var(--mason-pill-face-top);
     color: var(--mason-rail-active-ink);
     box-shadow:
       inset 0 0 0 1px var(--mason-pill-lip-hi),
       0 1px 2px var(--mason-pill-crease);
-  }
-
-  .mason-popover.mason-date-popover {
-    padding: 12px;
-    inline-size: min(292px, calc(100vw - 20px));
-    max-inline-size: calc(100vw - 16px);
-    overflow-y: auto;
-  }
-
-  .mason-date-dialog {
-    outline: none;
   }
 
   @media (pointer: coarse) {

@@ -42,6 +42,7 @@ export default defineConfig({
         'motion',
         'motion/react',
         'lucide-react',
+        'tailwind-merge',
       ],
     },
   },

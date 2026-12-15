@@ -330,39 +330,52 @@ function SliderTrackCanvas({
 
   return (
     <motion.div
-      className="mason-slider-assembly"
+      className="mason-slider-assembly relative size-full flex items-center will-change-transform"
       style={{ transform: assemblyTransform }}
       onPointerDownCapture={handlePointerDownCapture}
     >
-      <div className="mason-slider-bar" aria-hidden="true">
-        <div data-slot="rail" className={slotClass('mason-slider-rail', classNames, 'rail')} />
+      <div className="mason-slider-bar relative w-full flex items-center origin-center" aria-hidden="true">
+        <div
+          data-slot="rail"
+          className={slotClass('mason-slider-rail size-full rounded-full', classNames, 'rail')}
+        />
         <motion.div
           data-slot="fill"
-          className={slotClass('mason-slider-fill', classNames, 'fill')}
+          className={slotClass(
+            'mason-slider-fill absolute inset-0 size-full rounded-full origin-left pointer-events-none will-change-transform',
+            classNames,
+            'fill',
+          )}
           style={{ transform: fillTransform }}
         />
       </div>
 
       {/* Synchronized GPU-composited visual ceramic thumb locked 1:1 with fill */}
       <motion.div
-        className="mason-slider-thumb-carrier"
+        className="mason-slider-thumb-carrier absolute inset-0 pointer-events-none will-change-transform"
         style={{ transform: thumbCarrierTransform }}
         aria-hidden="true"
       >
         <span
           data-slot="thumb"
           data-mason-depth="raised"
-          className={slotClass('mason-slider-thumb', classNames, 'thumb')}
+          className={slotClass('mason-slider-thumb rounded-full grid place-items-center', classNames, 'thumb')}
         >
-          <span className="mason-slider-thumb-core" />
+          <span className="mason-slider-thumb-core size-1.5 rounded-full" />
         </span>
       </motion.div>
 
       {/* Native React Aria thumb preserved for WCAG keyboard, ARIA & 44px grab hit target */}
-      <AriaSliderThumb className="mason-slider-thumb-hitbox" />
+      <AriaSliderThumb className="mason-slider-thumb-hitbox top-1/2 size-9 rounded-full bg-transparent border-0 outline-none cursor-grab" />
     </motion.div>
   );
 }
+
+const SLIDER_TROUGH_SIZE_CLASS: Record<MasonControlSize, string> = {
+  sm: 'mason-control--sm h-mason-sm px-mason-px-sm rounded-mason-sm',
+  md: 'mason-control--md h-mason-md px-mason-px-md rounded-mason-md',
+  lg: 'mason-control--lg h-mason-lg px-mason-px-lg rounded-mason-md',
+};
 
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   {
@@ -379,7 +392,9 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   },
   ref,
 ) {
-  const sizeClass = size ? `mason-control--${size}` : '';
+  const sizeClass = size
+    ? SLIDER_TROUGH_SIZE_CLASS[size]
+    : 'h-mason-control px-mason-px-md rounded-mason-md';
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const outputSpanRef = useRef<HTMLSpanElement>(null);
@@ -395,12 +410,26 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       maxValue={maxValue}
       step={step}
       data-slot="slider"
-      className={cn('mason-slider', classNames?.root, className)}
+      className={cn('mason-slider flex flex-col gap-2 w-full', classNames?.root, className)}
     >
       {(label || showOutput) && (
-        <div data-slot="head" className={slotClass('mason-slider-head', classNames, 'head')}>
+        <div
+          data-slot="head"
+          className={slotClass(
+            'mason-slider-head flex items-baseline justify-between gap-2.5',
+            classNames,
+            'head',
+          )}
+        >
           {label ? (
-            <AriaLabel data-slot="label" className={slotClass('mason-label', classNames, 'label')}>
+            <AriaLabel
+              data-slot="label"
+              className={slotClass(
+                'mason-label text-[12px] font-semibold text-mason-ink tracking-[-0.01em]',
+                classNames,
+                'label',
+              )}
+            >
               {label}
             </AriaLabel>
           ) : (
@@ -409,7 +438,11 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
           {showOutput && (
             <AriaSliderOutput
               data-slot="output"
-              className={slotClass('mason-slider-output mason-tabular', classNames, 'output')}
+              className={slotClass(
+                'mason-slider-output mason-tabular text-[13px] font-medium origin-right',
+                classNames,
+                'output',
+              )}
             >
               {({ state }) => (
                 <span ref={outputSpanRef}>{formatValue(state.values[0] ?? minValue)}</span>
@@ -423,12 +456,20 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
         data-slot="trough"
         data-mason-depth="carved"
         data-mason-control={size}
-        className={cn('mason-slider-trough', sizeClass, classNames?.trough)}
+        className={cn(
+          'mason-slider-trough flex items-center',
+          sizeClass,
+          classNames?.trough,
+        )}
       >
         <AriaSliderTrack
           ref={trackRef}
           data-slot="track"
-          className={slotClass('mason-slider-track', classNames, 'track')}
+          className={slotClass(
+            'mason-slider-track relative size-full flex items-center cursor-pointer touch-none select-none',
+            classNames,
+            'track',
+          )}
         >
           {({ state, isDisabled }) => (
             <SliderTrackCanvas

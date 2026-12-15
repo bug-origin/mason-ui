@@ -1,0 +1,309 @@
+/* ==========================================================================
+   Mason UI (石匠 UI) — First-Class Tailwind CSS v4 @utility Physical Materials
+   Reusable 1.5px extruded bevels, CNC-carved concave wells, continuous
+   convex <-> concave depth morphing, floating stone sheets, and engraved seams.
+   Composable with any Tailwind variant (hover:, active:, focus-visible:, data-[open]:).
+   ========================================================================== */
+
+/* 1. Standard 1.5px Button-Extruded Directional Stone Surface */
+@utility mason-extruded {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-bs-face-top) 0%,
+      var(--mason-bs-face-mid) 54%,
+      var(--mason-bs-face-bot) 100%
+    ) padding-box,
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-bs-lip-hi) 0%,
+      var(--mason-bs-lip-mid1) 24%,
+      var(--mason-bs-lip-mid2) 70%,
+      var(--mason-bs-lip-lo) 100%
+    ) border-box;
+  box-shadow:
+    inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+      var(--mason-bs-in-hi),
+    inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+      var(--mason-bs-in-lo),
+    calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
+      var(--mason-bs-out-hi),
+    calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
+      var(--mason-bs-crease),
+    calc(var(--mason-lx, 0) * -3px) calc(var(--mason-ly, -1) * -3px) 5.5px -1px
+      var(--mason-bs-cast);
+}
+
+/* 2. Primary CTA Ceramic (Basalt) / Obsidian (Limestone) Extruded Keycap */
+@utility mason-extruded-primary {
+  border: 1.5px solid transparent;
+  color: var(--mason-cta-ink);
+  background:
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-bp-face-top) 0%,
+      var(--mason-bp-face-mid) 54%,
+      var(--mason-bp-face-bot) 100%
+    ) padding-box,
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-bp-lip-hi) 0%,
+      var(--mason-bp-lip-mid1) 28%,
+      var(--mason-bp-lip-mid2) 74%,
+      var(--mason-bp-lip-lo) 100%
+    ) border-box;
+  box-shadow:
+    inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+      var(--mason-bp-in-hi),
+    inset calc(var(--mason-lx, 0) * 2px) calc(var(--mason-ly, -1) * 2px) 3px
+      var(--mason-bp-in-lo),
+    calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
+      var(--mason-bp-out-hi),
+    calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2.5px
+      var(--mason-bp-crease),
+    calc(var(--mason-lx, 0) * -3.5px) calc(var(--mason-ly, -1) * -3.5px) 6.5px -1px
+      var(--mason-bp-cast);
+}
+
+/* 3. Danger Mineral Rose Extruded Keycap */
+@utility mason-extruded-danger {
+  border: 1.5px solid transparent;
+  color: var(--mason-rose);
+  background:
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-bd-face-top) 0%,
+      var(--mason-bd-face-mid) 54%,
+      var(--mason-bd-face-bot) 100%
+    ) padding-box,
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-bd-lip-hi) 0%,
+      var(--mason-bd-lip-mid1) 24%,
+      var(--mason-bd-lip-mid2) 70%,
+      var(--mason-bd-lip-lo) 100%
+    ) border-box;
+  box-shadow:
+    inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+      var(--mason-bd-in-hi),
+    inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+      var(--mason-bd-in-lo),
+    calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
+      var(--mason-bd-out-hi),
+    calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
+      var(--mason-bd-crease),
+    calc(var(--mason-lx, 0) * -3px) calc(var(--mason-ly, -1) * -3px) 5.5px -1px
+      var(--mason-bd-cast);
+}
+
+/* 4. Active Pill / Tab / Tag Extruded Keycap */
+@utility mason-extruded-pill {
+  border: 1.5px solid transparent;
+  color: var(--mason-rail-active-ink);
+  background:
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-pill-face-top) 0%,
+      var(--mason-pill-face-mid) 54%,
+      var(--mason-pill-face-bot) 100%
+    ) padding-box,
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-pill-lip-hi) 0%,
+      var(--mason-pill-lip-mid1) 24%,
+      var(--mason-pill-lip-mid2) 70%,
+      var(--mason-pill-lip-lo) 100%
+    ) border-box;
+  box-shadow:
+    inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+      var(--mason-pill-in-hi),
+    inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+      var(--mason-pill-in-lo),
+    calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
+      var(--mason-pill-out-hi),
+    calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
+      var(--mason-pill-crease),
+    calc(var(--mason-lx, 0) * -3px) calc(var(--mason-ly, -1) * -3px) 5.5px -1px
+      var(--mason-pill-cast);
+}
+
+/* 5. CNC-Carved Recessed Concave Stone Well */
+@utility mason-carved {
+  --mason-lx: 0;
+  --mason-ly: 1;
+  --mason-light-angle: 0deg;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(
+      var(--mason-light-angle, 0deg),
+      var(--mason-cw-face-lit) 0%,
+      var(--mason-cw-face-mid) 48%,
+      var(--mason-cw-face-dark) 100%
+    ) padding-box,
+    linear-gradient(
+      var(--mason-light-angle, 0deg),
+      var(--mason-cw-lip-hi) 0%,
+      var(--mason-cw-lip-mid1) 32%,
+      var(--mason-cw-lip-mid2) 76%,
+      var(--mason-cw-lip-lo) 100%
+    ) border-box;
+  box-shadow:
+    inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
+      var(--mason-cw-in-deep),
+    inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+      var(--mason-cw-in-crease),
+    inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
+      var(--mason-cw-in-hi),
+    calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+      var(--mason-cw-out-hi);
+}
+
+/* 6. Continuous Extruded <-> Carved Morphable Surface (compose with `mason-is-carved` / `active:mason-is-carved`) */
+@utility mason-depth-morph {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      color-mix(in srgb, var(--mason-cw-face-dark) var(--mason-carve-mix, 0%), var(--mason-bs-face-top)) 0%,
+      color-mix(in srgb, var(--mason-cw-face-mid) var(--mason-carve-mix, 0%), var(--mason-bs-face-mid)) 54%,
+      color-mix(in srgb, var(--mason-cw-face-lit) var(--mason-carve-mix, 0%), var(--mason-bs-face-bot)) 100%
+    ) padding-box,
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      color-mix(in srgb, var(--mason-cw-lip-lo) var(--mason-carve-mix, 0%), var(--mason-bs-lip-hi)) 0%,
+      color-mix(in srgb, var(--mason-cw-lip-mid2) var(--mason-carve-mix, 0%), var(--mason-bs-lip-mid1)) 24%,
+      color-mix(in srgb, var(--mason-cw-lip-mid1) var(--mason-carve-mix, 0%), var(--mason-bs-lip-mid2)) 70%,
+      color-mix(in srgb, var(--mason-cw-lip-hi) var(--mason-carve-mix, 0%), var(--mason-bs-lip-lo)) 100%
+    ) border-box;
+  box-shadow:
+    inset calc(var(--mason-lx, 0) * -1.5px * (1 - var(--mason-carve, 0)))
+      calc(var(--mason-ly, -1) * -1.5px * (1 - var(--mason-carve, 0)))
+      calc(2px * (1 - var(--mason-carve, 0)))
+      color-mix(in srgb, transparent var(--mason-carve-mix, 0%), var(--mason-bs-in-hi)),
+    inset calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve, 0)))
+      calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve, 0)))
+      calc(2.5px * (1 - var(--mason-carve, 0)))
+      color-mix(in srgb, transparent var(--mason-carve-mix, 0%), var(--mason-bs-in-lo)),
+    calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve, 0)))
+      calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve, 0)))
+      calc(3px * (1 - var(--mason-carve, 0)))
+      color-mix(in srgb, transparent var(--mason-carve-mix, 0%), var(--mason-bs-out-hi)),
+    calc(var(--mason-lx, 0) * -1px * (1 - var(--mason-carve, 0)))
+      calc(var(--mason-ly, -1) * -1px * (1 - var(--mason-carve, 0)))
+      calc(1.5px * (1 - var(--mason-carve, 0)))
+      color-mix(in srgb, transparent var(--mason-carve-mix, 0%), var(--mason-bs-crease)),
+    calc(var(--mason-lx, 0) * -3px * (1 - var(--mason-carve, 0)))
+      calc(var(--mason-ly, -1) * -3px * (1 - var(--mason-carve, 0)))
+      calc(5.5px * (1 - var(--mason-carve, 0)))
+      calc(-1px * (1 - var(--mason-carve, 0)))
+      color-mix(in srgb, transparent var(--mason-carve-mix, 0%), var(--mason-bs-cast)),
+    inset calc(var(--mason-lx, 0) * -4.5px * var(--mason-carve, 0))
+      calc(var(--mason-ly, -1) * -4.5px * var(--mason-carve, 0))
+      calc(10px * var(--mason-carve, 0))
+      color-mix(in srgb, var(--mason-cw-in-deep) var(--mason-carve-mix, 0%), transparent),
+    inset calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve, 0))
+      calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve, 0))
+      calc(3px * var(--mason-carve, 0))
+      color-mix(in srgb, var(--mason-cw-in-crease) var(--mason-carve-mix, 0%), transparent),
+    inset calc(var(--mason-lx, 0) * 1.2px * var(--mason-carve, 0))
+      calc(var(--mason-ly, -1) * 1.2px * var(--mason-carve, 0))
+      calc(1.5px * var(--mason-carve, 0))
+      color-mix(in srgb, var(--mason-cw-in-hi) var(--mason-carve-mix, 0%), transparent),
+    calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve, 0))
+      calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve, 0))
+      calc(3px * var(--mason-carve, 0))
+      color-mix(in srgb, var(--mason-cw-out-hi) var(--mason-carve-mix, 0%), transparent);
+  transition:
+    --mason-carve var(--mason-dur-morph) var(--mason-ease-depth),
+    --mason-carve-mix var(--mason-dur-morph) var(--mason-ease-depth);
+}
+
+/* Depth-morph state toggles composable with Tailwind variants (hover:, active:, data-[open]:) */
+@utility mason-is-carved {
+  --mason-carve: 1;
+  --mason-carve-mix: 100%;
+}
+
+@utility mason-is-extruded {
+  --mason-carve: 0;
+  --mason-carve-mix: 0%;
+}
+
+/* 7. Elevated Floating Stone Sheet (Dialog / Popover / Drawer / Select Popup / Toast) */
+@utility mason-sheet {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-bs-face-top) 0%,
+      var(--mason-bs-face-mid) 54%,
+      var(--mason-bs-face-bot) 100%
+    ) padding-box,
+    linear-gradient(
+      var(--mason-light-angle, 180deg),
+      var(--mason-bs-lip-hi) 0%,
+      var(--mason-bs-lip-mid1) 24%,
+      var(--mason-bs-lip-mid2) 70%,
+      var(--mason-bs-lip-lo) 100%
+    ) border-box;
+  box-shadow:
+    inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+      var(--mason-bs-in-hi),
+    inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+      var(--mason-bs-in-lo),
+    var(--mason-sheet-outer-shadow);
+}
+
+/* 8. Always-Dark Extruded Obsidian Hardware Slab (CodeSlab / ConsoleTrace) */
+@utility mason-obsidian-slab {
+  color-scheme: dark;
+  border: 1.5px solid transparent;
+  color: var(--mason-slab-ink);
+  background:
+    linear-gradient(var(--mason-light-angle, 180deg), #2f3138 0%, #24262c 54%, #1b1d22 100%)
+      padding-box,
+    linear-gradient(
+        var(--mason-light-angle, 180deg),
+        #4f535e 0%,
+        #343740 24%,
+        #1e2026 70%,
+        #0d0e11 100%
+      )
+      border-box;
+  box-shadow:
+    inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+      rgba(255, 255, 255, 0.13),
+    inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+      rgba(0, 0, 0, 0.42),
+    calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
+      var(--mason-obsidian-out-hi, rgba(255, 255, 255, 0.055)),
+    calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
+      var(--mason-obsidian-crease, rgba(0, 0, 0, 0.52)),
+    calc(var(--mason-lx, 0) * -3px) calc(var(--mason-ly, -1) * -3px) 5.5px -1px
+      var(--mason-obsidian-cast, rgba(0, 0, 0, 0.42));
+}
+
+/* 9. Engraved Hairline Seam with Subtle Catch-Light Etch */
+@utility mason-seam-b {
+  border-block-end: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+  box-shadow: 0 1px 0 var(--mason-sheet-seam-etch, transparent);
+}
+
+@utility mason-seam-t {
+  border-block-start: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+  box-shadow: inset 0 1px 0 var(--mason-sheet-seam-etch, transparent);
+}
+
+/* 10. Selected Stone Surface State (Replaces Extruded/Carved Depth Cleanly via twMerge) */
+@utility mason-selected-surface {
+  border: 1px solid var(--mason-selection-border);
+  background: var(--mason-selected-card-bg);
+  box-shadow: var(--mason-selected-card-shadow);
+}
+
+/* 11. Standardized Mason Keyboard Focus Ring */
+@utility mason-focus-ring {
+  outline: 2px solid var(--mason-focus-ring);
+  outline-offset: 2px;
+}

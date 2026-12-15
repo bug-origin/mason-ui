@@ -8,6 +8,7 @@ import {
 } from '../theme';
 import { masonEaseOut, masonSpringPill } from '../motion';
 import {
+  cn,
   mergeRefs,
   useCarvedPointerLight,
   useMasonMessages,
@@ -41,7 +42,10 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
       ref={mergeRefs(lightRef, ref)}
       type="button"
       data-slot="theme-toggle"
-      className={`mason-theme-toggle ${className}`.trim()}
+      className={cn(
+        'mason-theme-toggle inline-grid place-items-center w-mason-sm h-mason-sm min-w-[var(--mason-h-sm)] p-0 rounded-mason-sm text-mason-ink cursor-pointer',
+        className,
+      )}
       aria-label={label}
       title={label}
       onClick={() => {
@@ -109,7 +113,10 @@ function ThemeOptionCard({
       role="radio"
       aria-checked={active}
       data-mason-depth="raised"
-      className={`mason-theme-option ${active ? 'is-active' : ''}`.trim()}
+      className={cn(
+        'mason-theme-option relative flex items-start gap-2.5 px-[13px] py-3 rounded-mason-md mason-extruded text-start cursor-pointer',
+        active && 'is-active',
+      )}
       onClick={onClick}
     >
       {children}
@@ -161,7 +168,10 @@ export const ThemeModeSelector = forwardRef<HTMLDivElement, ThemeModeSelectorPro
       <div
         ref={ref}
         data-slot="theme-mode-selector"
-        className={`mason-theme-grid ${className}`.trim()}
+        className={cn(
+          'mason-theme-grid grid grid-cols-3 max-[720px]:grid-cols-1 gap-2.5',
+          className,
+        )}
         role="radiogroup"
         aria-label={ariaLabel ?? messages.themeModeAriaLabel}
       >
@@ -170,17 +180,24 @@ export const ThemeModeSelector = forwardRef<HTMLDivElement, ThemeModeSelectorPro
           const active = preference === opt.id;
           return (
             <ThemeOptionCard key={opt.id} active={active} onClick={() => setPreference(opt.id)}>
-              <span className="mason-theme-icon" aria-hidden="true">
+              <span
+                className="mason-theme-icon inline-grid place-items-center size-7 rounded-full text-white shrink-0"
+                aria-hidden="true"
+              >
                 <Icon size={15} />
               </span>
               <div className="mason-theme-copy">
-                <strong>{opt.label}</strong>
-                <small>{opt.hint}</small>
+                <strong className="block text-[12px] font-semibold text-mason-ink leading-[1.3]">
+                  {opt.label}
+                </strong>
+                <small className="block mt-[3px] text-[10.5px] text-mason-muted leading-[1.4]">
+                  {opt.hint}
+                </small>
               </div>
               {active && (
                 <motion.span
                   layoutId={ringId}
-                  className="mason-theme-active-ring"
+                  className="mason-theme-active-ring absolute -inset-px rounded-mason-md border-2 border-[var(--mason-selection-border)] pointer-events-none"
                   transition={masonSpringPill}
                   aria-hidden="true"
                 />
@@ -225,7 +242,10 @@ export const StoneFinishSelector = forwardRef<HTMLDivElement, StoneFinishSelecto
       <div
         ref={ref}
         data-slot="stone-finish-selector"
-        className={`mason-theme-grid mason-stone-finish-grid ${className}`.trim()}
+        className={cn(
+          'mason-theme-grid mason-stone-finish-grid grid grid-cols-2 max-[720px]:grid-cols-1 gap-2.5',
+          className,
+        )}
         role="radiogroup"
         aria-label={ariaLabel ?? messages.stoneSelectorAriaLabel}
       >
@@ -241,13 +261,19 @@ export const StoneFinishSelector = forwardRef<HTMLDivElement, StoneFinishSelecto
                 <i className="mason-stone-led" />
               </span>
               <div className="mason-theme-copy">
-                <strong>{opt.label}</strong>
-                {opt.hint && <small>{opt.hint}</small>}
+                <strong className="block text-[12px] font-semibold text-mason-ink leading-[1.3]">
+                  {opt.label}
+                </strong>
+                {opt.hint && (
+                  <small className="block mt-[3px] text-[10.5px] text-mason-muted leading-[1.4]">
+                    {opt.hint}
+                  </small>
+                )}
               </div>
               {active && (
                 <motion.span
                   layoutId={ringId}
-                  className="mason-theme-active-ring"
+                  className="mason-theme-active-ring absolute -inset-px rounded-mason-md border-2 border-[var(--mason-selection-border)] pointer-events-none"
                   transition={masonSpringPill}
                   aria-hidden="true"
                 />

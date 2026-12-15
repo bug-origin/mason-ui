@@ -45,6 +45,24 @@ import {
 
 export type { MasonControlSize };
 
+const INPUT_SIZE_CLASS: Record<MasonControlSize, string> = {
+  sm: 'mason-control--sm h-mason-sm px-mason-px-sm text-mason-sm rounded-mason-sm',
+  md: 'mason-control--md h-mason-md px-mason-px-md text-mason-md rounded-mason-md',
+  lg: 'mason-control--lg h-mason-lg px-mason-px-lg text-mason-lg rounded-mason-md',
+};
+
+const SELECT_TRIGGER_SIZE_CLASS: Record<MasonControlSize, string> = {
+  sm: 'mason-control--sm h-mason-sm ps-mason-px-sm pe-[9px] text-mason-sm rounded-mason-sm',
+  md: 'mason-control--md h-mason-md ps-mason-px-md pe-[11px] text-mason-md rounded-mason-md',
+  lg: 'mason-control--lg h-mason-lg ps-mason-px-lg pe-3.5 text-mason-lg rounded-mason-md',
+};
+
+const SHELL_ONLY_SIZE_CLASS: Record<MasonControlSize, string> = {
+  sm: 'mason-control--sm h-mason-sm text-mason-sm rounded-mason-sm',
+  md: 'mason-control--md h-mason-md text-mason-md rounded-mason-md',
+  lg: 'mason-control--lg h-mason-lg text-mason-lg rounded-mason-md',
+};
+
 export type InputSlot = 'shell' | 'input' | 'leadingIcon' | 'trailingIcon';
 
 export interface InputProps extends Omit<AriaInputProps, 'className' | 'size'> {
@@ -73,7 +91,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const shellLightRef = useCarvedPointerLight<HTMLDivElement>({
     disabled: Boolean(props.disabled) || !hasIcons,
   });
-  const sizeClass = size ? `mason-control--${size}` : '';
+  const sizeClass = size
+    ? INPUT_SIZE_CLASS[size]
+    : 'h-mason-control px-mason-px-md text-mason-md rounded-mason-md';
   if (!hasIcons) {
     return (
       <AriaInput
@@ -82,7 +102,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         data-slot="input"
         data-mason-depth="carved"
         data-mason-control={size}
-        className={cn('mason-input', sizeClass, classNames?.input, className)}
+        className={cn(
+          'mason-input w-full font-mason-sans text-mason-ink caret-[var(--mason-caret)]',
+          sizeClass,
+          classNames?.input,
+          className,
+        )}
       />
     );
   }
@@ -92,7 +117,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       data-slot="input-shell"
       data-mason-depth="carved"
       data-mason-control={size}
-      className={cn('mason-input-shell', sizeClass, classNames?.shell, className)}
+      className={cn(
+        'mason-input-shell flex items-center gap-[9px] w-full font-mason-sans text-mason-ink',
+        sizeClass,
+        classNames?.shell,
+        className,
+      )}
       data-disabled={props.disabled ? '' : undefined}
       data-invalid={props['aria-invalid'] ? '' : undefined}
     >
@@ -100,7 +130,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         <span
           data-slot="leading-icon"
           className={slotClass(
-            'mason-input-icon mason-input-icon--leading',
+            'mason-input-icon mason-input-icon--leading inline-flex items-center justify-center shrink-0',
             classNames,
             'leadingIcon',
           )}
@@ -113,13 +143,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         {...props}
         ref={ref}
         data-slot="input"
-        className={slotClass('mason-input-bare', classNames, 'input')}
+        className={slotClass(
+          'mason-input-bare flex-1 min-w-0 h-full border-0 bg-transparent text-mason-ink caret-[var(--mason-caret)] font-mason-sans text-[length:inherit] outline-none placeholder:text-mason-placeholder',
+          classNames,
+          'input',
+        )}
       />
       {trailingIcon && (
         <span
           data-slot="trailing-icon"
           className={slotClass(
-            'mason-input-icon mason-input-icon--trailing',
+            'mason-input-icon mason-input-icon--trailing inline-flex items-center justify-center shrink-0',
             classNames,
             'trailingIcon',
           )}
@@ -149,7 +183,10 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
       ref={mergeRefs(lightRef, ref)}
       data-slot="textarea"
       data-mason-depth="carved"
-      className={cn('mason-textarea', className)}
+      className={cn(
+        'mason-textarea w-full px-mason-px-md py-2.5 min-h-[82px] resize-y font-mason-sans text-mason-md leading-[1.55] text-mason-ink caret-[var(--mason-caret)] rounded-mason-md placeholder:text-mason-placeholder',
+        className,
+      )}
     />
   );
 });
@@ -208,11 +245,15 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
       isRequired={isRequired ?? required}
       isInvalid={isInvalid}
       data-slot="field"
-      className={cn('mason-field', classNames?.root, className)}
+      className={cn('mason-field flex flex-col gap-1.5', classNames?.root, className)}
     >
       <AriaLabel
         data-slot="label"
-        className={slotClass('mason-label', classNames, 'label')}
+        className={slotClass(
+          'mason-label text-[12px] font-semibold text-mason-ink tracking-[-0.01em]',
+          classNames,
+          'label',
+        )}
       >
         {label}
       </AriaLabel>
@@ -236,7 +277,11 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
         <AriaText
           slot="description"
           data-slot="description"
-          className={slotClass('mason-field-hint', classNames, 'description')}
+          className={slotClass(
+            'mason-field-hint text-[11.5px] text-mason-muted leading-[1.45]',
+            classNames,
+            'description',
+          )}
         >
           {description}
         </AriaText>
@@ -245,7 +290,11 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
         <AriaText
           slot="errorMessage"
           data-slot="error"
-          className={slotClass('mason-field-error', classNames, 'error')}
+          className={slotClass(
+            'mason-field-error text-[11.5px] text-mason-rose leading-[1.45]',
+            classNames,
+            'error',
+          )}
         >
           {errorMessage}
         </AriaText>
@@ -302,7 +351,7 @@ export function SelectRoot<T extends object = object>({
     <AriaSelect
       {...props}
       data-slot="select"
-      className={cn('mason-select-root', className)}
+      className={cn('mason-select-root flex flex-col gap-1.5 w-full', className)}
     >
       {(renderProps) => (
         <SelectCompoundContext.Provider
@@ -325,7 +374,11 @@ export function SelectLabel({ className, ...props }: SelectLabelProps) {
     <AriaLabel
       {...props}
       data-slot="label"
-      className={cn('mason-label', classNames?.label, className)}
+      className={cn(
+        'mason-label text-[12px] font-semibold text-mason-ink tracking-[-0.01em]',
+        classNames?.label,
+        className,
+      )}
     />
   );
 }
@@ -343,7 +396,9 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
       disabled: Boolean(props.isDisabled),
     });
     const resolvedSize = size ?? ctx.size;
-    const sizeClass = resolvedSize ? `mason-control--${resolvedSize}` : '';
+    const sizeClass = resolvedSize
+      ? SELECT_TRIGGER_SIZE_CLASS[resolvedSize]
+      : 'h-mason-control ps-mason-px-md pe-[11px] text-mason-md rounded-mason-md';
     return (
       <AriaButton
         {...props}
@@ -352,7 +407,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
         data-mason-depth="carved"
         data-mason-control={resolvedSize}
         className={cn(
-          'mason-select mason-select-trigger',
+          'mason-select mason-select-trigger flex items-center justify-between gap-2 w-full font-mason-sans text-mason-ink text-start cursor-pointer select-none',
           sizeClass,
           ctx.classNames?.trigger,
           className,
@@ -376,7 +431,7 @@ export function SelectValue<T extends object = object>({
     <AriaSelectValue
       {...props}
       data-slot="value"
-      className={cn('mason-select-value', classNames?.value, className)}
+      className={cn('mason-select-value truncate', classNames?.value, className)}
     />
   );
 }
@@ -391,7 +446,11 @@ export function SelectIndicator({ className, children }: SelectIndicatorProps) {
   return (
     <motion.span
       data-slot="indicator"
-      className={cn('mason-select-chevron', classNames?.indicator, className)}
+      className={cn(
+        'mason-select-chevron inline-flex items-center justify-center shrink-0',
+        classNames?.indicator,
+        className,
+      )}
       aria-hidden="true"
       initial={false}
       animate={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
@@ -417,8 +476,12 @@ export function SelectPopover({
       {...props}
       stone={stone ?? ctx.stone}
       containerPadding={containerPadding}
-      className={cn('mason-select-popover', ctx.classNames?.popover, className)}
-      motionClassName={cn('mason-select-popover-motion', motionClassName)}
+      className={cn(
+        'mason-select-popover min-w-[var(--trigger-width)] max-w-[min(360px,calc(100vw-24px))] p-[5px] rounded-[14px] overflow-hidden',
+        ctx.classNames?.popover,
+        className,
+      )}
+      motionClassName={cn('mason-select-popover-motion w-full', motionClassName)}
     />
   );
 }
@@ -437,7 +500,11 @@ export function SelectListBox<T extends object = object>({
     <AriaListBox
       {...props}
       data-slot="listbox"
-      className={cn('mason-select-listbox', classNames?.listbox, className)}
+      className={cn(
+        'mason-select-listbox flex flex-col gap-0.5 max-h-[min(360px,calc(var(--available-height,360px)-16px))] overflow-y-auto outline-none',
+        classNames?.listbox,
+        className,
+      )}
     />
   );
 }
@@ -471,20 +538,40 @@ export function SelectItem<T extends object = object>({
       {...props}
       textValue={resolvedTextValue}
       data-slot="item"
-      className={cn('mason-select-option', classNames?.item, className)}
+      className={cn(
+        'mason-select-option flex items-center gap-2.5 px-2.5 py-2 rounded-[8.5px] text-mason-md cursor-pointer outline-none select-none',
+        classNames?.item,
+        className,
+      )}
     >
-      {icon && <span className="mason-select-option-icon" aria-hidden="true">{icon}</span>}
-      <span className="mason-select-option-copy">
-        <AriaText slot="label" className="mason-select-option-label">{children}</AriaText>
+      {icon && (
+        <span
+          className="mason-select-option-icon inline-grid place-items-center size-[26px] rounded-[7px] shrink-0"
+          aria-hidden="true"
+        >
+          {icon}
+        </span>
+      )}
+      <span className="mason-select-option-copy flex flex-col gap-0.5 min-w-0 flex-1">
+        <AriaText slot="label" className="mason-select-option-label leading-[1.3] truncate">
+          {children}
+        </AriaText>
         {description && (
-          <AriaText slot="description" elementType="small" className="mason-select-option-desc">
+          <AriaText
+            slot="description"
+            elementType="small"
+            className="mason-select-option-desc text-[11px] leading-[1.35] text-mason-muted"
+          >
             {description}
           </AriaText>
         )}
       </span>
-      {badge && <span className="mason-select-option-badge">{badge}</span>}
+      {badge && <span className="mason-select-option-badge shrink-0">{badge}</span>}
       {showCheck && (
-        <span className="mason-select-option-check" aria-hidden="true">
+        <span
+          className="mason-select-option-check inline-grid place-items-center size-4 shrink-0 text-mason-emerald"
+          aria-hidden="true"
+        >
           <Check size={14} strokeWidth={2.5} className="mason-select-check-glyph" />
         </span>
       )}
@@ -504,7 +591,11 @@ export function SelectDescription({
     <AriaText
       slot="description"
       data-slot="description"
-      className={cn('mason-field-hint', classNames?.description, className)}
+      className={cn(
+        'mason-field-hint text-[11.5px] text-mason-muted leading-[1.45]',
+        classNames?.description,
+        className,
+      )}
     >
       {children}
     </AriaText>
@@ -523,7 +614,11 @@ export function SelectErrorMessage({
     <AriaText
       slot="errorMessage"
       data-slot="error"
-      className={cn('mason-field-error', classNames?.error, className)}
+      className={cn(
+        'mason-field-error text-[11.5px] text-mason-rose leading-[1.45]',
+        classNames?.error,
+        className,
+      )}
     >
       {children}
     </AriaText>
@@ -612,7 +707,7 @@ export const SelectField = forwardRef<HTMLDivElement, SelectFieldProps>(function
     <div
       ref={ref}
       data-slot="root"
-      className={cn('mason-field mason-select-field', classNames?.root, className)}
+      className={cn('mason-field mason-select-field flex flex-col gap-1.5', classNames?.root, className)}
       data-invalid={invalid ? '' : undefined}
       data-disabled={resolvedDisabled ? '' : undefined}
     >
@@ -634,9 +729,12 @@ export const SelectField = forwardRef<HTMLDivElement, SelectFieldProps>(function
       >
         {label && <Select.Label>{label}</Select.Label>}
         <Select.Trigger className={selectClassName}>
-          <span className="mason-select-value-wrap">
+          <span className="mason-select-value-wrap inline-flex items-center gap-2 min-w-0 flex-1">
             {selectedOption?.icon && (
-              <span className="mason-select-leading-icon" aria-hidden="true">
+              <span
+                className="mason-select-leading-icon inline-flex items-center justify-center text-mason-muted shrink-0"
+                aria-hidden="true"
+              >
                 {selectedOption.icon}
               </span>
             )}
@@ -701,7 +799,9 @@ export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(fun
   ref,
 ) {
   const lightRef = useCarvedPointerLight<HTMLDivElement>({ disabled: Boolean(disabled) });
-  const sizeClass = size ? `mason-control--${size}` : '';
+  const sizeClass = size
+    ? SHELL_ONLY_SIZE_CLASS[size]
+    : 'h-mason-control text-mason-md rounded-mason-md';
   return (
     <div
       ref={lightRef}
@@ -710,10 +810,17 @@ export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(fun
       data-mason-control={size}
       data-disabled={disabled ? '' : undefined}
       data-invalid={props['aria-invalid'] ? '' : undefined}
-      className={cn('mason-input-shell mason-native-select-shell', sizeClass, className)}
+      className={cn(
+        'mason-input-shell mason-native-select-shell relative flex items-center gap-[9px] w-full p-0 font-mason-sans text-mason-ink',
+        sizeClass,
+        className,
+      )}
     >
       {leadingIcon && (
-        <span className="mason-input-icon mason-input-icon--leading" aria-hidden="true">
+        <span
+          className="mason-input-icon mason-input-icon--leading inline-flex items-center justify-center shrink-0"
+          aria-hidden="true"
+        >
           {leadingIcon}
         </span>
       )}
@@ -726,7 +833,10 @@ export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(fun
       >
         {children}
       </select>
-      <span className="mason-native-select-chevron" aria-hidden="true">
+      <span
+        className="mason-native-select-chevron inline-flex items-center justify-center pointer-events-none"
+        aria-hidden="true"
+      >
         <ChevronDown size={15} />
       </span>
     </div>

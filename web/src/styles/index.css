@@ -1,7 +1,13 @@
 @import './layers.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source "..";
+@source "../../showcase";
 @import './tokens.css';
+@import './theme.css';
 @import './base.css';
 @import './physical-primitives.css';
+@import './utilities.css';
 @import './components/button.css';
 @import './components/surface.css';
 @import './components/layout.css';

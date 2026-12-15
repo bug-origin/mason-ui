@@ -93,8 +93,8 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       data-orientation={orientation}
       data-mason-depth={carved ? 'carved' : 'flush'}
       className={cn(
-        'mason-scroll-area',
-        carved && 'mason-scroll-area--carved',
+        'mason-scroll-area relative min-w-0 min-h-0 overflow-hidden',
+        carved && 'mason-scroll-area--carved rounded-[14px] mason-carved',
         classNames?.root,
         className,
       )}
@@ -106,8 +106,12 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
         data-slot="viewport"
         tabIndex={0}
         className={cn(
-          slotClass('mason-scroll-viewport', classNames, 'viewport'),
-          `mason-scroll-viewport--${orientation}`,
+          slotClass('mason-scroll-viewport size-full outline-none overscroll-contain', classNames, 'viewport'),
+          orientation === 'vertical'
+            ? 'mason-scroll-viewport--vertical overflow-y-auto overflow-x-hidden'
+            : orientation === 'horizontal'
+              ? 'mason-scroll-viewport--horizontal overflow-x-auto overflow-y-hidden'
+              : 'mason-scroll-viewport--both overflow-auto',
           fadeEdges && 'mason-scroll-viewport--fade',
         )}
         style={viewportStyle}

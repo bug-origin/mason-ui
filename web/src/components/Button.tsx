@@ -19,22 +19,22 @@ export type MasonButtonVariant =
 export type MasonButtonSize = 'sm' | 'md' | 'lg';
 
 export const buttonVariants = createVariants({
-  base: 'mason-btn',
+  base: 'mason-btn relative inline-flex items-center justify-center gap-[7px] font-mason-sans leading-none whitespace-nowrap no-underline select-none cursor-pointer overflow-hidden',
   variants: {
     variant: {
-      primary: 'mason-btn--primary',
-      stone: 'mason-btn--stone',
-      secondary: 'mason-btn--secondary',
-      outline: 'mason-btn--outline',
-      tertiary: 'mason-btn--tertiary',
-      ghost: 'mason-btn--ghost',
-      danger: 'mason-btn--danger',
-      'danger-soft': 'mason-btn--danger-soft',
+      primary: 'mason-btn--primary font-semibold',
+      stone: 'mason-btn--stone font-semibold',
+      secondary: 'mason-btn--secondary font-medium',
+      outline: 'mason-btn--outline font-medium',
+      tertiary: 'mason-btn--tertiary font-medium',
+      ghost: 'mason-btn--ghost font-medium',
+      danger: 'mason-btn--danger font-semibold',
+      'danger-soft': 'mason-btn--danger-soft font-medium',
     },
     size: {
-      sm: 'mason-btn--sm',
-      md: 'mason-btn--md',
-      lg: 'mason-btn--lg',
+      sm: 'mason-btn--sm h-mason-sm px-mason-px-sm text-mason-sm rounded-mason-sm',
+      md: 'mason-btn--md h-mason-control px-[var(--mason-control-px,var(--mason-px-md))] text-[length:var(--mason-control-fs,var(--mason-fs-md))] rounded-mason-md',
+      lg: 'mason-btn--lg h-mason-lg px-mason-px-lg text-mason-lg rounded-mason-md',
     },
     isIconOnly: {
       true: 'mason-btn--icon',
@@ -45,6 +45,11 @@ export const buttonVariants = createVariants({
       false: '',
     },
   },
+  compoundVariants: [
+    { when: { isIconOnly: true, size: 'sm' }, className: 'w-mason-sm px-0' },
+    { when: { isIconOnly: true, size: 'md' }, className: 'w-mason-control px-0' },
+    { when: { isIconOnly: true, size: 'lg' }, className: 'w-mason-lg px-0' },
+  ],
   defaultVariants: {
     variant: 'secondary',
     size: 'md',

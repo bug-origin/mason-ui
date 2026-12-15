@@ -48,7 +48,12 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
       ref={ref}
       data-slot="progress"
       data-tone={tone}
-      className={cn('mason-progress', `mason-progress--${size}`, classNames?.root, className)}
+      className={cn(
+        'mason-progress flex flex-col gap-1.5 w-full',
+        `mason-progress--${size}`,
+        classNames?.root,
+        className,
+      )}
       role="progressbar"
       aria-label={typeof label === 'string' ? label : messages.progressDefaultLabel}
       aria-valuemin={min}
@@ -57,7 +62,14 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
       aria-valuetext={isIndeterminate ? messages.progressIndeterminate : formatValue(safeValue)}
     >
       {(label || (showValue && !isIndeterminate)) && (
-        <div data-slot="head" className={slotClass('mason-progress-head', classNames, 'head')}>
+        <div
+          data-slot="head"
+          className={slotClass(
+            'mason-progress-head flex items-baseline justify-between gap-2.5',
+            classNames,
+            'head',
+          )}
+        >
           {label ? (
             <span data-slot="label" className={slotClass('mason-label', classNames, 'label')}>
               {label}
@@ -68,7 +80,11 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
           {showValue && !isIndeterminate && (
             <span
               data-slot="value"
-              className={slotClass('mason-progress-value mason-tabular', classNames, 'value')}
+              className={slotClass(
+                'mason-progress-value mason-tabular font-mason-mono text-[12px] font-semibold text-mason-ink',
+                classNames,
+                'value',
+              )}
             >
               <MasonNumber value={safeValue} format={formatValue} />
             </span>
@@ -78,17 +94,32 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
       <div
         data-slot="track"
         data-mason-depth="carved"
-        className={slotClass('mason-progress-track', classNames, 'track')}
+        className={slotClass(
+          cn(
+            'mason-progress-track relative w-full rounded-full bg-mason-well border border-mason-border-strong [box-shadow:var(--mason-recess)] overflow-hidden',
+            size === 'sm' ? 'h-[7px] p-px' : 'h-2.5 p-0.5',
+          ),
+          classNames,
+          'track',
+        )}
       >
         {isIndeterminate ? (
           <span
             data-slot="fill"
-            className={cn('mason-progress-beam', `mason-progress-fill--${tone}`, classNames?.fill)}
+            className={cn(
+              'mason-progress-beam block w-[34%] h-full rounded-full',
+              `mason-progress-fill--${tone}`,
+              classNames?.fill,
+            )}
           />
         ) : (
           <motion.span
             data-slot="fill"
-            className={cn('mason-progress-fill', `mason-progress-fill--${tone}`, classNames?.fill)}
+            className={cn(
+              'mason-progress-fill block size-full rounded-full origin-left',
+              `mason-progress-fill--${tone}`,
+              classNames?.fill,
+            )}
             initial={false}
             animate={{ transform: `scaleX(${ratio})` }}
             transition={masonSpringDetent}
@@ -119,10 +150,14 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
       aria-label={label ?? messages.spinnerDefaultLabel}
       data-slot="spinner"
       data-tone={tone}
-      className={cn('mason-spinner', `mason-spinner--${tone}`, className)}
+      className={cn(
+        'mason-spinner inline-flex items-center justify-center shrink-0',
+        tone === 'emerald' ? 'mason-spinner--emerald text-mason-emerald' : 'mason-spinner--current text-current',
+        className,
+      )}
       style={{ width: dim, height: dim }}
     >
-      <svg viewBox="0 0 24 24" fill="none" className="mason-spinner-svg" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" className="mason-spinner-svg size-full" aria-hidden="true">
         <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2.5" />
         <path
           d="M12 2.5A9.5 9.5 0 0 1 21.5 12"

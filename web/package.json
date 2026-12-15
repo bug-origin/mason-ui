@@ -1,7 +1,7 @@
 {
   "name": "@mason-ui/react",
   "version": "0.1.0",
-  "description": "Mason UI (石匠 UI) — Hand-polished black & white architectural stone React component library built on React Aria, Motion, and native CSS @layer architecture.",
+  "description": "Mason UI (石匠 UI) — Hand-polished black & white architectural stone React component library powered by Tailwind CSS v4, React Aria, Motion, WebGL, and native CSS @layer architecture.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -16,6 +16,8 @@
   "keywords": [
     "mason-ui",
     "react",
+    "tailwindcss",
+    "tailwind-v4",
     "ui-library",
     "design-system",
     "obsidian",
@@ -48,6 +50,10 @@
     "./theme": "./src/theme.ts",
     "./motion": "./src/motion.ts",
     "./styles.css": "./src/styles/index.css",
+    "./tailwind.css": "./src/styles/tailwind.css",
+    "./theme.css": "./src/styles/theme.css",
+    "./utilities.css": "./src/styles/utilities.css",
+    "./layers.css": "./src/styles/layers.css",
     "./styles/core.css": "./src/styles/core.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./styles/*": "./src/styles/*",
@@ -120,6 +126,10 @@
         "import": "./dist/motion.js"
       },
       "./styles.css": "./dist/styles.css",
+      "./tailwind.css": "./dist/tailwind.css",
+      "./theme.css": "./dist/theme.css",
+      "./utilities.css": "./dist/utilities.css",
+      "./layers.css": "./dist/layers.css",
       "./styles/core.css": "./dist/styles/core.css",
       "./tokens.css": "./dist/tokens.css",
       "./styles/*": "./dist/styles/*",
@@ -142,7 +152,13 @@
     "motion": ">=12.0.0",
     "react": ">=18.3.0 || >=19.0.0",
     "react-aria-components": ">=1.5.0",
-    "react-dom": ">=18.3.0 || >=19.0.0"
+    "react-dom": ">=18.3.0 || >=19.0.0",
+    "tailwindcss": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@internationalized/date": "^3.12.4",
@@ -156,5 +172,8 @@
     "react-dom": "^19.2.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.7"
+  },
+  "dependencies": {
+    "tailwind-merge": "^3.7.3"
   }
 }

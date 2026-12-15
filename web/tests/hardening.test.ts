@@ -101,6 +101,7 @@ import {
   VStack,
   assignRef,
   attachCarvedPointerLight,
+  cn,
   createToastStore,
   getCustomStonesStyleText,
   getMasonStoneDefinition,
@@ -768,7 +769,10 @@ describe('Mason UI — Packaging, Minified Modular CSS & RTL Logical Contracts',
     expect(statSync(corePath).size).toBeLessThan(110_000);
 
     for (const feature of [
-      '@layer theme,base,mason.tokens',
+      '@layer theme{',
+      '@layer base;',
+      '@layer mason.tokens{',
+      '@layer utilities{',
       '@property --mason-rim-power',
       'light-dark(',
       'color-mix(',
@@ -779,6 +783,10 @@ describe('Mason UI — Packaging, Minified Modular CSS & RTL Logical Contracts',
     ]) {
       expect(fullCss, `minified dist/styles.css missing ${feature}`).toContain(feature);
     }
+    expect(fullCss.indexOf('@layer base;')).toBeLessThan(fullCss.indexOf('@layer mason.tokens{'));
+    expect(fullCss.indexOf('@layer mason.workbench{')).toBeLessThan(
+      fullCss.indexOf('@layer utilities{'),
+    );
     expect(coreCss).toContain('@layer theme,base,mason.tokens');
     expect(coreCss).toContain('@property --mason-rim-power');
   });
@@ -854,5 +862,104 @@ describe('Mason UI — Worst-Case Data & Extreme Scale Resilience', () => {
     expect(html).toContain('aria-valuenow="100"');
     expect(html).toContain('aria-valuenow="0"');
     expect(elapsedMs).toBeLessThan(2000);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 8. Tailwind CSS v4 Core Engine (@theme, @utility, twMerge & Dual-Mode Build)
+// ---------------------------------------------------------------------------
+
+describe('Mason UI — Tailwind CSS v4 Core Engine & Dual-Mode Distribution', () => {
+  const pkgRoot = fileURLToPath(new URL('..', import.meta.url));
+  const stylesDir = resolve(pkgRoot, 'src/styles');
+
+  it('resolves Tailwind + Mason token & physical material conflicts deterministically via extended twMerge cn()', () => {
+    expect(
+      cn('px-4 py-2 rounded-mason-md h-mason-md mason-extruded', 'px-8 rounded-full h-12 mason-carved'),
+    ).toBe('py-2 px-8 rounded-full h-12 mason-carved');
+    expect(cn('mason-is-carved', 'mason-is-extruded')).toBe('mason-is-extruded');
+    expect(cn('mason-depth-morph', 'mason-selected-surface')).toBe('mason-selected-surface');
+    expect(cn('text-mason-sm text-mason-muted', 'text-mason-lg text-mason-ink')).toBe(
+      'text-mason-lg text-mason-ink',
+    );
+    expect(cn('bg-mason-canvas border-mason-border', 'bg-mason-surface border-mason-border-strong')).toBe(
+      'bg-mason-surface border-mason-border-strong',
+    );
+  });
+
+  it('bridges Mason tokens through @theme inline and registers physical stone @utility primitives', () => {
+    const themeCss = readFileSync(resolve(stylesDir, 'theme.css'), 'utf8');
+    const utilitiesCss = readFileSync(resolve(stylesDir, 'utilities.css'), 'utf8');
+    const pkg = JSON.parse(readFileSync(resolve(pkgRoot, 'package.json'), 'utf8'));
+
+    expect(themeCss).toContain('@theme inline');
+    for (const token of [
+      '--color-mason-canvas:',
+      '--color-mason-ink:',
+      '--color-mason-border:',
+      '--radius-mason-md:',
+      '--spacing-mason-md:',
+      '--text-mason-sm:',
+      '--text-mason-md:',
+      '--text-mason-lg:',
+      '--font-mason-sans:',
+    ]) {
+      expect(themeCss).toContain(token);
+    }
+
+    for (const util of [
+      '@utility mason-extruded',
+      '@utility mason-extruded-primary',
+      '@utility mason-extruded-danger',
+      '@utility mason-extruded-pill',
+      '@utility mason-carved',
+      '@utility mason-depth-morph',
+      '@utility mason-is-carved',
+      '@utility mason-is-extruded',
+      '@utility mason-sheet',
+      '@utility mason-obsidian-slab',
+      '@utility mason-selected-surface',
+      '@utility mason-seam-b',
+      '@utility mason-seam-t',
+      '@utility mason-focus-ring',
+    ]) {
+      expect(utilitiesCss).toContain(util);
+    }
+
+    for (const exp of ['./tailwind.css', './theme.css', './utilities.css', './layers.css']) {
+      expect(pkg.exports).toHaveProperty(exp);
+      expect(pkg.publishConfig.exports).toHaveProperty(exp);
+    }
+    expect(pkg.peerDependencies.tailwindcss).toBe('>=4.0.0');
+    expect(pkg.peerDependenciesMeta.tailwindcss.optional).toBe(true);
+  });
+
+  it('emits dual-mode Tailwind v4 entry (dist/tailwind.css) and precompiled zero-Preflight standalone dist/styles.css', () => {
+    const twPath = resolve(pkgRoot, 'dist/tailwind.css');
+    const stylesPath = resolve(pkgRoot, 'dist/styles.css');
+    if (!existsSync(twPath) || !existsSync(stylesPath)) return;
+
+    const twCss = readFileSync(twPath, 'utf8');
+    const stylesCss = readFileSync(stylesPath, 'utf8');
+
+    // Tailwind v4 consumer entry ships @source + @theme inline + @utility without pulling tailwindcss itself
+    expect(twCss).toContain('@source "./*.js";');
+    expect(twCss).toContain('@theme inline');
+    expect(twCss).toContain('@utility mason-extruded');
+    expect(twCss).toContain('@utility mason-carved');
+    expect(twCss).toContain('@utility mason-depth-morph');
+    expect(twCss).toContain('@utility mason-sheet');
+    expect(twCss).toContain('@utility mason-obsidian-slab');
+    expect(twCss).not.toMatch(/^\s*@import\s+['"]tailwindcss/m);
+
+    // Precompiled standalone bundle ships compiled @layer utilities + all Mason physical utilities, zero Preflight
+    expect(stylesCss).toContain('@layer utilities');
+    expect(stylesCss).toContain('.flex{display:flex}');
+    expect(stylesCss).toContain('.mason-extruded{');
+    expect(stylesCss).toContain('.mason-carved{');
+    expect(stylesCss).toContain('.mason-depth-morph{');
+    expect(stylesCss).toContain('.mason-sheet{');
+    expect(stylesCss).toContain('.mason-obsidian-slab{');
+    expect(stylesCss).not.toContain('@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}}');
   });
 });

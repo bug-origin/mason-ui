@@ -58,12 +58,20 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(function Tooltip
         offset={offset}
         {...surfaceAttrs}
         data-slot="tooltip"
-        className={cn('mason-tooltip', classNames?.tooltip, className)}
+        className={cn(
+          'mason-tooltip z-[120] bg-transparent border-0 shadow-none pointer-events-none',
+          classNames?.tooltip,
+          className,
+        )}
       >
         <span
           data-slot="inner"
           data-mason-depth="float"
-          className={slotClass('mason-tooltip-inner', classNames, 'inner')}
+          className={slotClass(
+            'mason-tooltip-inner inline-flex items-center gap-[7px] max-w-[260px] px-2.5 py-1.5 rounded-[10px] mason-sheet text-mason-ink text-[11.5px] font-medium leading-[1.35]',
+            classNames,
+            'inner',
+          )}
         >
           <span data-slot="text" className={slotClass('mason-tooltip-text', classNames, 'text')}>
             {content}
@@ -71,11 +79,17 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(function Tooltip
           {shortcut && shortcut.length > 0 && (
             <span
               data-slot="keys"
-              className={slotClass('mason-tooltip-keys', classNames, 'keys')}
+              className={slotClass(
+                'mason-tooltip-keys inline-flex items-center gap-0.5',
+                classNames,
+                'keys',
+              )}
               aria-hidden="true"
             >
               {shortcut.map((k, idx) => (
-                <Kbd key={`${k}-${idx}`}>{k}</Kbd>
+                <Kbd key={`${k}-${idx}`} className="min-h-[18px] px-[5px] text-[10px]">
+                  {k}
+                </Kbd>
               ))}
             </span>
           )}

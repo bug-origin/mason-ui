@@ -33,13 +33,17 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(func
       ref={ref}
       isInvalid={props.isInvalid ?? (errorMessage ? true : undefined)}
       data-slot="checkbox-group"
-      className={cn('mason-field', classNames?.root, className)}
+      className={cn('mason-field flex flex-col gap-1.5', classNames?.root, className)}
     >
       <FieldLabel label={label} classNames={classNames} />
       <div
         data-slot="items"
         data-orientation={orientation}
-        className={cn('mason-checkbox-items', classNames?.items)}
+        className={cn(
+          'mason-checkbox-items flex items-start',
+          orientation === 'horizontal' ? 'flex-row flex-wrap gap-x-4 gap-y-2' : 'flex-col gap-2.5',
+          classNames?.items,
+        )}
       >
         {children}
       </div>

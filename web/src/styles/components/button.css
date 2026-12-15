@@ -1,52 +1,13 @@
 /* ==========================================================================
-   Mason UI — Button & IconButton Styles (@layer mason.components)
-   120fps Directional 3D Volumetric Extruded Stone Lighting:
-   The entire relief illumination (outer stone-slope bloom, honed inner bevel,
-   chamfer gradient angle, diffuse face tilt, and opposite grounded shadow)
-   moves smoothly as one physical overhead light source following the pointer.
-   Zero separate border ring, zero upward hover bounce, zero filter blur.
+   Mason UI — Button & Toggle Physical Lighting (@layer mason.components)
+   Core layout, sizing, typography, and carved track material (`mason-carved`)
+   live in Tailwind v4 utilities (`Button.tsx`, `ToggleButton.tsx`). This module
+   retains the 120fps directional 3D convex <-> concave relief equations and
+   hover/active/expanded/selected physical state transitions.
    ========================================================================== */
 
 @layer mason.components {
-  /* --- ToggleButtonGroup (Carved Tracking Trough + Static Extruded Stone Active Pills) --- */
-  .mason-toggle-group {
-    --mason-rim-power: 0%;
-    --mason-lx: 0;
-    --mason-ly: 1;
-    --mason-light-angle: 0deg;
-    display: inline-flex;
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: 3px;
-    padding: 3px;
-    max-inline-size: 100%;
-    border-radius: var(--mason-radius-md);
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        var(--mason-cw-face-lit) 0%,
-        var(--mason-cw-face-mid) 48%,
-        var(--mason-cw-face-dark) 100%
-      ) padding-box,
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        var(--mason-cw-lip-hi) 0%,
-        var(--mason-cw-lip-mid1) 32%,
-        var(--mason-cw-lip-mid2) 76%,
-        var(--mason-cw-lip-lo) 100%
-      ) border-box;
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
-        var(--mason-cw-in-deep),
-      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-in-crease),
-      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
-        var(--mason-cw-in-hi),
-      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-out-hi);
-  }
-
+  /* --- ToggleButtonGroup Orientation & Item Extrusion --- */
   .mason-toggle-group[data-orientation='vertical'] {
     flex-direction: column;
   }
@@ -54,14 +15,6 @@
   .mason-toggle-item {
     --mason-extrude: 0;
     --mason-extrude-mix: 0%;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: calc(var(--mason-h-md) - 6px);
-    padding: 0 11px;
-    border-radius: calc(var(--mason-radius-md) - 3px);
     border: 1.5px solid transparent;
     background:
       linear-gradient(
@@ -90,37 +43,11 @@
         calc(var(--mason-extrude) * -1px)
         color-mix(in srgb, var(--mason-pill-cast) var(--mason-extrude-mix), transparent);
     color: var(--mason-muted);
-    font-family: var(--mason-font-sans);
-    font-size: var(--mason-fs-sm);
-    font-weight: 500;
-    line-height: 1;
-    white-space: nowrap;
-    cursor: pointer;
-    user-select: none;
-    outline: none;
     transition:
       color var(--mason-dur-enter) var(--mason-ease-out),
       transform 110ms var(--mason-ease-out),
       --mason-extrude 250ms var(--mason-ease-depth),
       --mason-extrude-mix 250ms var(--mason-ease-depth);
-  }
-
-  .mason-toggle-item--sm {
-    height: calc(var(--mason-h-sm) - 4px);
-    padding: 0 10px;
-    font-size: var(--mason-fs-sm);
-    border-radius: calc(var(--mason-radius-sm) - 2px);
-  }
-
-  .mason-toggle-item--lg {
-    height: calc(var(--mason-h-lg) - 6px);
-    padding: 0 14px;
-    font-size: var(--mason-fs-md);
-  }
-
-  .mason-toggle-item--icon {
-    padding: 0;
-    aspect-ratio: 1;
   }
 
   .mason-toggle-item svg {
@@ -139,13 +66,11 @@
     transform: scale(0.955);
   }
 
-  /* Active item inside ToggleButtonGroup smoothly extrudes out of the carved track */
   .mason-toggle-item.is-selected,
   .mason-toggle-item[data-selected] {
     --mason-extrude: 1;
     --mason-extrude-mix: 100%;
     color: var(--mason-rail-active-ink);
-    font-weight: 600;
   }
 
   .mason-toggle-item[data-focus-visible] {
@@ -158,30 +83,12 @@
     cursor: not-allowed;
   }
 
-  /* --- Button & IconButton Base --- */
+  /* --- Button Base Physics & Icon Transitions --- */
   .mason-btn {
     --mason-rim-power: 0%;
     --mason-carve: 0;
     --mason-carve-mix: 0%;
-    --mason-lx: 0;
-    --mason-ly: -1;
-    --mason-light-angle: 180deg;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    font-family: var(--mason-font-sans);
-    font-weight: 500;
-    line-height: 1;
-    white-space: nowrap;
-    text-decoration: none;
-    user-select: none;
-    -webkit-user-select: none;
-    cursor: pointer;
-    border-radius: var(--mason-radius-md);
     border: 1px solid transparent;
-    overflow: hidden;
     transition:
       transform var(--mason-dur-press-out) var(--mason-ease-depth),
       --mason-carve var(--mason-dur-press-out) var(--mason-ease-depth),
@@ -214,45 +121,7 @@
     opacity: var(--mason-disabled-opacity);
   }
 
-  .mason-btn--sm {
-    height: var(--mason-h-sm);
-    padding: 0 var(--mason-px-sm);
-    font-size: var(--mason-fs-sm);
-    border-radius: var(--mason-radius-sm);
-  }
-
-  .mason-btn--md {
-    height: var(--mason-control-h);
-    padding: 0 var(--mason-px-md);
-    font-size: var(--mason-fs-md);
-    border-radius: var(--mason-radius-md);
-  }
-
-  .mason-btn--lg {
-    height: var(--mason-h-lg);
-    padding: 0 var(--mason-px-lg);
-    font-size: var(--mason-fs-lg);
-    border-radius: var(--mason-radius-md);
-  }
-
-  .mason-btn--icon.mason-btn--sm {
-    width: var(--mason-h-sm);
-    padding: 0;
-  }
-
-  .mason-btn--icon.mason-btn--md {
-    width: var(--mason-control-h);
-    padding: 0;
-  }
-
-  .mason-btn--icon.mason-btn--lg {
-    width: var(--mason-h-lg);
-    padding: 0;
-  }
-
-  /* --- Unified Monolithic Extruded ↔ Carved 3D Relief Lighting (Primary, Stone, Secondary, Danger) ---
-     Continuously morphs between convex extruded bevel (--mason-carve: 0) and carved concave well
-     (--mason-carve: 1) via Houdini @property interpolation along the live 360° directional light axis. */
+  /* --- Unified Monolithic Extruded <-> Carved 3D Relief Lighting (Primary, Stone, Secondary, Danger) --- */
   .mason-btn--primary,
   .mason-btn--stone,
   .mason-btn--secondary,
@@ -347,7 +216,6 @@
         color-mix(in srgb, var(--mason-bc-out-hi) var(--mason-carve-mix), transparent);
   }
 
-  /* Primary CTA: Honed Obsidian (Light / Limestone) / Glazed Ceramic (Dark / Basalt) */
   .mason-btn--primary {
     --mason-b-face-top: var(--mason-bp-face-top);
     --mason-b-face-hi: var(--mason-bp-face-hi);
@@ -366,7 +234,6 @@
     --mason-b-crease: var(--mason-bp-crease);
     --mason-b-cast: var(--mason-bp-cast);
     color: var(--mason-cta-ink);
-    font-weight: 600;
   }
 
   .mason-btn--primary:disabled,
@@ -379,7 +246,6 @@
     opacity: 1;
   }
 
-  /* Always Monolithic Extruded Volcanic Obsidian Stone in BOTH modes */
   .mason-btn--stone {
     --mason-b-face-top: #32343b;
     --mason-b-face-hi: #32343b;
@@ -398,10 +264,8 @@
     --mason-b-crease: rgba(0, 0, 0, 0.52);
     --mason-b-cast: rgba(0, 0, 0, 0.42);
     color: var(--mason-stone-ink);
-    font-weight: 600;
   }
 
-  /* Monolithic Extruded Stone Key (exact convex inverse of carved recessed well) */
   .mason-btn--secondary {
     --mason-b-face-top: var(--mason-bs-face-top);
     --mason-b-face-hi: var(--mason-bs-face-hi);
@@ -433,7 +297,6 @@
     color: var(--mason-ink);
   }
 
-  /* Semantic Rose Danger & Soft Danger (Extruded Rose-Mineral Relief, zero harsh flat stroke) */
   .mason-btn--danger,
   .mason-btn--danger-soft {
     --mason-b-face-top: var(--mason-bd-face-top);
@@ -453,14 +316,9 @@
     --mason-b-crease: var(--mason-bd-crease);
     --mason-b-cast: var(--mason-bd-cast);
     color: var(--mason-rose);
-    font-weight: 600;
   }
 
-  .mason-btn--danger-soft {
-    font-weight: 500;
-  }
-
-  /* --- Flush / Quiet Variants (Continuously Morph From Transparent/Flush Into CNC Carved Concave Socket) --- */
+  /* --- Flush / Quiet Variants (Continuously Morph Into CNC Carved Concave Socket) --- */
   .mason-btn--outline,
   .mason-btn--tertiary,
   .mason-btn--ghost {
@@ -524,7 +382,6 @@
         color-mix(in srgb, var(--mason-cw-out-hi) var(--mason-carve-mix), transparent);
   }
 
-  /* Crisp Hairline Outline */
   .mason-btn--outline {
     --mason-btn-flush-border: var(--mason-border-strong);
     --mason-btn-base-fill: transparent;
@@ -532,7 +389,6 @@
     color: var(--mason-ink);
   }
 
-  /* Quiet Tertiary */
   .mason-btn--tertiary {
     --mason-btn-flush-border: var(--mason-border);
     --mason-btn-base-fill: var(--mason-subtle);
@@ -540,7 +396,6 @@
     color: var(--mason-body);
   }
 
-  /* Quiet Ghost & IconButton */
   .mason-btn--ghost {
     --mason-btn-flush-border: transparent;
     --mason-btn-base-fill: transparent;
@@ -572,7 +427,7 @@
     }
   }
 
-  /* --- Smooth Convex → Concave Press, Open & Locked Transitions (Always After Hover) --- */
+  /* --- Smooth Convex -> Concave Press, Open & Locked Transitions (Always After Hover) --- */
   .mason-btn:not(:disabled):not([data-disabled]):active,
   .mason-btn[data-pressed]:not(:disabled):not([data-disabled]) {
     --mason-rim-power: 0%;
@@ -587,7 +442,6 @@
       color 110ms var(--mason-ease-out);
   }
 
-  /* Sustained open state (DropdownMenu / Popover / Disclosure): deliberate smooth sink into concave well */
   .mason-btn[aria-expanded='true']:not(:disabled):not([data-disabled]) {
     --mason-rim-power: 0%;
     --mason-carve: 1;
@@ -613,7 +467,6 @@
     color: var(--mason-ink);
   }
 
-  /* Standalone ToggleButton: smoothly sinks into CNC-carved concave socket with luminous emerald accent */
   .mason-btn.mason-toggle-standalone {
     transition:
       transform 280ms var(--mason-ease-depth),
@@ -630,7 +483,6 @@
     --mason-carve: 1;
     --mason-carve-mix: 100%;
     color: var(--mason-ink);
-    font-weight: 600;
   }
 
   .mason-btn.mason-toggle-standalone.is-selected svg,

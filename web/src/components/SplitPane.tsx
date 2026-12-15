@@ -227,10 +227,15 @@ export const SplitPane = forwardRef<HTMLDivElement, SplitPaneProps>(function Spl
       data-dragging={dragging ? '' : undefined}
       data-mason-depth={framed ? 'raised' : 'flush'}
       className={cn(
-        'mason-split',
-        `mason-split--${orientation}`,
-        framed && 'mason-split--framed',
-        dragging && 'is-dragging',
+        'mason-split relative flex w-full min-w-0 min-h-[120px] overflow-hidden [contain:layout_style]',
+        orientation === 'horizontal'
+          ? 'mason-split--horizontal flex-row'
+          : 'mason-split--vertical flex-col',
+        framed && 'mason-split--framed rounded-[16px] mason-extruded',
+        dragging &&
+          (orientation === 'horizontal'
+            ? 'is-dragging select-none cursor-col-resize'
+            : 'is-dragging select-none cursor-row-resize'),
         classNames?.root,
         className,
       )}
@@ -238,7 +243,11 @@ export const SplitPane = forwardRef<HTMLDivElement, SplitPaneProps>(function Spl
     >
       <div
         data-slot="primary"
-        className={slotClass('mason-split-pane mason-split-primary', classNames, 'primary')}
+        className={slotClass(
+          'mason-split-pane mason-split-primary min-w-0 min-h-0 overflow-auto',
+          classNames,
+          'primary',
+        )}
       >
         {primary}
       </div>
@@ -252,7 +261,11 @@ export const SplitPane = forwardRef<HTMLDivElement, SplitPaneProps>(function Spl
         aria-valuemax={Math.round(safeMax * 100)}
         aria-valuenow={Math.round(ratio * 100)}
         data-slot="handle"
-        className={slotClass('mason-split-handle', classNames, 'handle')}
+        className={slotClass(
+          'mason-split-handle relative flex items-center justify-center shrink-0 touch-none outline-none bg-[var(--mason-sheet-footer-bg,transparent)]',
+          classNames,
+          'handle',
+        )}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
@@ -262,14 +275,22 @@ export const SplitPane = forwardRef<HTMLDivElement, SplitPaneProps>(function Spl
       >
         <span
           data-slot="grip"
-          className={slotClass('mason-split-grip', classNames, 'grip')}
+          className={slotClass(
+            'mason-split-grip block rounded-full bg-mason-muted opacity-[0.42]',
+            classNames,
+            'grip',
+          )}
           aria-hidden="true"
         />
       </div>
 
       <div
         data-slot="secondary"
-        className={slotClass('mason-split-pane mason-split-secondary', classNames, 'secondary')}
+        className={slotClass(
+          'mason-split-pane mason-split-secondary min-w-0 min-h-0 overflow-auto flex-1',
+          classNames,
+          'secondary',
+        )}
       >
         {secondary}
       </div>

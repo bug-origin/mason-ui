@@ -76,9 +76,10 @@ function TagChip({
       }
       transition={{ layout: masonSpringStone, ...masonSpringCeramic }}
       className={cn(
-        'mason-tag',
+        'mason-tag inline-flex items-center h-7 rounded-mason-sm text-[12px] overflow-hidden',
         `mason-tag--${tone}`,
         selectable && 'is-selectable',
+        isRaised ? 'font-semibold' : 'font-medium',
         selected && 'is-selected',
         item.disabled && 'is-disabled',
         classNames?.tag,
@@ -87,22 +88,22 @@ function TagChip({
       {selectable ? (
         <button
           type="button"
-          className="mason-tag-btn"
+          className="mason-tag-btn inline-flex items-center gap-[5px] h-full px-2.5 border-0 bg-transparent text-inherit [font:inherit] cursor-pointer"
           aria-pressed={selected}
           disabled={item.disabled}
           onClick={() => onToggle?.(item.id)}
         >
           {item.icon && (
-            <span className="mason-tag-icon" aria-hidden="true">
+            <span className="mason-tag-icon inline-flex items-center" aria-hidden="true">
               {item.icon}
             </span>
           )}
           <span>{item.label}</span>
         </button>
       ) : (
-        <span className="mason-tag-text">
+        <span className="mason-tag-text inline-flex items-center gap-[5px] h-full px-2.5 border-0 bg-transparent text-inherit [font:inherit]">
           {item.icon && (
-            <span className="mason-tag-icon" aria-hidden="true">
+            <span className="mason-tag-icon inline-flex items-center" aria-hidden="true">
               {item.icon}
             </span>
           )}
@@ -113,7 +114,11 @@ function TagChip({
         <button
           type="button"
           data-slot="remove"
-          className={slotClass('mason-tag-remove', classNames, 'remove')}
+          className={slotClass(
+            'mason-tag-remove inline-grid place-items-center size-[22px] me-[3px] border-0 rounded-mason-xs bg-transparent text-inherit opacity-70 cursor-pointer',
+            classNames,
+            'remove',
+          )}
           aria-label={messages.tagRemove(typeof item.label === 'string' ? item.label : item.id)}
           onClick={() => onRemove(item.id)}
         >
@@ -144,7 +149,7 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGr
     <div
       ref={ref}
       data-slot="tag-group"
-      className={cn('mason-tag-group', classNames?.root, className)}
+      className={cn('mason-tag-group flex flex-col gap-2', classNames?.root, className)}
     >
       {label && (
         <span data-slot="label" className={slotClass('mason-label', classNames, 'label')}>
@@ -153,7 +158,7 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGr
       )}
       <div
         data-slot="list"
-        className={slotClass('mason-tag-list', classNames, 'list')}
+        className={slotClass('mason-tag-list flex flex-wrap gap-[7px]', classNames, 'list')}
         role="group"
         aria-label={typeof label === 'string' ? label : ariaLabel ?? messages.tagGroupAriaLabel}
       >

@@ -16,6 +16,12 @@ import { buttonVariants } from './Button';
 
 const ToggleGroupContext = createContext(false);
 
+const TOGGLE_ITEM_SIZE_CLASS: Record<MasonControlSize, string> = {
+  sm: 'mason-toggle-item--sm h-[calc(var(--mason-h-sm)-4px)] px-2.5 text-mason-sm rounded-[calc(var(--mason-radius-sm)-2px)]',
+  md: 'mason-toggle-item--md h-[calc(var(--mason-h-md)-6px)] px-[11px] text-mason-sm rounded-[calc(var(--mason-radius-md)-3px)]',
+  lg: 'mason-toggle-item--lg h-[calc(var(--mason-h-lg)-6px)] px-3.5 text-mason-md rounded-[calc(var(--mason-radius-md)-3px)]',
+};
+
 export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, 'className'> {
   size?: MasonControlSize;
   isIconOnly?: boolean;
@@ -43,10 +49,10 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(fun
         data-size={resolvedSize}
         className={({ isSelected }) =>
           cn(
-            'mason-toggle-item',
-            `mason-toggle-item--${resolvedSize}`,
-            isIconOnly && 'mason-toggle-item--icon',
-            isSelected && 'is-selected',
+            'mason-toggle-item relative inline-flex items-center justify-center gap-1.5 font-mason-sans leading-none whitespace-nowrap cursor-pointer select-none outline-none',
+            TOGGLE_ITEM_SIZE_CLASS[resolvedSize],
+            isIconOnly && 'mason-toggle-item--icon px-0 aspect-square',
+            isSelected ? 'is-selected font-semibold' : 'font-medium',
             className,
           )
         }
@@ -69,7 +75,7 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(fun
             isIconOnly,
           }),
           'mason-toggle-standalone',
-          isSelected && 'is-selected',
+          isSelected && 'is-selected font-semibold',
           className,
         )
       }
@@ -96,7 +102,10 @@ export const ToggleButtonGroup = forwardRef<HTMLDivElement, ToggleButtonGroupPro
           ref={mergeRefs(trackLightRef, ref)}
           data-slot="toggle-button-group"
           data-mason-depth="carved"
-          className={cn('mason-toggle-group', className)}
+          className={cn(
+            'mason-toggle-group inline-flex items-stretch flex-wrap gap-[3px] p-[3px] max-w-full rounded-mason-md mason-carved',
+            className,
+          )}
         />
       </ToggleGroupContext.Provider>
     );

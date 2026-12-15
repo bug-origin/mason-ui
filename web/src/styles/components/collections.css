@@ -1,49 +1,17 @@
 /* ==========================================================================
-   Mason UI — ListBox & Table Architectural Stone Collections
+   Mason UI — ListBox & Table Physical Mechanics (@layer mason.components)
+   Core layout, padding, typography, and stone materials (`mason-carved`,
+   `mason-extruded`, `mason-seam-b`) live in Tailwind v4 utilities across
+   `ListBox.tsx` and `Table.tsx`. This module retains selected option extrusion
+   morphs, table row/header interactive states, and forced-colors guards.
    ========================================================================== */
 
 @layer mason.components {
-  /* --- ListBox (Carved Directional-Light Mineral Tray + Extruded Selected Plaques) --- */
-  .mason-list-box {
-    --mason-rim-power: 0%;
-    --mason-lx: 0;
-    --mason-ly: 1;
-    --mason-light-angle: 0deg;
-    gap: 4px;
-    padding: 6px;
-    border-radius: 14px;
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        var(--mason-cw-face-lit) 0%,
-        var(--mason-cw-face-mid) 48%,
-        var(--mason-cw-face-dark) 100%
-      ) padding-box,
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        var(--mason-cw-lip-hi) 0%,
-        var(--mason-cw-lip-mid1) 32%,
-        var(--mason-cw-lip-mid2) 76%,
-        var(--mason-cw-lip-lo) 100%
-      ) border-box;
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
-        var(--mason-cw-in-deep),
-      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-in-crease),
-      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
-        var(--mason-cw-in-hi),
-      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-out-hi);
-    overscroll-behavior: contain;
-  }
-
+  /* --- ListBox Selected Plaque Extrusion Morph --- */
   .mason-list-box .mason-select-option {
     --mason-extrude: 0;
     --mason-extrude-mix: 0%;
     --mason-option-hover: transparent;
-    padding: 8px 10px;
     border-radius: 9px;
     border: 1.5px solid transparent;
     background:
@@ -104,77 +72,9 @@
     outline-offset: 2px;
   }
 
-  .mason-collection-empty {
-    display: block;
-    padding: 20px 12px;
-    color: var(--mason-muted);
-    text-align: center;
-    font: 400 var(--mason-fs-sm) / 1.5 var(--mason-font-sans);
-  }
-
-  /* --- Table (Monolithic Extruded Button-Bevel Stone Ledger + Recessed Plinth Header) --- */
-  .mason-table-container {
-    --mason-lx: 0;
-    --mason-ly: -1;
-    --mason-light-angle: 180deg;
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: auto;
-    border-radius: 14px;
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(
-        var(--mason-light-angle, 180deg),
-        var(--mason-bs-face-top) 0%,
-        var(--mason-bs-face-mid) 54%,
-        var(--mason-bs-face-bot) 100%
-      ) padding-box,
-      linear-gradient(
-        var(--mason-light-angle, 180deg),
-        var(--mason-bs-lip-hi) 0%,
-        var(--mason-bs-lip-mid1) 24%,
-        var(--mason-bs-lip-mid2) 70%,
-        var(--mason-bs-lip-lo) 100%
-      ) border-box;
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
-        var(--mason-bs-in-hi),
-      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
-        var(--mason-bs-in-lo),
-      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
-        var(--mason-bs-out-hi),
-      calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
-        var(--mason-bs-crease),
-      calc(var(--mason-lx, 0) * -3px) calc(var(--mason-ly, -1) * -3px) 5.5px -1px
-        var(--mason-bs-cast);
-    overscroll-behavior-inline: contain;
-    contain: layout style;
-  }
-
-  .mason-data-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    color: var(--mason-body);
-    font: 400 var(--mason-fs-md) / 1.45 var(--mason-font-sans);
-    font-variant-numeric: tabular-nums;
-    text-align: start;
-    outline: none;
-  }
-
+  /* --- Table Interactive States, Corner Clipping & Sort Indicators --- */
   .mason-table-column {
-    padding: 9px 13px;
-    background: var(--mason-sheet-footer-bg, var(--mason-well-soft));
-    border-block-end: 1px solid var(--mason-sheet-seam, var(--mason-border-strong));
-    box-shadow: 0 1px 0 var(--mason-sheet-seam-etch, transparent);
     color: var(--mason-muted);
-    font-weight: 600;
-    font-size: 11.5px;
-    letter-spacing: 0.02em;
-    text-align: start;
-    white-space: nowrap;
     transition:
       background-color 140ms var(--mason-ease-out),
       color 140ms var(--mason-ease-out);
@@ -188,14 +88,7 @@
     border-start-end-radius: 13px;
   }
 
-  .mason-table-column-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
   .mason-table-sort-icon {
-    flex-shrink: 0;
     opacity: 0.42;
     transition:
       opacity 140ms var(--mason-ease-out),
@@ -231,16 +124,8 @@
   }
 
   .mason-table-cell {
-    padding: 10px 13px;
     border-block-end: 1px solid var(--mason-sheet-seam, var(--mason-divider));
-    text-align: start;
-    font-weight: 400;
     transition: box-shadow 140ms var(--mason-ease-out);
-  }
-
-  .mason-table-cell[role='rowheader'] {
-    color: var(--mason-ink);
-    font-weight: 560;
   }
 
   .mason-table-row:last-child .mason-table-cell {
@@ -253,10 +138,6 @@
 
   .mason-table-row:last-child .mason-table-cell:last-child {
     border-end-end-radius: 13px;
-  }
-
-  .mason-data-table [data-align='end'] {
-    text-align: end;
   }
 
   .mason-table-row[data-selection-mode],

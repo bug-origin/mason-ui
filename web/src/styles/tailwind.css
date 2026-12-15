@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Mason UI (石匠 UI) — Official Tailwind CSS v4 Entry
+   Usage in any Tailwind CSS v4 host application:
+     @import "@mason-ui/react/tailwind.css";
+     @import "tailwindcss";
+   ========================================================================== */
+
+@source "..";
+
+@import './layers.css';
+@import './tokens.css';
+@import './theme.css';
+@import './base.css';
+@import './physical-primitives.css';
+@import './utilities.css';
+@import './components/button.css';
+@import './components/surface.css';
+@import './components/layout.css';
+@import './components/form.css';
+@import './components/collections.css';
+@import './components/dates.css';
+@import './components/navigation.css';
+@import './components/feedback.css';
+@import './components/overlay.css';
+@import './materials.css';
+@import './workbench.css';

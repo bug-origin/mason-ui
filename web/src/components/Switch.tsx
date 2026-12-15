@@ -31,16 +31,26 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(
 
   const content = children ?? (
     (label || description) && (
-      <span data-slot="copy" className={slotClass('mason-switch-copy', classNames, 'copy')}>
+      <span
+        data-slot="copy"
+        className={slotClass('mason-switch-copy flex flex-col gap-0.5', classNames, 'copy')}
+      >
         {label && (
-          <span data-slot="label" className={slotClass('mason-switch-label', classNames, 'label')}>
+          <span
+            data-slot="label"
+            className={slotClass('mason-switch-label font-medium text-mason-ink', classNames, 'label')}
+          >
             {label}
           </span>
         )}
         {description && (
           <small
             data-slot="description"
-            className={slotClass('mason-switch-desc', classNames, 'description')}
+            className={slotClass(
+              'mason-switch-desc text-[11.5px] text-mason-muted',
+              classNames,
+              'description',
+            )}
           >
             {description}
           </small>
@@ -54,7 +64,12 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(
       {...props}
       ref={mergeRefs(rootRef, ref)}
       data-slot="switch"
-      className={cn('mason-switch', `mason-switch--${labelPosition}`, classNames?.root, className)}
+      className={cn(
+        'mason-switch relative inline-flex items-center justify-between gap-3 cursor-pointer select-none text-mason-body text-[13.5px]',
+        `mason-switch--${labelPosition}`,
+        classNames?.root,
+        className,
+      )}
     >
       {({ isPressed, isHovered, isDisabled }) => (
         <>
@@ -63,14 +78,18 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(
             ref={trackLightRef}
             data-slot="track"
             data-mason-depth="carved"
-            className={slotClass('mason-switch-track', classNames, 'track')}
+            className={slotClass(
+              'mason-switch-track relative inline-flex items-center rounded-full shrink-0 pointer-events-none',
+              classNames,
+              'track',
+            )}
             aria-hidden="true"
           >
             <motion.span
               layout
               data-slot="thumb"
               data-mason-depth="raised"
-              className={slotClass('mason-switch-thumb', classNames, 'thumb')}
+              className={slotClass('mason-switch-thumb rounded-full', classNames, 'thumb')}
               animate={{
                 transform: isDisabled
                   ? 'scaleX(1) scaleY(1)'

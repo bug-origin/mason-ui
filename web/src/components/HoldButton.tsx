@@ -181,7 +181,7 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
       }}
       transition={masonSpringCeramic}
       className={cn(
-        'mason-hold-btn',
+        'mason-hold-btn relative inline-flex items-center justify-center h-mason-control px-mason-px-lg rounded-mason-md font-mason-sans text-mason-md font-medium cursor-pointer overflow-hidden select-none',
         size && `mason-control--${size}`,
         `mason-hold-btn--${tone}`,
         holding && 'is-holding',
@@ -210,12 +210,23 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
         }
       }}
     >
-      <span data-slot="base" className={slotClass('mason-hold-base', classNames, 'base')}>
+      <span
+        data-slot="base"
+        className={slotClass(
+          'mason-hold-base inline-flex items-center justify-center gap-[7px] whitespace-nowrap',
+          classNames,
+          'base',
+        )}
+      >
         {labelContent}
       </span>
       <motion.span
         data-slot="fill"
-        className={slotClass('mason-hold-fill', classNames, 'fill')}
+        className={slotClass(
+          'mason-hold-fill absolute inset-[3px] inline-flex items-center justify-center gap-[7px] whitespace-nowrap rounded-[var(--mason-hold-fill-r)] border border-transparent text-white font-medium pointer-events-none',
+          classNames,
+          'fill',
+        )}
         aria-hidden="true"
         style={{ clipPath: fillClipPath, opacity: fillOpacity }}
       >

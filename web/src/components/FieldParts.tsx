@@ -21,6 +21,12 @@ export interface FieldPresentation {
 
 type MessageClasses = SlotClassNames<'label' | 'description' | 'error'>;
 
+const GROUP_SIZE_CLASS: Record<MasonControlSize, string> = {
+  sm: 'mason-control--sm h-mason-sm px-mason-px-sm text-mason-sm rounded-mason-sm',
+  md: 'mason-control--md h-mason-md px-mason-px-md text-mason-md rounded-mason-md',
+  lg: 'mason-control--lg h-mason-lg px-mason-px-lg text-mason-lg rounded-mason-md',
+};
+
 export function FieldLabel({
   label,
   classNames,
@@ -29,7 +35,13 @@ export function FieldLabel({
   classNames?: MessageClasses;
 }) {
   return label != null ? (
-    <Label data-slot="label" className={cn('mason-label', classNames?.label)}>
+    <Label
+      data-slot="label"
+      className={cn(
+        'mason-label text-[12px] font-semibold text-mason-ink tracking-[-0.01em]',
+        classNames?.label,
+      )}
+    >
       {label}
     </Label>
   ) : null;
@@ -46,12 +58,21 @@ export function FieldMessages({
         <Text
           slot="description"
           data-slot="description"
-          className={cn('mason-field-hint', classNames?.description)}
+          className={cn(
+            'mason-field-hint text-[11.5px] text-mason-muted leading-[1.45]',
+            classNames?.description,
+          )}
         >
           {description}
         </Text>
       )}
-      <FieldError data-slot="error" className={cn('mason-field-error', classNames?.error)}>
+      <FieldError
+        data-slot="error"
+        className={cn(
+          'mason-field-error text-[11.5px] text-mason-rose leading-[1.45]',
+          classNames?.error,
+        )}
+      >
         {errorMessage}
       </FieldError>
     </>
@@ -78,8 +99,10 @@ export function CarvedFieldGroup({
     'data-mason-depth': 'carved',
     'data-mason-control': density,
     className: cn(
-      'mason-input-shell mason-field-group',
-      density && `mason-control--${density}`,
+      'mason-input-shell mason-field-group flex items-center gap-[9px] w-full min-w-0 font-mason-sans text-mason-ink',
+      density
+        ? GROUP_SIZE_CLASS[density]
+        : 'h-mason-control px-mason-px-md text-mason-md rounded-mason-md',
       className,
     ),
   };

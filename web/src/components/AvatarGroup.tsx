@@ -56,6 +56,12 @@ function GroupAvatarTile({
   );
 }
 
+const AVATAR_GROUP_SIZE_CLASS: Record<MasonAvatarSize, string> = {
+  sm: 'gap-1 p-[3px] rounded-[10px]',
+  md: 'gap-[5px] p-1 rounded-[13px]',
+  lg: 'gap-1.5 p-1 rounded-[15px]',
+};
+
 function OverflowTrigger({
   count,
   label,
@@ -75,7 +81,7 @@ function OverflowTrigger({
       data-mason-depth="raised"
       aria-label={label}
       className={cn(
-        'mason-avatar mason-avatar-overflow',
+        'mason-avatar mason-avatar-overflow relative inline-flex items-center justify-center shrink-0 w-auto cursor-pointer font-mason-mono tabular-nums font-semibold tracking-[-0.02em] leading-none select-none outline-none',
         `mason-avatar--${size}`,
         className,
       )}
@@ -113,7 +119,12 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function
       data-slot="avatar-group"
       data-mason-depth="carved"
       data-size={size}
-      className={cn('mason-avatar-group', classNames?.root, className)}
+      className={cn(
+        'mason-avatar-group inline-flex flex-wrap items-center mason-carved',
+        AVATAR_GROUP_SIZE_CLASS[size],
+        classNames?.root,
+        className,
+      )}
     >
       {members.slice(0, count).map((member) => (
         <GroupAvatarTile
@@ -135,9 +146,18 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function
             />
           }
         >
-          <ul data-slot="list" className={cn('mason-member-list', classNames?.list)}>
+          <ul
+            data-slot="list"
+            className={cn(
+              'mason-member-list flex flex-col gap-[3px] min-w-[168px] max-h-[min(240px,45vh)] overflow-auto mt-1.5 mb-0 p-0 list-none',
+              classNames?.list,
+            )}
+          >
             {hidden.map(({ id, name, ...avatar }) => (
-              <li key={id}>
+              <li
+                key={id}
+                className="flex items-center gap-2.5 py-[5px] ps-1.5 pe-2 rounded-[8px] text-mason-ink text-[12.5px] font-medium [overflow-wrap:anywhere]"
+              >
                 <Avatar {...avatar} name={name} size="sm" aria-hidden="true" alt="" />
                 <span>{name}</span>
               </li>

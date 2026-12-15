@@ -1,7 +1,8 @@
 # Mason UI（石匠 UI）
 
-**Hand-polished black & white architectural stone design system** for **Web (React + WebGL + CSS `@layer`)** and **Apple platforms (SwiftUI + Metal, macOS 15+ / iOS 18+)** — unified in one repository.
+**Hand-polished black & white architectural stone design system** for **Web (React + Tailwind CSS v4 + WebGL + CSS `@layer`)** and **Apple platforms (SwiftUI + Metal, macOS 15+ / iOS 18+)** — unified in one repository.
 
+- **Tailwind CSS v4 Core + Physical Material `@utility` Engine**: Native `@theme inline` token bridge (`bg-mason-*`, `text-mason-*`, `rounded-mason-*`, `h-mason-*`), composable `@utility mason-*` stone utilities (`mason-extruded`, `mason-carved`, `mason-depth-morph`, `mason-sheet`, `mason-obsidian-slab`), extended `tailwind-merge` `cn()`, and dual-mode zero-bloat distribution (`@mason-ui/react/tailwind.css` for Tailwind v4 apps & precompiled zero-Preflight `@mason-ui/react/styles.css` for non-Tailwind apps).
 - **Pure Architectural Stone Duality**: Calibrated **Honed Basalt（精磨黑石）** and **Honed Limestone（精磨白石）**, plus runtime extensible stone registries on both Web and Swift.
 - **Unified Tactile Bevel Language**: 1.5px/1.5pt extruded chamfered keycaps & floating sheets paired with CNC-carved recessed concave wells and continuous convex ↔ concave depth morphing.
 - **360° Directional Studio Light**: Zero-rerender pointer tracking along the shortest bevel arc with nested hover arbitration and `prefers-reduced-motion` support.
@@ -32,7 +33,7 @@
 mason-ui/
 ├── Package.swift          # Root SwiftPM manifest (add directly in Xcode / SwiftPM)
 ├── package.json           # Root npm workspace & convenience scripts
-├── web/                   # @mason-ui/react — React 18/19 + React Aria + Motion + WebGL + Showcase + Tests
+├── web/                   # @mason-ui/react — React 18/19 + Tailwind CSS v4 + React Aria + Motion + WebGL + Showcase + Tests
 ├── swift/                 # MasonUI — SwiftUI + Metal (macOS 15+ / iOS 18+) + MasonUIShowcase + Swift Testing
 └── assets/                # Preview screenshots
 ```
@@ -45,27 +46,44 @@ mason-ui/
 
 ```bash
 npm install
-npm run build        # TypeScript check + Vite library build + minified CSS + registry.json
+npm run build        # TypeScript check + Vite build + dual-mode Tailwind v4 CSS + registry.json
 npm run showcase     # Launch interactive Web Showcase (http://127.0.0.1:4173/)
-npm run test         # Run 40 Vitest unit & contract tests
+npm run test         # Run 43 Vitest unit, hardening & Tailwind v4 contract tests
 npm run test:e2e     # Run 22 Chromium + WebKit Playwright E2E tests
 ```
 
+#### Option A — Tailwind CSS v4 Host App (Recommended, Shared JIT Pool)
+
+Import Mason UI **before** `tailwindcss` in your main CSS file so `@layer` ordering stays deterministic and Tailwind v4 JIT automatically discovers Mason tokens & `@utility mason-*` classes:
+
+```css
+/* app.css */
+@import "@mason-ui/react/tailwind.css";
+@import "tailwindcss";
+```
+
+#### Option B — Standalone / Non-Tailwind Host App (Zero-Config, Zero Preflight)
+
 ```tsx
 import '@mason-ui/react/styles.css';
-// Or import minimal modular CSS:
-// import '@mason-ui/react/styles/core.css';
-// import '@mason-ui/react/styles/components/button.css';
+```
 
+```tsx
 import { Button, MasonProvider, StoneCard, toast } from '@mason-ui/react';
 
 export function App() {
   return (
     <MasonProvider locale="en-US">
       <StoneCard title="Workbench" stone="basalt" shader interactiveLight>
-        <Button variant="primary" onPress={() => toast.success('Deployed')}>
-          Deploy
-        </Button>
+        <div className="mason-carved rounded-mason-lg p-4 flex items-center gap-3">
+          <Button
+            variant="primary"
+            className="px-6 rounded-full"
+            onPress={() => toast.success('Deployed')}
+          >
+            Deploy
+          </Button>
+        </div>
       </StoneCard>
     </MasonProvider>
   );

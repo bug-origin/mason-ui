@@ -69,8 +69,12 @@ export function MenuPopover({
       offset={offset}
       containerPadding={containerPadding}
       stone={stone ?? ctx.stone}
-      className={cn('mason-menu-popover', ctx.classNames?.popover, className)}
-      motionClassName={cn('mason-menu-motion', motionClassName)}
+      className={cn(
+        'mason-menu-popover min-w-[224px] max-w-[min(320px,calc(100vw-24px))] p-[5px] rounded-[14px] overflow-hidden',
+        ctx.classNames?.popover,
+        className,
+      )}
+      motionClassName={cn('mason-menu-motion [transform-origin:inherit]', motionClassName)}
     />
   );
 }
@@ -89,7 +93,7 @@ export function MenuContent<T extends object = object>({
     <AriaMenu
       {...props}
       data-slot="menu"
-      className={cn('mason-menu', classNames?.content, className)}
+      className={cn('mason-menu flex flex-col gap-0.5 outline-none', classNames?.content, className)}
     />
   );
 }
@@ -108,7 +112,7 @@ export function MenuSection<T extends object = object>({
     <AriaMenuSection
       {...props}
       data-slot="section"
-      className={cn('mason-menu-section', classNames?.section, className)}
+      className={cn('mason-menu-section flex flex-col gap-0.5', classNames?.section, className)}
     />
   );
 }
@@ -124,7 +128,11 @@ export function MenuSectionLabel({
   return (
     <AriaHeader
       data-slot="section-label"
-      className={cn('mason-menu-section-label', classNames?.sectionLabel, className)}
+      className={cn(
+        'mason-menu-section-label px-2.5 pt-[5px] pb-[3px] text-[10.5px] font-semibold tracking-[0.04em] uppercase text-mason-muted',
+        classNames?.sectionLabel,
+        className,
+      )}
     >
       {children}
     </AriaHeader>
@@ -136,7 +144,11 @@ export function MenuSeparator({ className }: { className?: string }) {
   return (
     <AriaSeparator
       data-slot="separator"
-      className={cn('mason-menu-sep', classNames?.separator, className)}
+      className={cn(
+        'mason-menu-sep h-px mx-1.5 my-1 bg-[var(--mason-sheet-seam,var(--mason-divider))] [box-shadow:0_1px_0_var(--mason-sheet-seam-etch,transparent)]',
+        classNames?.separator,
+        className,
+      )}
     />
   );
 }
@@ -172,23 +184,33 @@ export function MenuItem<T extends object = object>({
       data-slot="item"
       data-tone={tone}
       className={cn(
-        'mason-menu-item',
+        'mason-menu-item flex items-center gap-[9px] px-2.5 py-2 rounded-[8.5px] text-mason-sm font-medium cursor-pointer outline-none select-none',
         tone === 'danger' && 'mason-menu-item--danger',
         classNames?.item,
         className,
       )}
     >
       {icon && (
-        <span className="mason-menu-item-icon" aria-hidden="true">
+        <span
+          className="mason-menu-item-icon inline-flex items-center justify-center shrink-0"
+          aria-hidden="true"
+        >
           {icon}
         </span>
       )}
-      <span className="mason-menu-item-copy">
-        <span className="mason-menu-item-label">{children}</span>
-        {description && <small className="mason-menu-item-desc">{description}</small>}
+      <span className="mason-menu-item-copy flex flex-col gap-px min-w-0 flex-1">
+        <span className="mason-menu-item-label leading-[1.3]">{children}</span>
+        {description && (
+          <small className="mason-menu-item-desc text-[11px] font-normal text-mason-muted">
+            {description}
+          </small>
+        )}
       </span>
       {shortcut && shortcut.length > 0 && (
-        <span className="mason-menu-item-keys" aria-hidden="true">
+        <span
+          className="mason-menu-item-keys inline-flex items-center gap-[3px]"
+          aria-hidden="true"
+        >
           {shortcut.map((k, idx) => (
             <Kbd key={`${k}-${idx}`}>{k}</Kbd>
           ))}
@@ -276,7 +298,7 @@ export const DropdownMenu = forwardRef<HTMLSpanElement, DropdownMenuProps>(funct
   };
 
   return (
-    <span ref={ref} data-slot="menu-anchor" className="mason-menu-anchor">
+    <span ref={ref} data-slot="menu-anchor" className="mason-menu-anchor inline-flex">
       <Menu.Root stone={stone} classNames={classNames}>
         {trigger}
         <Menu.Popover placement={placement} offset={offset} className={className}>

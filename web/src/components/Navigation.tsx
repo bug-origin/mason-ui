@@ -40,26 +40,41 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
       data-slot="breadcrumbs"
       className={cn('mason-breadcrumbs', classNames?.root, className)}
     >
-      <ol data-slot="list" className={slotClass('mason-breadcrumbs-list', classNames, 'list')}>
+      <ol
+        data-slot="list"
+        className={slotClass(
+          'mason-breadcrumbs-list flex flex-wrap items-center gap-1 list-none m-0 p-0 text-[12.5px]',
+          classNames,
+          'list',
+        )}
+      >
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
             <li
               key={item.id}
               data-slot="item"
-              className={slotClass('mason-breadcrumbs-item', classNames, 'item')}
+              className={slotClass(
+                'mason-breadcrumbs-item inline-flex items-center gap-1',
+                classNames,
+                'item',
+              )}
             >
               {idx > 0 && (
                 <ChevronRight
                   size={13}
-                  className="mason-breadcrumbs-sep"
+                  className="mason-breadcrumbs-sep text-mason-muted opacity-65"
                   aria-hidden="true"
                 />
               )}
               {isLast ? (
                 <span
                   data-slot="current"
-                  className={slotClass('mason-breadcrumbs-current', classNames, 'current')}
+                  className={slotClass(
+                    'mason-breadcrumbs-current inline-flex items-center gap-[5px] px-[7px] py-[3px] rounded-mason-xs bg-mason-well border border-mason-border text-mason-ink font-semibold',
+                    classNames,
+                    'current',
+                  )}
                   aria-current="page"
                 >
                   {item.icon}
@@ -69,7 +84,11 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
                 <a
                   href={item.href}
                   data-slot="link"
-                  className={slotClass('mason-breadcrumbs-link', classNames, 'link')}
+                  className={slotClass(
+                    'mason-breadcrumbs-link inline-flex items-center gap-[5px] px-1.5 py-[3px] border-0 rounded-mason-xs bg-transparent [font:inherit] no-underline cursor-pointer',
+                    classNames,
+                    'link',
+                  )}
                   onClick={(e) => {
                     if (item.onClick) {
                       e.preventDefault();
@@ -84,7 +103,11 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
                 <button
                   type="button"
                   data-slot="link"
-                  className={slotClass('mason-breadcrumbs-link', classNames, 'link')}
+                  className={slotClass(
+                    'mason-breadcrumbs-link inline-flex items-center gap-[5px] px-1.5 py-[3px] border-0 rounded-mason-xs bg-transparent [font:inherit] no-underline cursor-pointer',
+                    classNames,
+                    'link',
+                  )}
                   onClick={item.onClick}
                 >
                   {item.icon}
@@ -139,18 +162,34 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
     restEdge: 'bottom',
   });
 
+  const btnSizeClass =
+    size === 'md'
+      ? 'min-w-[30px] rounded-[calc(var(--mason-radius-md)-3px)] text-[12px]'
+      : 'min-w-[26px] rounded-mason-xs text-[11.5px]';
+
   return (
     <nav
       ref={mergeRefs(trackLightRef, ref)}
       aria-label={ariaLabel ?? messages.paginationAriaLabel}
       data-slot="pagination"
       data-mason-depth="carved"
-      className={cn('mason-pagination', `mason-pagination--${size}`, classNames?.root, className)}
+      className={cn(
+        'mason-pagination inline-flex items-center gap-[3px] mason-carved',
+        size === 'md'
+          ? 'mason-pagination--md h-mason-md p-[3px] rounded-mason-md'
+          : 'mason-pagination--sm h-mason-sm p-0.5 rounded-mason-sm',
+        classNames?.root,
+        className,
+      )}
     >
       <button
         type="button"
         data-slot="button"
-        className={cn('mason-page-btn mason-page-nav', classNames?.button)}
+        className={cn(
+          'mason-page-btn mason-page-nav relative inline-grid place-items-center h-full px-[7px] border-0 bg-transparent font-mason-mono font-medium cursor-pointer select-none',
+          btnSizeClass,
+          classNames?.button,
+        )}
         aria-label={messages.paginationPrev}
         disabled={page <= 1}
         onClick={() => onChange(Math.max(1, page - 1))}
@@ -160,7 +199,11 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
 
       {pages.map((entry, idx) =>
         entry === 'ellipsis' ? (
-          <span key={`e-${idx}`} className="mason-page-ellipsis" aria-hidden="true">
+          <span
+            key={`e-${idx}`}
+            className="mason-page-ellipsis px-1 text-[12px] text-mason-muted"
+            aria-hidden="true"
+          >
             …
           </span>
         ) : (
@@ -170,8 +213,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
             data-slot="button"
             data-active={entry === page ? '' : undefined}
             className={cn(
-              'mason-page-btn mason-tabular',
-              entry === page && 'is-active',
+              'mason-page-btn mason-tabular relative inline-grid place-items-center h-full px-[7px] border-0 bg-transparent font-mason-mono cursor-pointer select-none',
+              btnSizeClass,
+              entry === page ? 'is-active font-semibold' : 'font-medium',
               classNames?.button,
             )}
             aria-current={entry === page ? 'page' : undefined}
@@ -181,12 +225,16 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
               <motion.span
                 layoutId={pillId}
                 data-slot="active-pill"
-                className={slotClass('mason-page-active-pill', classNames, 'activePill')}
+                className={slotClass(
+                  'mason-page-active-pill absolute inset-0 rounded-[inherit] mason-extruded-pill z-0',
+                  classNames,
+                  'activePill',
+                )}
                 transition={masonSpringPill}
                 aria-hidden="true"
               />
             )}
-            <span className="mason-page-label">{entry}</span>
+            <span className="mason-page-label relative z-[1]">{entry}</span>
           </button>
         ),
       )}
@@ -194,7 +242,11 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
       <button
         type="button"
         data-slot="button"
-        className={cn('mason-page-btn mason-page-nav', classNames?.button)}
+        className={cn(
+          'mason-page-btn mason-page-nav relative inline-grid place-items-center h-full px-[7px] border-0 bg-transparent font-mason-mono font-medium cursor-pointer select-none',
+          btnSizeClass,
+          classNames?.button,
+        )}
         aria-label={messages.paginationNext}
         disabled={page >= totalPages}
         onClick={() => onChange(Math.min(totalPages, page + 1))}

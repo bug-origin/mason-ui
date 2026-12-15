@@ -40,34 +40,34 @@ export type MasonRadius = 'sm' | 'md' | 'lg' | 'panel';
 export type MasonPadding = 'none' | 'sm' | 'md' | 'lg';
 
 export const surfaceVariants = createVariants({
-  base: 'mason-surface',
+  base: 'mason-surface relative text-mason-body',
   variants: {
     variant: {
-      plate: 'mason-surface--plate',
-      well: 'mason-surface--well',
-      slab: 'mason-surface--slab',
+      plate: 'mason-surface--plate mason-depth-morph',
+      well: 'mason-surface--well mason-depth-morph mason-is-carved',
+      slab: 'mason-surface--slab mason-obsidian-slab',
       stone: 'mason-surface--stone',
-      elevated: 'mason-surface--elevated',
-      subtle: 'mason-surface--subtle',
+      elevated: 'mason-surface--elevated mason-sheet',
+      subtle: 'mason-surface--subtle bg-mason-well-soft border border-mason-border',
     },
     radius: {
-      sm: 'mason-radius--sm',
-      md: 'mason-radius--md',
-      lg: 'mason-radius--lg',
-      panel: 'mason-radius--panel',
+      sm: 'mason-radius--sm rounded-mason-sm',
+      md: 'mason-radius--md rounded-mason-md',
+      lg: 'mason-radius--lg rounded-mason-lg',
+      panel: 'mason-radius--panel rounded-mason-panel',
     },
     padding: {
-      none: 'mason-pad--none',
-      sm: 'mason-pad--sm',
-      md: 'mason-pad--md',
-      lg: 'mason-pad--lg',
+      none: 'mason-pad--none p-0',
+      sm: 'mason-pad--sm px-3 py-2.5',
+      md: 'mason-pad--md px-[18px] py-4',
+      lg: 'mason-pad--lg px-6 py-[22px]',
     },
     interactive: {
-      true: 'mason-surface--interactive',
+      true: 'mason-surface--interactive cursor-pointer',
       false: '',
     },
     selected: {
-      true: 'mason-surface--selected',
+      true: 'mason-surface--selected mason-selected-surface',
       false: '',
     },
   },
@@ -413,7 +413,7 @@ export const StoneCard = forwardRef<HTMLElement, StoneCardProps>(function StoneC
         data-mason-depth="float"
         data-mason-shader={shader ? 'true' : undefined}
         className={cn(
-          'mason-surface mason-surface--stone mason-radius--panel mason-pad--none mason-stone-card',
+          'mason-surface mason-surface--stone mason-radius--panel mason-pad--none mason-stone-card flex flex-col overflow-visible rounded-mason-panel p-0',
           classNames?.root,
           className,
         )}
@@ -442,23 +442,35 @@ export const StoneCard = forwardRef<HTMLElement, StoneCardProps>(function StoneC
         {(title || headerActions) && (
           <header
             data-slot="header"
-            className={slotClass('mason-stone-card-header', classNames, 'header')}
+            className={slotClass(
+              'mason-stone-card-header flex items-center justify-between gap-3 px-[34px] pt-7 pb-3',
+              classNames,
+              'header',
+            )}
           >
             <div
               data-slot="heading"
-              className={slotClass('mason-stone-card-heading', classNames, 'heading')}
+              className={slotClass(
+                'mason-stone-card-heading inline-flex items-center gap-2.5',
+                classNames,
+                'heading',
+              )}
             >
               {beacon && (
                 <i
                   data-slot="led"
-                  className={slotClass('mason-stone-led', classNames, 'led')}
+                  className={slotClass('mason-stone-led inline-block rounded-full shrink-0', classNames, 'led')}
                   aria-hidden="true"
                 />
               )}
               {title && (
                 <h3
                   data-slot="title"
-                  className={slotClass('mason-stone-card-title', classNames, 'title')}
+                  className={slotClass(
+                    'mason-stone-card-title m-0 font-mason-display text-[20px] font-semibold tracking-[-0.022em]',
+                    classNames,
+                    'title',
+                  )}
                 >
                   {title}
                 </h3>
@@ -469,14 +481,22 @@ export const StoneCard = forwardRef<HTMLElement, StoneCardProps>(function StoneC
         )}
         <div
           data-slot="body"
-          className={slotClass('mason-stone-card-body', classNames, 'body')}
+          className={slotClass(
+            'mason-stone-card-body px-[34px] pt-3.5 pb-7',
+            classNames,
+            'body',
+          )}
         >
           {children}
         </div>
         {footer && (
           <footer
             data-slot="footer"
-            className={slotClass('mason-stone-card-footer', classNames, 'footer')}
+            className={slotClass(
+              'mason-stone-card-footer flex items-center justify-end gap-3 mx-[34px] pt-5 pb-7',
+              classNames,
+              'footer',
+            )}
           >
             {footer}
           </footer>

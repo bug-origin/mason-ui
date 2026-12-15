@@ -1,28 +1,22 @@
 /* ==========================================================================
-   Mason UI — Form Controls & Inputs Styles (@layer mason.components)
+   Mason UI — Form Controls Physical Mechanics (@layer mason.components)
+   Core layout, flex, sizing, typography, and radii live in Tailwind v4
+   utilities across TSX (`Field.tsx`, `FieldParts.tsx`, `SearchField.tsx`,
+   `ComboBox.tsx`, `NumberField.tsx`, `Checkbox.tsx`, `RadioGroup.tsx`,
+   `Switch.tsx`, `Slider.tsx`). This module retains carved-well focus/invalid
+   gradients, native `<select>` `::picker(select)` rules, micro-carved
+   Switch/Checkbox/Radio sockets, Slider GPU thumb optics, and NumberField steps.
    ========================================================================== */
 
 @layer mason.components {
-  .mason-field-group {
-    min-width: 0;
-  }
-
   .mason-field-group > .mason-field-action:last-child {
     margin-inline-end: -5px;
   }
 
   .mason-field-action {
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    width: 26px;
-    height: 26px;
-    padding: 0;
     border: 1px solid transparent;
-    border-radius: 7px;
     color: var(--mason-muted);
     background: transparent;
-    cursor: pointer;
     transition:
       background-color 140ms var(--mason-ease-out),
       border-color 140ms var(--mason-ease-out),
@@ -97,17 +91,6 @@
     overscroll-behavior: contain;
   }
 
-  .mason-checkbox-items {
-    display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .mason-checkbox-items[data-orientation='horizontal'] {
-    flex-flow: row wrap;
-    gap: 8px 16px;
-  }
   @media (pointer: coarse) {
     .mason-field-group .mason-field-action {
       height: auto;
@@ -119,42 +102,26 @@
       height: var(--mason-h-md);
     }
   }
+
   @media (prefers-reduced-motion: reduce) {
     .mason-combo-box .mason-field-action svg {
       transition: none;
     }
   }
 
-  /* --- Fields, Inputs, TextArea & Select (Level -1: Carved Recessed Wells) --- */
-  .mason-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .mason-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--mason-ink);
-    letter-spacing: -0.01em;
-  }
-
+  /* --- Carved Recessed Wells (Input / InputShell / TextArea / Select / SliderTrough / NumberGroup) --- */
   .mason-input,
   .mason-input-shell,
   .mason-textarea,
-  .mason-select {
+  .mason-select,
+  .mason-slider-trough,
+  .mason-number-group {
     --mason-rim-power: 0%;
     --mason-focus-mix: 0%;
     --mason-lx: 0;
     --mason-ly: 1;
     --mason-light-angle: 0deg;
-    width: 100%;
-    font-family: var(--mason-font-sans);
-    font-size: var(--mason-fs-md);
-    color: var(--mason-ink);
-    caret-color: var(--mason-caret);
     border: 1.5px solid transparent;
-    border-radius: var(--mason-radius-md);
     background:
       linear-gradient(
         var(--mason-light-angle, 0deg),
@@ -181,26 +148,8 @@
     transition: --mason-focus-mix 240ms var(--mason-ease-out);
   }
 
-  .mason-input {
-    height: var(--mason-control-h);
-    padding: 0 var(--mason-px-md);
-  }
-
-  /* Input shell with carved icon slot (exact same height & geometry as bare Input) */
-  .mason-input-shell {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    height: var(--mason-control-h);
-    padding: 0 var(--mason-px-md);
-  }
-
   .mason-input-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     color: var(--mason-muted);
-    flex-shrink: 0;
     transform: scale(1);
     transition:
       color 240ms var(--mason-ease-out),
@@ -212,51 +161,32 @@
     transform: scale(1.045);
   }
 
-  .mason-input-bare {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    border: 0;
-    background: transparent;
-    color: var(--mason-ink);
-    caret-color: var(--mason-caret);
-    font-family: var(--mason-font-sans);
-    font-size: inherit;
-    outline: none;
-  }
-
-  .mason-input-bare::placeholder {
-    color: var(--mason-placeholder);
-  }
-
-  .mason-textarea {
-    padding: 10px var(--mason-px-md);
-    line-height: 1.55;
-    resize: vertical;
-    min-height: 82px;
-  }
-
   .mason-input::placeholder,
   .mason-textarea::placeholder {
     color: var(--mason-placeholder);
   }
 
-  /* Unified Focus State (continuous @property animation on both focus & blur, preserving directional light) */
+  /* Unified Focus State */
   .mason-input:focus,
   .mason-input-shell:focus-within,
   .mason-textarea:focus,
   .mason-select:focus,
+  .mason-number-group:focus-within,
   .mason-input[data-mason-light='focus'],
   .mason-input-shell[data-mason-light='focus'],
   .mason-textarea[data-mason-light='focus'],
-  .mason-select[data-mason-light='focus'] {
+  .mason-select[data-mason-light='focus'],
+  .mason-number-group[data-mason-light='focus'],
+  .mason-slider-trough[data-dragging],
+  .mason-slider-trough[data-mason-light='focus'],
+  .mason-slider-trough:has(.mason-slider-thumb-hitbox[data-focus-visible]) {
     outline: none;
     --mason-focus-mix: 100%;
     --mason-rim-power: 100%;
     transition: --mason-focus-mix 280ms var(--mason-ease-out);
   }
 
-  /* Unified Invalid State (Rest + Focus) */
+  /* Unified Invalid State */
   .mason-input[aria-invalid='true'],
   .mason-textarea[aria-invalid='true'],
   .mason-select[aria-invalid='true'],
@@ -264,7 +194,9 @@
   .mason-field[data-invalid] .mason-input,
   .mason-field[data-invalid] .mason-input-shell,
   .mason-field[data-invalid] .mason-textarea,
-  .mason-field[data-invalid] .mason-select {
+  .mason-field[data-invalid] .mason-select,
+  .mason-select-root[data-invalid] .mason-select-trigger,
+  .mason-number-field[data-invalid] .mason-number-group {
     --mason-cw-lip-hi: var(--mason-invalid-border);
     --mason-cw-lip-focus-hi: var(--mason-invalid-border);
     --mason-cw-lip-mid1: var(--mason-invalid-border);
@@ -277,7 +209,10 @@
   .mason-field[data-invalid] .mason-input:focus,
   .mason-field[data-invalid] .mason-input-shell:focus-within,
   .mason-field[data-invalid] .mason-textarea:focus,
-  .mason-field[data-invalid] .mason-select:focus {
+  .mason-field[data-invalid] .mason-select:focus,
+  .mason-select-root[data-invalid][data-open] .mason-select-trigger,
+  .mason-select-root[data-invalid] .mason-select-trigger:focus-visible,
+  .mason-number-field[data-invalid] .mason-number-group:focus-within {
     box-shadow:
       inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
         var(--mason-cw-in-deep),
@@ -296,7 +231,9 @@
   .mason-field[data-disabled] .mason-input,
   .mason-field[data-disabled] .mason-input-shell,
   .mason-field[data-disabled] .mason-textarea,
-  .mason-field[data-disabled] .mason-select {
+  .mason-field[data-disabled] .mason-select,
+  .mason-select-root[data-disabled] .mason-select-trigger,
+  .mason-number-field[data-disabled] .mason-number-group {
     --mason-focus-mix: 0%;
     --mason-rim-power: 0%;
     opacity: var(--mason-disabled-opacity);
@@ -309,10 +246,9 @@
     cursor: not-allowed;
   }
 
-  /* --- Carved NativeSelect (Native <select> wrapped in Mason carved well) --- */
+  /* --- Carved NativeSelect + Progressive ::picker(select) --- */
   .mason-native-select-shell {
     position: relative;
-    padding: 0;
   }
 
   .mason-native-select {
@@ -381,10 +317,6 @@
     top: 50%;
     transform: translateY(-50%);
     color: var(--mason-muted);
-    pointer-events: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     transition:
       color 180ms var(--mason-ease-out),
       transform 180ms var(--mason-ease-out);
@@ -394,7 +326,6 @@
     color: var(--mason-ink);
   }
 
-  /* Progressive CSS Customizable Select (Chrome/Chromium 135+): unify native <select> popup onto button-extruded stone bevel */
   @supports (appearance: base-select) {
     .mason-native-select,
     .mason-native-select::picker(select) {
@@ -491,29 +422,7 @@
     }
   }
 
-  /* --- Rebuilt SelectField (Level -1 Carved Trigger + Level +2 Floating Stone ListBox) --- */
-  .mason-select-root {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    width: 100%;
-  }
-
-  .mason-select-trigger {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    height: var(--mason-control-h);
-    padding-block: 0;
-    padding-inline-start: var(--mason-px-md);
-    padding-inline-end: 11px;
-    text-align: start;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
+  /* --- Select Trigger, Popover & Recessed Selected Options --- */
   .mason-select-trigger[data-focus-visible],
   .mason-select-trigger:focus-visible,
   .mason-select-root[data-open] .mason-select-trigger {
@@ -523,63 +432,12 @@
     transition: --mason-focus-mix 280ms var(--mason-ease-out);
   }
 
-  .mason-select-root[data-invalid] .mason-select-trigger {
-    --mason-cw-lip-hi: var(--mason-invalid-border);
-    --mason-cw-lip-focus-hi: var(--mason-invalid-border);
-    --mason-cw-lip-mid1: var(--mason-invalid-border);
-  }
-
-  .mason-select-root[data-invalid][data-open] .mason-select-trigger,
-  .mason-select-root[data-invalid] .mason-select-trigger:focus-visible {
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
-        var(--mason-cw-in-deep),
-      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-in-crease),
-      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
-        var(--mason-cw-in-hi),
-      var(--mason-invalid-halo);
-  }
-
-  .mason-select-root[data-disabled] .mason-select-trigger {
-    --mason-focus-mix: 0%;
-    --mason-rim-power: 0%;
-    opacity: var(--mason-disabled-opacity);
-    cursor: not-allowed;
-  }
-
-  .mason-select-value-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .mason-select-leading-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--mason-muted);
-    flex-shrink: 0;
-  }
-
-  .mason-select-value {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .mason-select-value[data-placeholder] {
     color: var(--mason-placeholder);
   }
 
   .mason-select-chevron {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     color: var(--mason-muted);
-    flex-shrink: 0;
     transition: color var(--mason-dur-enter) var(--mason-ease-out);
   }
 
@@ -587,13 +445,7 @@
     color: var(--mason-ink);
   }
 
-  /* Floating Select Popover (Button-Extruded Stone Slab + Concentric 14px/8.5px Radii) */
   .mason-select-popover {
-    min-width: var(--trigger-width);
-    max-width: min(360px, calc(100vw - 24px));
-    padding: 5px;
-    border-radius: 14px;
-    overflow: hidden;
     transform-origin: top center;
   }
 
@@ -605,31 +457,9 @@
     transform-origin: bottom center;
   }
 
-  .mason-select-popover-motion {
-    width: 100%;
-  }
-
-  .mason-select-listbox {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    max-height: min(360px, calc(var(--available-height, 360px) - 16px));
-    overflow-y: auto;
-    outline: none;
-  }
-
   .mason-select-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 8.5px;
     border: 1px solid transparent;
     color: var(--mason-body);
-    font-size: var(--mason-fs-md);
-    cursor: pointer;
-    outline: none;
-    user-select: none;
     transition:
       transform 110ms var(--mason-ease-out),
       background-color 140ms var(--mason-ease-out),
@@ -660,7 +490,6 @@
     border-color: color-mix(in srgb, var(--mason-ink) 16%, transparent);
   }
 
-  /* Inside an extruded Select / ComboBox popover, selected options smoothly recess into CNC carved pockets */
   .mason-select-popover .mason-select-option {
     --mason-carve: 0;
     --mason-carve-mix: 0%;
@@ -721,15 +550,9 @@
   }
 
   .mason-select-option-icon {
-    display: inline-grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
     border: 1px solid color-mix(in srgb, var(--mason-ink) 7%, transparent);
     background: color-mix(in srgb, var(--mason-ink) 4%, transparent);
     color: var(--mason-muted);
-    flex-shrink: 0;
     transition:
       background-color 150ms var(--mason-ease-out),
       border-color 150ms var(--mason-ease-out),
@@ -749,43 +572,12 @@
     border-color: color-mix(in srgb, var(--mason-emerald) 26%, transparent);
   }
 
-  .mason-select-option-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    flex: 1;
-  }
-
   .mason-select-option-label {
     font-weight: 500;
-    line-height: 1.3;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .mason-select-option[data-selected] .mason-select-option-label {
     font-weight: 600;
-  }
-
-  .mason-select-option-desc {
-    font-size: 11px;
-    line-height: 1.35;
-    color: var(--mason-muted);
-  }
-
-  .mason-select-option-badge {
-    flex-shrink: 0;
-  }
-
-  .mason-select-option-check {
-    display: inline-grid;
-    place-items: center;
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    color: var(--mason-emerald);
   }
 
   .mason-select-check-glyph {
@@ -795,13 +587,16 @@
       opacity var(--mason-dur-press) var(--mason-ease-out),
       transform var(--mason-dur-press) var(--mason-ease-out);
   }
+
   .mason-select-option[data-selected] .mason-select-check-glyph {
     opacity: 1;
     transform: none;
   }
+
   .mason-select-option[data-focus-visible] .mason-select-check-glyph {
     transition: none;
   }
+
   @media (prefers-reduced-motion: reduce) {
     .mason-select-popover .mason-select-option {
       transition: none;
@@ -816,55 +611,10 @@
     }
   }
 
-  .mason-field-hint {
-    font-size: 11.5px;
-    color: var(--mason-muted);
-    line-height: 1.45;
-  }
-
-  .mason-field-error {
-    font-size: 11.5px;
-    color: var(--mason-rose);
-    line-height: 1.45;
-  }
-
-  /* --- Switch (Carved Recessed Channel + Jewel Emerald Fill + Glazed Ceramic Thumb) --- */
-  .mason-switch {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-    color: var(--mason-body);
-    font-size: 13.5px;
-  }
-
-  .mason-switch-track {
-    pointer-events: none;
-  }
-
+  /* --- Switch (Carved Channel + Jewel Emerald Fill + Glazed Ceramic Thumb) --- */
   .mason-switch[data-disabled] {
     opacity: var(--mason-disabled-opacity);
     cursor: not-allowed;
-  }
-
-  .mason-switch-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .mason-switch-label {
-    font-weight: 500;
-    color: var(--mason-ink);
-  }
-
-  .mason-switch-desc {
-    font-size: 11.5px;
-    color: var(--mason-muted);
   }
 
   .mason-switch-track {
@@ -872,14 +622,10 @@
     --mason-lx: 0;
     --mason-ly: 1;
     --mason-light-angle: 0deg;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
     justify-content: flex-start;
     width: 48px;
     height: 28px;
     padding: 1.5px;
-    border-radius: var(--mason-radius-pill);
     border: 1.5px solid transparent;
     background:
       linear-gradient(
@@ -904,7 +650,6 @@
         var(--mason-micro-in-hi),
       calc(var(--mason-lx, 0) * 1.2px) calc(var(--mason-ly, 1) * 1.2px) 2.5px
         var(--mason-micro-out-hi);
-    flex-shrink: 0;
   }
 
   .mason-switch[data-selected] .mason-switch-track {
@@ -941,7 +686,6 @@
   .mason-switch-thumb {
     width: 22px;
     height: 22px;
-    border-radius: 50%;
     background: var(--mason-ceramic-bg);
     box-shadow:
       inset 0 1px 0 #ffffff,
@@ -950,38 +694,19 @@
       0 1px 2px rgba(0, 0, 0, 0.35);
   }
 
-  /* --- Checkbox (Recessed Pocket → Jewel Emerald Tile) --- */
-  .mason-checkbox {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-    font-size: 13.5px;
-    color: var(--mason-ink);
-  }
-
-  .mason-checkbox-box {
-    pointer-events: none;
-  }
-
-  .mason-checkbox[data-disabled] {
+  /* --- Checkbox & Radio Micro-Carved Pockets & Emerald Jewels --- */
+  .mason-checkbox[data-disabled],
+  .mason-radio[data-disabled] {
     opacity: var(--mason-disabled-opacity);
     cursor: not-allowed;
   }
 
-  .mason-checkbox-box {
+  .mason-checkbox-box,
+  .mason-radio-ring {
     --mason-rim-power: 0%;
     --mason-lx: 0;
     --mason-ly: 1;
     --mason-light-angle: 0deg;
-    display: inline-grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border-radius: var(--mason-radius-xs);
     border: 1.5px solid transparent;
     background:
       linear-gradient(
@@ -1006,11 +731,11 @@
         var(--mason-micro-in-hi),
       calc(var(--mason-lx, 0) * 1.2px) calc(var(--mason-ly, 1) * 1.2px) 2.5px
         var(--mason-micro-out-hi);
-    flex-shrink: 0;
   }
 
   .mason-checkbox[data-selected] .mason-checkbox-box,
-  .mason-checkbox[data-indeterminate] .mason-checkbox-box {
+  .mason-checkbox[data-indeterminate] .mason-checkbox-box,
+  .mason-radio[data-selected] .mason-radio-ring {
     box-shadow:
       inset calc(var(--mason-lx, 0) * 3.8px) calc(var(--mason-ly, 1) * 3.8px) 7px
         var(--mason-micro-in-deep),
@@ -1022,13 +747,8 @@
         var(--mason-micro-out-hi);
   }
 
-  .mason-checkbox-jewel {
-    display: inline-grid;
-    place-items: center;
-    width: 12.5px;
-    height: 12.5px;
-    border-radius: 3.5px;
-    color: #ffffff;
+  .mason-checkbox-jewel,
+  .mason-radio-jewel {
     background: radial-gradient(
       circle at 36% 26%,
       #8ff7d3 0%,
@@ -1043,162 +763,15 @@
       0 0 6px rgba(16, 185, 129, 0.32);
   }
 
-  .mason-checkbox[data-focus-visible] .mason-checkbox-box {
-    outline: 2px solid var(--mason-focus-ring);
-    outline-offset: 2.5px;
-  }
-
-  .mason-checkbox-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .mason-checkbox-label {
-    font-weight: 500;
-    color: var(--mason-ink);
-  }
-
-  .mason-checkbox-desc {
-    font-size: 11.5px;
-    color: var(--mason-muted);
-  }
-
-  /* --- RadioGroup & Radio (Porcelain Ring + Carved Emerald Center Jewel) --- */
-  .mason-radio-group {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .mason-radio-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-  }
-
-  .mason-radio-group--vertical .mason-radio-items {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .mason-radio {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-    font-size: 13.5px;
-    color: var(--mason-ink);
-  }
-
-  .mason-radio-ring {
-    pointer-events: none;
-  }
-
-  .mason-radio[data-disabled] {
-    opacity: var(--mason-disabled-opacity);
-    cursor: not-allowed;
-  }
-
-  .mason-radio-ring {
-    --mason-rim-power: 0%;
-    --mason-lx: 0;
-    --mason-ly: 1;
-    --mason-light-angle: 0deg;
-    display: inline-grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        var(--mason-micro-face-lit) 0%,
-        var(--mason-micro-face-mid) 52%,
-        var(--mason-micro-face-dark) 100%
-      ) padding-box,
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        var(--mason-micro-lip-hi) 0%,
-        var(--mason-micro-lip-mid1) 30%,
-        var(--mason-micro-lip-mid2) 72%,
-        var(--mason-micro-lip-lo) 100%
-      ) border-box;
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * 3.5px) calc(var(--mason-ly, 1) * 3.5px) 6.5px
-        var(--mason-micro-in-deep),
-      inset calc(var(--mason-lx, 0) * 1.2px) calc(var(--mason-ly, 1) * 1.2px) 2px
-        var(--mason-micro-in-crease),
-      inset calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, 1) * -1px) 1.5px
-        var(--mason-micro-in-hi),
-      calc(var(--mason-lx, 0) * 1.2px) calc(var(--mason-ly, 1) * 1.2px) 2.5px
-        var(--mason-micro-out-hi);
-    flex-shrink: 0;
-  }
-
-  .mason-radio[data-selected] .mason-radio-ring {
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * 3.8px) calc(var(--mason-ly, 1) * 3.8px) 7px
-        var(--mason-micro-in-deep),
-      inset calc(var(--mason-lx, 0) * 1.3px) calc(var(--mason-ly, 1) * 1.3px) 2.2px
-        var(--mason-micro-in-crease),
-      inset calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, 1) * -1px) 1.5px
-        var(--mason-micro-in-hi),
-      calc(var(--mason-lx, 0) * 1.2px) calc(var(--mason-ly, 1) * 1.2px) 2.5px
-        var(--mason-micro-out-hi);
-  }
-
+  .mason-checkbox[data-focus-visible] .mason-checkbox-box,
   .mason-radio[data-focus-visible] .mason-radio-ring {
     outline: 2px solid var(--mason-focus-ring);
     outline-offset: 2.5px;
   }
 
-  .mason-radio-jewel {
-    width: 9.5px;
-    height: 9.5px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle at 36% 28%,
-      #8ff7d3 0%,
-      #16c28e 44%,
-      #0b8c64 82%,
-      #065a3f 100%
-    );
-    box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.65),
-      inset 0 -1px 1.5px rgba(0, 38, 26, 0.55),
-      0 2px 4px rgba(0, 0, 0, 0.46),
-      0 0 6px rgba(16, 185, 129, 0.34);
-  }
-
-  .mason-radio-label {
-    font-weight: 500;
-  }
-
-  /* --- Slider (120Hz Carved Stone Trough + Synced GPU Fill & Ceramic Cabochon Thumb) --- */
-  .mason-slider {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-  }
-
-  .mason-slider-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
+  /* --- Slider GPU Fill & Ceramic Cabochon Thumb Optics --- */
   .mason-slider-output {
-    font-size: 13px;
-    font-weight: 500;
     color: var(--mason-ink);
-    transform-origin: right center;
     transition:
       transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
       color 160ms var(--mason-ease-out);
@@ -1209,83 +782,12 @@
     color: var(--mason-emerald);
   }
 
-  .mason-slider-trough {
-    --mason-rim-power: 0%;
-    --mason-focus-mix: 0%;
-    --mason-lx: 0;
-    --mason-ly: 1;
-    --mason-light-angle: 0deg;
-    display: flex;
-    align-items: center;
-    height: var(--mason-control-h);
-    padding: 0 var(--mason-px-md);
-    border-radius: var(--mason-radius-md);
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        color-mix(in srgb, var(--mason-cw-face-focus-lit) var(--mason-focus-mix), var(--mason-cw-face-lit)) 0%,
-        color-mix(in srgb, var(--mason-cw-face-focus-mid) var(--mason-focus-mix), var(--mason-cw-face-mid)) 48%,
-        color-mix(in srgb, var(--mason-cw-face-focus-dark) var(--mason-focus-mix), var(--mason-cw-face-dark)) 100%
-      ) padding-box,
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        color-mix(in srgb, var(--mason-cw-lip-focus-hi) var(--mason-focus-mix), var(--mason-cw-lip-hi)) 0%,
-        var(--mason-cw-lip-mid1) 32%,
-        var(--mason-cw-lip-mid2) 76%,
-        var(--mason-cw-lip-lo) 100%
-      ) border-box;
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
-        var(--mason-cw-in-deep),
-      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-in-crease),
-      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
-        var(--mason-cw-in-hi),
-      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-out-hi);
-    transition: --mason-focus-mix 240ms var(--mason-ease-out);
-  }
-
-  .mason-slider-trough[data-dragging],
-  .mason-slider-trough[data-mason-light='focus'],
-  .mason-slider-trough:has(.mason-slider-thumb-hitbox[data-focus-visible]) {
-    --mason-focus-mix: 100%;
-    --mason-rim-power: 100%;
-  }
-
-  .mason-slider-track {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
   .mason-slider[data-dragging] .mason-slider-track {
     cursor: grabbing;
   }
 
-  .mason-slider-assembly {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    will-change: transform;
-  }
-
   .mason-slider-bar {
-    position: relative;
-    width: 100%;
     height: 6px;
-    display: flex;
-    align-items: center;
-    transform-origin: center;
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -1294,26 +796,15 @@
   }
 
   .mason-slider-rail {
-    width: 100%;
-    height: 100%;
-    border-radius: var(--mason-radius-pill);
     background: var(--mason-slider-track-off);
     box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.42);
   }
 
   .mason-slider-fill {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: var(--mason-radius-pill);
     background: var(--mason-emerald-fill-bg);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.32),
       0 0 8px rgba(16, 185, 129, 0.32);
-    transform-origin: left center;
-    pointer-events: none;
-    will-change: transform;
     transition:
       box-shadow 180ms var(--mason-ease-out),
       filter 180ms var(--mason-ease-out);
@@ -1327,9 +818,6 @@
   }
 
   .mason-slider-thumb-carrier {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
     will-change: transform;
   }
 
@@ -1342,9 +830,6 @@
     height: var(--mason-thumb-size);
     margin-left: calc(var(--mason-thumb-size) * -0.5);
     margin-top: calc(var(--mason-thumb-size) * -0.5);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
     background: var(--mason-ceramic-bg);
     border: 1px solid rgba(255, 255, 255, 0.92);
     box-shadow:
@@ -1359,9 +844,6 @@
   }
 
   .mason-slider-thumb-core {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
     background: rgba(16, 185, 129, 0.18);
     box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.16);
     transform: scale(0.75);
@@ -1395,18 +877,6 @@
     outline-offset: 2px;
   }
 
-  /* Invisible 36px native ARIA grab/focus hitbox */
-  .mason-slider-thumb-hitbox {
-    top: 50%;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: transparent;
-    border: 0;
-    outline: none;
-    cursor: grab;
-  }
-
   .mason-slider-thumb-hitbox[data-dragging] {
     cursor: grabbing;
   }
@@ -1420,93 +890,9 @@
     cursor: not-allowed;
   }
 
-  /* ==========================================================================
-     Expanded Mason UI Component Suite
-     DropdownMenu, Tooltip, Accordion, Drawer, NumberField, TagGroup,
-     ProgressBar, Spinner, Alert, Skeleton, Breadcrumbs, Pagination
-     ========================================================================== */
-
-  /* --- NumberField (Level -1 Carved Well + Level +1 Extruded Tactile Step Keys) --- */
-  .mason-number-group {
-    --mason-rim-power: 0%;
-    --mason-focus-mix: 0%;
-    --mason-lx: 0;
-    --mason-ly: 1;
-    --mason-light-angle: 0deg;
-    display: flex;
-    align-items: center;
-    height: var(--mason-control-h);
-    padding: 3px;
-    gap: 4px;
-    border-radius: var(--mason-radius-md);
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        color-mix(in srgb, var(--mason-cw-face-focus-lit) var(--mason-focus-mix), var(--mason-cw-face-lit)) 0%,
-        color-mix(in srgb, var(--mason-cw-face-focus-mid) var(--mason-focus-mix), var(--mason-cw-face-mid)) 48%,
-        color-mix(in srgb, var(--mason-cw-face-focus-dark) var(--mason-focus-mix), var(--mason-cw-face-dark)) 100%
-      ) padding-box,
-      linear-gradient(
-        var(--mason-light-angle, 0deg),
-        color-mix(in srgb, var(--mason-cw-lip-focus-hi) var(--mason-focus-mix), var(--mason-cw-lip-hi)) 0%,
-        var(--mason-cw-lip-mid1) 32%,
-        var(--mason-cw-lip-mid2) 76%,
-        var(--mason-cw-lip-lo) 100%
-      ) border-box;
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
-        var(--mason-cw-in-deep),
-      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-in-crease),
-      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
-        var(--mason-cw-in-hi),
-      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-out-hi);
-    transition: --mason-focus-mix 240ms var(--mason-ease-out);
-  }
-
-  .mason-number-group:focus-within,
-  .mason-number-group[data-mason-light='focus'] {
-    --mason-focus-mix: 100%;
-    --mason-rim-power: 100%;
-    transition: --mason-focus-mix 280ms var(--mason-ease-out);
-  }
-
-  .mason-number-field[data-invalid] .mason-number-group {
-    --mason-cw-lip-hi: var(--mason-invalid-border);
-    --mason-cw-lip-focus-hi: var(--mason-invalid-border);
-    --mason-cw-lip-mid1: var(--mason-invalid-border);
-  }
-
-  .mason-number-field[data-invalid] .mason-number-group:focus-within {
-    box-shadow:
-      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
-        var(--mason-cw-in-deep),
-      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
-        var(--mason-cw-in-crease),
-      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
-        var(--mason-cw-in-hi),
-      var(--mason-invalid-halo);
-  }
-
-  .mason-number-field[data-disabled] .mason-number-group {
-    --mason-focus-mix: 0%;
-    --mason-rim-power: 0%;
-    opacity: var(--mason-disabled-opacity);
-    cursor: not-allowed;
-  }
-
+  /* --- NumberField Extruded Tactile Step Keys --- */
   .mason-number-step {
     --mason-rim-power: 0%;
-    --mason-lx: 0;
-    --mason-ly: -1;
-    --mason-light-angle: 180deg;
-    display: inline-grid;
-    place-items: center;
-    height: 100%;
-    aspect-ratio: 1;
-    border-radius: calc(var(--mason-radius-md) - 3px);
     border: 1.5px solid transparent;
     background:
       linear-gradient(
@@ -1533,17 +919,7 @@
         var(--mason-bs-crease),
       calc(var(--mason-lx, 0) * -2.5px) calc(var(--mason-ly, -1) * -2.5px) 4.5px -1px
         var(--mason-bs-cast);
-    color: var(--mason-ink);
-    cursor: pointer;
-    flex-shrink: 0;
     transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .mason-number-step[data-pressed],
-  .mason-number-step:active:not(:disabled) {
-    transform: translateY(1px) scale(0.91);
-    box-shadow: var(--mason-key-pressed-shadow);
-    transition-duration: 55ms;
   }
 
   .mason-number-step:disabled,
@@ -1552,74 +928,17 @@
     cursor: not-allowed;
   }
 
-  .mason-number-input-wrap {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 0 6px;
-  }
-
-  .mason-number-input {
-    width: 100%;
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    color: var(--mason-ink);
-    caret-color: var(--mason-caret);
-    font-family: var(--mason-font-mono);
-    font-size: inherit;
-    font-weight: 600;
-    text-align: center;
-    outline: none;
-  }
-
-  .mason-number-unit {
-    font-size: 11.5px;
-    color: var(--mason-muted);
-    flex-shrink: 0;
-  }
-
-  /* Unified Explicit Size Modifiers for Form Controls & HoldButton (Zero !important) */
+  /* Control height CSS variable hooks for child calc() (e.g. NativeSelect line-height) */
   .mason-control--sm {
     --mason-control-h: var(--mason-h-sm);
-    height: var(--mason-h-sm);
-    font-size: var(--mason-fs-sm);
-    border-radius: var(--mason-radius-sm);
-  }
-
-  .mason-input.mason-control--sm,
-  .mason-input-shell.mason-control--sm {
-    padding: 0 var(--mason-px-sm);
-  }
-
-  .mason-select.mason-control--sm {
-    padding: 0 9px 0 var(--mason-px-sm);
   }
 
   .mason-control--md {
     --mason-control-h: var(--mason-h-md);
-    height: var(--mason-h-md);
-    font-size: var(--mason-fs-md);
-    border-radius: var(--mason-radius-md);
   }
 
   .mason-control--lg {
     --mason-control-h: var(--mason-h-lg);
-    height: var(--mason-h-lg);
-    font-size: var(--mason-fs-lg);
-    border-radius: var(--mason-radius-md);
-  }
-
-  .mason-input.mason-control--lg,
-  .mason-input-shell.mason-control--lg {
-    padding: 0 var(--mason-px-lg);
-  }
-
-  .mason-select.mason-control--lg {
-    padding: 0 14px 0 var(--mason-px-lg);
   }
 
   @media (hover: hover) and (pointer: fine) {

@@ -33,7 +33,11 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Che
       {...props}
       ref={mergeRefs(rootRef, ref)}
       data-slot="checkbox"
-      className={cn('mason-checkbox', classNames?.root, className)}
+      className={cn(
+        'mason-checkbox relative inline-flex items-center gap-2.5 cursor-pointer select-none text-[13.5px] text-mason-ink',
+        classNames?.root,
+        className,
+      )}
     >
       {({ isSelected, isIndeterminate, isPressed, isHovered, isDisabled }) => {
         const active = isSelected || isIndeterminate;
@@ -43,7 +47,11 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Che
               ref={boxLightRef}
               data-slot="box"
               data-mason-depth="carved"
-              className={slotClass('mason-checkbox-box', classNames, 'box')}
+              className={slotClass(
+                'mason-checkbox-box inline-grid place-items-center size-5 rounded-mason-xs shrink-0 pointer-events-none',
+                classNames,
+                'box',
+              )}
               aria-hidden="true"
               animate={{
                 transform: isDisabled
@@ -58,7 +66,11 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Che
             >
               <motion.span
                 data-slot="jewel"
-                className={slotClass('mason-checkbox-jewel', classNames, 'jewel')}
+                className={slotClass(
+                  'mason-checkbox-jewel inline-grid place-items-center size-[12.5px] rounded-[3.5px] text-white',
+                  classNames,
+                  'jewel',
+                )}
                 initial={false}
                 animate={
                   active
@@ -122,14 +134,22 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Che
             {(children || label || description) && (
               <span
                 data-slot="copy"
-                className={slotClass('mason-checkbox-copy', classNames, 'copy')}
+                className={slotClass(
+                  'mason-checkbox-copy flex flex-col gap-0.5',
+                  classNames,
+                  'copy',
+                )}
               >
                 {children ?? (
                   <>
                     {label && (
                       <span
                         data-slot="label"
-                        className={slotClass('mason-checkbox-label', classNames, 'label')}
+                        className={slotClass(
+                          'mason-checkbox-label font-medium text-mason-ink',
+                          classNames,
+                          'label',
+                        )}
                       >
                         {label}
                       </span>
@@ -137,7 +157,11 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Che
                     {description && (
                       <small
                         data-slot="description"
-                        className={slotClass('mason-checkbox-desc', classNames, 'description')}
+                        className={slotClass(
+                          'mason-checkbox-desc text-[11.5px] text-mason-muted',
+                          classNames,
+                          'description',
+                        )}
                       >
                         {description}
                       </small>

@@ -1,5 +1,6 @@
 import { forwardRef, type ReactNode } from 'react';
 import { motion } from 'motion/react';
+import { cn } from '../core';
 import { masonSpringCeramic } from '../motion';
 import { MasonNumber } from './MotionPrimitives';
 
@@ -37,7 +38,7 @@ export const StoneMeter = forwardRef<HTMLDivElement, StoneMeterProps>(function S
     <div
       ref={ref}
       data-slot="stone-meter"
-      className={`mason-meter ${className}`.trim()}
+      className={cn('mason-meter flex flex-col gap-2 w-full', className)}
       role="meter"
       aria-valuemin={min}
       aria-valuemax={max}

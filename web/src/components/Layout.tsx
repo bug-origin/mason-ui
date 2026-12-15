@@ -50,6 +50,35 @@ const JUSTIFY_MAP: Record<MasonJustify, CSSProperties['justifyContent']> = {
   evenly: 'space-evenly',
 };
 
+const CONTAINER_SIZE_CLASS: Record<MasonContainerSize, string> = {
+  sm: 'mason-container--sm max-w-[640px]',
+  md: 'mason-container--md max-w-[860px]',
+  lg: 'mason-container--lg max-w-[1120px]',
+  xl: 'mason-container--xl max-w-[1360px]',
+  full: 'mason-container--full max-w-none',
+};
+
+const CONTAINER_GUTTER_CLASS: Record<'none' | 'sm' | 'md' | 'lg', string> = {
+  none: 'mason-container-gutter--none px-0',
+  sm: 'mason-container-gutter--sm px-3',
+  md: 'mason-container-gutter--md px-[clamp(16px,3vw,28px)]',
+  lg: 'mason-container-gutter--lg px-[clamp(20px,4vw,44px)]',
+};
+
+const SECTION_SURFACE_CLASS: Record<MasonSectionSurface, string> = {
+  none: '',
+  plate: 'mason-section--plate relative px-[18px] py-4 rounded-[15px] mason-depth-morph',
+  well: 'mason-section--well relative px-[18px] py-4 rounded-[15px] mason-depth-morph mason-is-carved',
+  subtle:
+    'mason-section--subtle px-[18px] py-4 rounded-[15px] bg-mason-well-soft border-[1.5px] border-mason-border',
+};
+
+const PANEL_VARIANT_CLASS: Record<MasonPanelVariant, string> = {
+  sheet: 'mason-panel--sheet mason-depth-morph',
+  carved: 'mason-panel--carved mason-depth-morph mason-is-carved',
+  flush: 'mason-panel--flush bg-mason-well-soft border border-mason-border',
+};
+
 /* --- Stack / VStack / HStack --- */
 
 export interface StackProps<T extends ElementType = 'div'> {
@@ -100,11 +129,13 @@ function StackInner<T extends ElementType = 'div'>(
       data-direction={direction}
       data-divided={divided ? '' : undefined}
       className={cn(
-        'mason-stack',
-        `mason-stack--${direction}`,
-        wrap && 'mason-stack--wrap',
+        'mason-stack flex min-w-0 gap-[var(--mason-stack-gap,14px)]',
+        direction === 'vertical'
+          ? 'mason-stack--vertical flex-col'
+          : 'mason-stack--horizontal flex-row',
+        wrap && 'mason-stack--wrap flex-wrap',
         divided && 'mason-stack--divided',
-        fullWidth && 'mason-stack--full',
+        fullWidth && 'mason-stack--full w-full',
         className,
       )}
       style={mergedStyle}
@@ -183,7 +214,10 @@ function ClusterInner<T extends ElementType = 'div'>(
     <Component
       ref={ref}
       data-slot="cluster"
-      className={cn('mason-cluster', className)}
+      className={cn(
+        'mason-cluster flex flex-wrap min-w-0 gap-[var(--mason-cluster-gap,8px)]',
+        className,
+      )}
       style={mergedStyle}
       {...props}
     >
@@ -261,10 +295,10 @@ function ContainerInner<T extends ElementType = 'div'>(
       data-slot="container"
       data-size={size}
       className={cn(
-        'mason-container',
-        `mason-container--${size}`,
-        `mason-container-gutter--${gutter}`,
-        centered && 'mason-container--centered',
+        'mason-container w-full min-w-0',
+        CONTAINER_SIZE_CLASS[size],
+        CONTAINER_GUTTER_CLASS[gutter],
+        centered && 'mason-container--centered mx-auto',
         className,
       )}
       {...props}
@@ -327,7 +361,7 @@ function GridInner<T extends ElementType = 'div'>(
       data-slot="grid"
       data-mode={minWidthStr ? 'auto-fit' : 'fixed'}
       className={cn(
-        'mason-grid',
+        'mason-grid grid min-w-0 gap-[var(--mason-grid-gap,14px)]',
         minWidthStr ? 'mason-grid--auto' : `mason-grid--cols-${columns}`,
         className,
       )}
@@ -382,7 +416,7 @@ function GridItemInner<T extends ElementType = 'div'>(
     <Component
       ref={ref}
       data-slot="grid-item"
-      className={cn('mason-grid-item', className)}
+      className={cn('mason-grid-item min-w-0', className)}
       style={mergedStyle}
       {...props}
     >
@@ -443,44 +477,81 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function Page
       data-bordered={bordered ? '' : undefined}
       data-sticky={sticky ? '' : undefined}
       className={cn(
-        'mason-page-header',
-        bordered && 'mason-page-header--bordered',
-        sticky && 'mason-page-header--sticky',
-        compact && 'mason-page-header--compact',
+        'mason-page-header flex items-center justify-between min-w-0',
+        compact ? 'mason-page-header--compact py-2.5 gap-3' : 'py-4 gap-4',
+        bordered && 'mason-page-header--bordered mason-seam-b',
+        sticky &&
+          'mason-page-header--sticky sticky top-0 z-20 px-5 bg-[var(--mason-header-bg)] backdrop-blur-[14px] backdrop-saturate-[1.12]',
         classNames?.root,
         className,
       )}
       {...props}
     >
-      <div data-slot="main" className={slotClass('mason-page-header-main', classNames, 'main')}>
+      <div
+        data-slot="main"
+        className={slotClass(
+          'mason-page-header-main flex items-center gap-3 min-w-0 flex-1',
+          classNames,
+          'main',
+        )}
+      >
         {icon && (
           <span
             data-slot="icon"
-            className={slotClass('mason-page-header-icon', classNames, 'icon')}
+            className={slotClass(
+              cn(
+                'mason-page-header-icon inline-grid place-items-center shrink-0 text-mason-ink mason-carved',
+                compact ? 'size-[30px] rounded-mason-sm' : 'size-9 rounded-mason-md',
+              ),
+              classNames,
+              'icon',
+            )}
             aria-hidden="true"
           >
             {icon}
           </span>
         )}
-        <div data-slot="copy" className={slotClass('mason-page-header-copy', classNames, 'copy')}>
+        <div
+          data-slot="copy"
+          className={slotClass(
+            'mason-page-header-copy flex flex-col gap-0.5 min-w-0',
+            classNames,
+            'copy',
+          )}
+        >
           {eyebrow && (
             <div
               data-slot="eyebrow"
-              className={slotClass('mason-page-header-eyebrow', classNames, 'eyebrow')}
+              className={slotClass(
+                'mason-page-header-eyebrow text-[11px] font-semibold tracking-[0.04em] uppercase text-mason-muted leading-[1.2]',
+                classNames,
+                'eyebrow',
+              )}
             >
               {eyebrow}
             </div>
           )}
           <h2
             data-slot="title"
-            className={slotClass('mason-page-header-title', classNames, 'title')}
+            className={slotClass(
+              cn(
+                'mason-page-header-title m-0 font-mason-display font-semibold tracking-[-0.022em] leading-[1.28] text-mason-ink truncate',
+                compact ? 'text-[14.5px]' : 'text-[17px]',
+              ),
+              classNames,
+              'title',
+            )}
           >
             {title}
           </h2>
           {description && (
             <p
               data-slot="description"
-              className={slotClass('mason-page-header-desc', classNames, 'description')}
+              className={slotClass(
+                'mason-page-header-desc mt-0.5 mb-0 text-[12px] leading-[1.45] text-mason-muted',
+                classNames,
+                'description',
+              )}
             >
               {description}
             </p>
@@ -490,7 +561,11 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function Page
       {actions && (
         <div
           data-slot="actions"
-          className={slotClass('mason-page-header-actions', classNames, 'actions')}
+          className={slotClass(
+            'mason-page-header-actions inline-flex items-center gap-2 shrink-0',
+            classNames,
+            'actions',
+          )}
         >
           {actions}
         </div>
@@ -542,8 +617,8 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
       data-surface={surface}
       data-mason-depth={depth}
       className={cn(
-        'mason-section',
-        surface !== 'none' && `mason-section--${surface}`,
+        'mason-section flex flex-col min-w-0 gap-[var(--mason-section-gap,14px)]',
+        SECTION_SURFACE_CLASS[surface],
         classNames?.root,
         className,
       )}
@@ -553,13 +628,28 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
       {(title || description || actions) && (
         <div
           data-slot="header"
-          className={slotClass('mason-section-header', classNames, 'header')}
+          className={slotClass(
+            'mason-section-header flex items-start justify-between gap-3 min-w-0',
+            classNames,
+            'header',
+          )}
         >
-          <div data-slot="copy" className={slotClass('mason-section-copy', classNames, 'copy')}>
+          <div
+            data-slot="copy"
+            className={slotClass(
+              'mason-section-copy flex flex-col gap-0.5 min-w-0',
+              classNames,
+              'copy',
+            )}
+          >
             {title && (
               <h3
                 data-slot="title"
-                className={slotClass('mason-section-title', classNames, 'title')}
+                className={slotClass(
+                  'mason-section-title m-0 text-[13.5px] font-semibold tracking-[-0.014em] text-mason-ink',
+                  classNames,
+                  'title',
+                )}
               >
                 {title}
               </h3>
@@ -567,7 +657,11 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
             {description && (
               <p
                 data-slot="description"
-                className={slotClass('mason-section-desc', classNames, 'description')}
+                className={slotClass(
+                  'mason-section-desc m-0 text-[12px] text-mason-muted leading-[1.45]',
+                  classNames,
+                  'description',
+                )}
               >
                 {description}
               </p>
@@ -576,14 +670,18 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
           {actions && (
             <div
               data-slot="actions"
-              className={slotClass('mason-section-actions', classNames, 'actions')}
+              className={slotClass(
+                'mason-section-actions inline-flex items-center gap-2 shrink-0',
+                classNames,
+                'actions',
+              )}
             >
               {actions}
             </div>
           )}
         </div>
       )}
-      <div data-slot="body" className={slotClass('mason-section-body', classNames, 'body')}>
+      <div data-slot="body" className={slotClass('mason-section-body min-w-0', classNames, 'body')}>
         {children}
       </div>
     </section>
@@ -607,7 +705,15 @@ export interface PanelProps extends Omit<ComponentPropsWithoutRef<'section'>, 't
 export const PanelHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
   function PanelHeader({ className, children, ...props }, ref) {
     return (
-      <div ref={ref} data-slot="header" className={cn('mason-panel-header', className)} {...props}>
+      <div
+        ref={ref}
+        data-slot="header"
+        className={cn(
+          'mason-panel-header flex items-center justify-between gap-3 px-4 py-[13px] mason-seam-b shrink-0',
+          className,
+        )}
+        {...props}
+      >
         {children}
       </div>
     );
@@ -617,7 +723,12 @@ export const PanelHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'
 export const PanelBody = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
   function PanelBody({ className, children, ...props }, ref) {
     return (
-      <div ref={ref} data-slot="body" className={cn('mason-panel-body', className)} {...props}>
+      <div
+        ref={ref}
+        data-slot="body"
+        className={cn('mason-panel-body flex-1 min-h-0 min-w-0', className)}
+        {...props}
+      >
         {children}
       </div>
     );
@@ -627,7 +738,15 @@ export const PanelBody = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'di
 export const PanelFooter = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
   function PanelFooter({ className, children, ...props }, ref) {
     return (
-      <div ref={ref} data-slot="footer" className={cn('mason-panel-footer', className)} {...props}>
+      <div
+        ref={ref}
+        data-slot="footer"
+        className={cn(
+          'mason-panel-footer flex items-center justify-between gap-2.5 px-4 py-2.5 mason-seam-t bg-[var(--mason-sheet-footer-bg,transparent)] shrink-0',
+          className,
+        )}
+        {...props}
+      >
         {children}
       </div>
     );
@@ -664,8 +783,8 @@ const PanelBase = forwardRef<HTMLElement, PanelProps>(function PanelBase(
       data-variant={variant}
       data-mason-depth={depth}
       className={cn(
-        'mason-panel',
-        `mason-panel--${variant}`,
+        'mason-panel relative flex flex-col rounded-[16px] text-mason-ink overflow-hidden [contain:layout_style] min-w-0',
+        PANEL_VARIANT_CLASS[variant],
         `mason-panel-pad--${padding}`,
         classNames?.root,
         className,
@@ -673,17 +792,42 @@ const PanelBase = forwardRef<HTMLElement, PanelProps>(function PanelBase(
       {...props}
     >
       {hasStructuredHeader && (
-        <div data-slot="header" className={slotClass('mason-panel-header', classNames, 'header')}>
-          <div data-slot="copy" className={slotClass('mason-panel-copy', classNames, 'copy')}>
+        <div
+          data-slot="header"
+          className={slotClass(
+            'mason-panel-header flex items-center justify-between gap-3 px-4 py-[13px] mason-seam-b shrink-0',
+            classNames,
+            'header',
+          )}
+        >
+          <div
+            data-slot="copy"
+            className={slotClass(
+              'mason-panel-copy flex flex-col gap-0.5 min-w-0',
+              classNames,
+              'copy',
+            )}
+          >
             {title && (
-              <h3 data-slot="title" className={slotClass('mason-panel-title', classNames, 'title')}>
+              <h3
+                data-slot="title"
+                className={slotClass(
+                  'mason-panel-title m-0 text-[13px] font-semibold tracking-[-0.012em] text-mason-ink leading-[1.3]',
+                  classNames,
+                  'title',
+                )}
+              >
                 {title}
               </h3>
             )}
             {subtitle && (
               <p
                 data-slot="subtitle"
-                className={slotClass('mason-panel-subtitle', classNames, 'subtitle')}
+                className={slotClass(
+                  'mason-panel-subtitle m-0 text-[11.5px] text-mason-muted leading-[1.4]',
+                  classNames,
+                  'subtitle',
+                )}
               >
                 {subtitle}
               </p>
@@ -692,7 +836,11 @@ const PanelBase = forwardRef<HTMLElement, PanelProps>(function PanelBase(
           {actions && (
             <div
               data-slot="actions"
-              className={slotClass('mason-panel-actions', classNames, 'actions')}
+              className={slotClass(
+                'mason-panel-actions inline-flex items-center gap-1.5 shrink-0',
+                classNames,
+                'actions',
+              )}
             >
               {actions}
             </div>
@@ -700,14 +848,28 @@ const PanelBase = forwardRef<HTMLElement, PanelProps>(function PanelBase(
         </div>
       )}
       {hasStructuredHeader || footer ? (
-        <div data-slot="body" className={slotClass('mason-panel-body', classNames, 'body')}>
+        <div
+          data-slot="body"
+          className={slotClass(
+            'mason-panel-body flex-1 min-h-0 min-w-0',
+            classNames,
+            'body',
+          )}
+        >
           {children}
         </div>
       ) : (
         children
       )}
       {footer && (
-        <div data-slot="footer" className={slotClass('mason-panel-footer', classNames, 'footer')}>
+        <div
+          data-slot="footer"
+          className={slotClass(
+            'mason-panel-footer flex items-center justify-between gap-2.5 px-4 py-2.5 mason-seam-t bg-[var(--mason-sheet-footer-bg,transparent)] shrink-0',
+            classNames,
+            'footer',
+          )}
+        >
           {footer}
         </div>
       )}

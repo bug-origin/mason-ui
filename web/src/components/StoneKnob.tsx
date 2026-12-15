@@ -16,6 +16,7 @@ import {
   useTransform,
   type AnimationPlaybackControls,
 } from 'motion/react';
+import { cn } from '../core';
 import { masonSpringCeramic, useReducedMotionPreference } from '../motion';
 
 export interface StoneKnobProps {
@@ -245,7 +246,12 @@ export const StoneKnob = forwardRef<HTMLDivElement, StoneKnobProps>(function Sto
     <div
       ref={ref}
       data-slot="stone-knob"
-      className={`mason-knob ${disabled ? 'is-disabled' : ''} ${dragging ? 'is-dragging' : ''} ${className}`.trim()}
+      className={cn(
+        'mason-knob inline-flex flex-col items-center gap-3 select-none',
+        disabled && 'is-disabled',
+        dragging && 'is-dragging',
+        className,
+      )}
     >
       <div
         role="slider"

@@ -62,9 +62,20 @@ export const ListBox = forwardRef<HTMLDivElement, ListBoxProps>(function ListBox
     restEdge: 'bottom',
   });
   return (
-    <div ref={ref} data-slot="list-box" className={cn('mason-field', classNames?.root, className)}>
+    <div
+      ref={ref}
+      data-slot="list-box"
+      className={cn('mason-field flex flex-col gap-1.5', classNames?.root, className)}
+    >
       {label != null && (
-        <span id={labelId} data-slot="label" className={cn('mason-label', classNames?.label)}>
+        <span
+          id={labelId}
+          data-slot="label"
+          className={cn(
+            'mason-label text-[12px] font-semibold text-mason-ink tracking-[-0.01em]',
+            classNames?.label,
+          )}
+        >
           {label}
         </span>
       )}
@@ -75,9 +86,18 @@ export const ListBox = forwardRef<HTMLDivElement, ListBoxProps>(function ListBox
         data-slot="listbox"
         data-mason-depth="carved"
         selectionMode={selectionMode}
-        className={cn('mason-select-listbox mason-list-box', classNames?.listbox)}
+        className={cn(
+          'mason-select-listbox mason-list-box flex flex-col gap-1 p-1.5 rounded-[14px] mason-carved overscroll-contain outline-none',
+          classNames?.listbox,
+        )}
         renderEmptyState={() => (
-          <span data-slot="empty" className={cn('mason-collection-empty', classNames?.empty)}>
+          <span
+            data-slot="empty"
+            className={cn(
+              'mason-collection-empty block px-3 py-5 text-mason-muted text-center font-mason-sans text-mason-sm leading-[1.5]',
+              classNames?.empty,
+            )}
+          >
             {resolvedEmpty}
           </span>
         )}

@@ -5,7 +5,14 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pkg = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'));
 
-const CORE_STYLES = ['layers.css', 'tokens.css', 'base.css', 'physical-primitives.css'];
+const CORE_STYLES = [
+  'layers.css',
+  'tokens.css',
+  'theme.css',
+  'base.css',
+  'physical-primitives.css',
+  'utilities.css',
+];
 
 const items = [
   {
@@ -487,6 +494,12 @@ const registry = {
       'mason.overrides',
     ],
     physicalPrimitives: ['data-mason-depth', 'data-mason-control', 'data-mason-interactive'],
+    tailwind: {
+      version: 4,
+      entry: 'tailwind.css',
+      theme: 'theme.css',
+      utilities: 'utilities.css',
+    },
     stones: ['basalt', 'limestone'],
     surfaceProvider: 'MasonSurfaceProvider',
   },

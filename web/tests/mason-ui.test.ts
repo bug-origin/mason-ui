@@ -629,6 +629,8 @@ describe('Mason UI — Stylesheet Design System Contracts', () => {
     const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '');
     const zeroImportantFiles = [
       'tokens.css',
+      'theme.css',
+      'utilities.css',
       'physical-primitives.css',
       'materials.css',
       'workbench.css',
@@ -660,8 +662,12 @@ describe('Mason UI — Stylesheet Design System Contracts', () => {
     const navCss = readFileSync(resolve(stylesDir, 'components/navigation.css'), 'utf8');
     const feedbackCss = readFileSync(resolve(stylesDir, 'components/feedback.css'), 'utf8');
     const overlayCss = readFileSync(resolve(stylesDir, 'components/overlay.css'), 'utf8');
+    const utilitiesCss = readFileSync(resolve(stylesDir, 'utilities.css'), 'utf8');
     const primitivesCss = readFileSync(resolve(stylesDir, 'physical-primitives.css'), 'utf8');
     const buttonTsx = readFileSync(resolve(pkgRoot, 'src/components/Button.tsx'), 'utf8');
+    const segmentedTsx = readFileSync(resolve(pkgRoot, 'src/components/SegmentedControl.tsx'), 'utf8');
+    const tabsTsx = readFileSync(resolve(pkgRoot, 'src/components/Tabs.tsx'), 'utf8');
+    const navTsx = readFileSync(resolve(pkgRoot, 'src/components/Navigation.tsx'), 'utf8');
     const pointerLightTs = readFileSync(resolve(pkgRoot, 'src/core/pointer-light.ts'), 'utf8');
     const hoverIdx = buttonCss.indexOf('@media (hover: hover)');
     const activeIdx = buttonCss.indexOf('.mason-btn:not(:disabled):not([data-disabled]):active');
@@ -669,10 +675,15 @@ describe('Mason UI — Stylesheet Design System Contracts', () => {
     expect(buttonCss).toContain("[aria-expanded='true']");
     expect(buttonCss).toContain('var(--mason-cw-face-dark)');
     expect(buttonCss).toContain('--mason-rim-power: 100%');
-    for (const css of [buttonCss, formCss, navCss, feedbackCss, overlayCss]) {
+    for (const css of [utilitiesCss, buttonCss, formCss, feedbackCss, overlayCss]) {
       expect(css).toContain('var(--mason-lx');
       expect(css).toContain('var(--mason-light-angle');
       expect(css).not.toContain('var(--mason-light-x');
+    }
+    expect(navCss).not.toContain('var(--mason-light-x');
+    for (const tsx of [segmentedTsx, tabsTsx, navTsx]) {
+      expect(tsx).toContain('mason-carved');
+      expect(tsx).toContain('mason-extruded-pill');
     }
     expect(buttonCss).not.toContain('translateY(-1px)');
     expect(primitivesCss).not.toContain('translateY(-1px)');
