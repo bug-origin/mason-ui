@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/mason-logo-basalt.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/mason-logo-limestone.png" />
+    <img alt="Mason UI Logo" src="assets/mason-logo-basalt.png" width="112" height="112" />
+  </picture>
+</p>
+
 # Mason UI（石匠 UI）
 
 **Hand-polished black & white architectural stone design system** for **Web (React + Tailwind CSS v4 + WebGL + CSS `@layer`)** and **Apple platforms (SwiftUI + Metal, macOS 15+ / iOS 18+)** — unified in one repository.

@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/mason-logo-basalt.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../assets/mason-logo-limestone.png" />
+    <img alt="Mason UI Logo" src="../assets/mason-logo-basalt.png" width="96" height="96" />
+  </picture>
+</p>
+
 # Mason UI（石匠 UI / `@mason-ui/react`）
 
 > 精磨黑石（Honed Black Basalt）× 精磨白石（Honed White Limestone）黑白双极建筑石材 React 设计系统与工程工作台组件库。
