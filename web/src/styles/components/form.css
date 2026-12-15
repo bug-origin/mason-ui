@@ -97,10 +97,6 @@
       min-width: 32px;
       align-self: stretch;
     }
-    .mason-calendar-head .mason-field-action {
-      width: var(--mason-h-md);
-      height: var(--mason-h-md);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -61,8 +61,12 @@ npm run test:e2e     # Run 22 Chromium + WebKit Playwright E2E tests
 Import Mason UI **before** `tailwindcss` in your main CSS file so `@layer` ordering stays deterministic and Tailwind v4 JIT automatically discovers Mason tokens & `@utility mason-*` classes:
 
 ```css
-/* app.css */
+/* Full entry (all components, calendar, table, shaders, workbench) */
 @import "@mason-ui/react/tailwind.css";
+@import "tailwindcss";
+
+/* Or lightweight core entry (buttons, surfaces, forms, navigation, feedback, overlays only) */
+@import "@mason-ui/react/tailwind-core.css";
 @import "tailwindcss";
 ```
 

@@ -1,0 +1,60 @@
+/* ==========================================================================
+ * Mason UI (石匠 UI) — Lightweight Core Tailwind CSS v4 Entry
+ * Import BEFORE `@import "tailwindcss";` for apps using core controls without
+ * Calendar / Table / Layout / StoneCard WebGL materials / Workbench:
+ *   @import "@mason-ui/react/tailwind-core.css";
+ *   @import "tailwindcss";
+ * ========================================================================== */
+
+@source "../core";
+@source "../components/Accordion.tsx";
+@source "../components/Alert.tsx";
+@source "../components/Avatar.tsx";
+@source "../components/AvatarGroup.tsx";
+@source "../components/Badge.tsx";
+@source "../components/Button.tsx";
+@source "../components/Checkbox.tsx";
+@source "../components/CheckboxGroup.tsx";
+@source "../components/Dialog.tsx";
+@source "../components/Divider.tsx";
+@source "../components/Drawer.tsx";
+@source "../components/DropdownMenu.tsx";
+@source "../components/EmptyState.tsx";
+@source "../components/Field.tsx";
+@source "../components/FieldParts.tsx";
+@source "../components/HoldButton.tsx";
+@source "../components/Kbd.tsx";
+@source "../components/MasonProvider.tsx";
+@source "../components/MotionPrimitives.tsx";
+@source "../components/Navigation.tsx";
+@source "../components/NumberField.tsx";
+@source "../components/Popover.tsx";
+@source "../components/Progress.tsx";
+@source "../components/ProgressCircle.tsx";
+@source "../components/RadioGroup.tsx";
+@source "../components/RailNav.tsx";
+@source "../components/SearchField.tsx";
+@source "../components/SegmentedControl.tsx";
+@source "../components/Skeleton.tsx";
+@source "../components/Slider.tsx";
+@source "../components/Surface.tsx";
+@source "../components/Switch.tsx";
+@source "../components/Tabs.tsx";
+@source "../components/TagGroup.tsx";
+@source "../components/ThemeToggle.tsx";
+@source "../components/Toast.tsx";
+@source "../components/ToggleButton.tsx";
+@source "../components/Tooltip.tsx";
+
+@import './layers.css';
+@import './tokens.css';
+@import './theme.css';
+@import './base.css';
+@import './physical-primitives.css';
+@import './utilities.css';
+@import './components/button.css';
+@import './components/surface.css';
+@import './components/form.css';
+@import './components/navigation.css';
+@import './components/feedback.css';
+@import './components/overlay.css';

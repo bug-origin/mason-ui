@@ -26,9 +26,13 @@
   --color-mason-rail: var(--mason-rail-solid);
   --color-mason-rail-elevated: var(--mason-rail-elevated);
   --color-mason-rail-active: var(--mason-rail-active);
+  --color-mason-rail-active-ink: var(--mason-rail-active-ink);
+  --color-mason-rail-active-border: var(--mason-rail-active-border);
   --color-mason-rail-border: var(--mason-rail-border);
   --color-mason-rail-ink: var(--mason-rail-ink);
   --color-mason-rail-muted: var(--mason-rail-muted);
+  --color-mason-rail-hover: var(--mason-rail-hover-bg);
+  --color-mason-rail-bottom: var(--mason-rail-bottom-bg);
 
   /* --- Typography & Ink Colors --- */
   --color-mason-ink: var(--mason-ink);
@@ -43,6 +47,7 @@
   /* --- Borders, Dividers & Focus --- */
   --color-mason-border: var(--mason-border);
   --color-mason-border-strong: var(--mason-border-strong);
+  --color-mason-selection-border: var(--mason-selection-border);
   --color-mason-divider: var(--mason-divider);
   --color-mason-seam: var(--mason-sheet-seam, var(--mason-divider));
   --color-mason-focus: var(--mason-focus-ring);

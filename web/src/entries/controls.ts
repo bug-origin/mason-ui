@@ -23,3 +23,13 @@ export {
 } from '../components/HoldButton';
 export { StoneKnob, type StoneKnobProps } from '../components/StoneKnob';
 export { StoneMeter, type StoneMeterProps } from '../components/StoneMeter';
+export {
+  ThemeToggle,
+  ThemeModeSelector,
+  StoneFinishSelector,
+  type ThemeToggleProps,
+  type ThemeModeSelectorProps,
+  type StoneFinishSelectorProps,
+  type ThemeModeOptionCopy,
+} from '../components/ThemeToggle';
+export { useStoneAudio, type StoneSoundKind } from '../audio';

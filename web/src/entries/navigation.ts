@@ -17,6 +17,12 @@ export {
   type SegmentedOption,
 } from '../components/SegmentedControl';
 export {
+  RailNav,
+  type RailNavProps,
+  type RailNavItem,
+  type RailNavSlot,
+} from '../components/RailNav';
+export {
   Accordion,
   AccordionRoot,
   AccordionItem,

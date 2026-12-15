@@ -28,6 +28,9 @@
   ],
   "files": [
     "dist",
+    "!dist/showcase",
+    "src",
+    "public/theme-init.js",
     "README.md"
   ],
   "main": "./src/index.ts",
@@ -36,6 +39,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./core": "./src/core/index.ts",
+    "./provider": "./src/entries/provider.ts",
     "./button": "./src/components/Button.tsx",
     "./surface": "./src/components/Surface.tsx",
     "./layout": "./src/entries/layout.ts",
@@ -51,6 +55,7 @@
     "./motion": "./src/motion.ts",
     "./styles.css": "./src/styles/index.css",
     "./tailwind.css": "./src/styles/tailwind.css",
+    "./tailwind-core.css": "./src/styles/tailwind-core.css",
     "./theme.css": "./src/styles/theme.css",
     "./utilities.css": "./src/styles/utilities.css",
     "./layers.css": "./src/styles/layers.css",
@@ -72,6 +77,10 @@
       "./core": {
         "types": "./dist/core/index.d.ts",
         "import": "./dist/core.js"
+      },
+      "./provider": {
+        "types": "./dist/entries/provider.d.ts",
+        "import": "./dist/provider.js"
       },
       "./button": {
         "types": "./dist/components/Button.d.ts",
@@ -127,6 +136,7 @@
       },
       "./styles.css": "./dist/styles.css",
       "./tailwind.css": "./dist/tailwind.css",
+      "./tailwind-core.css": "./dist/tailwind-core.css",
       "./theme.css": "./dist/theme.css",
       "./utilities.css": "./dist/utilities.css",
       "./layers.css": "./dist/layers.css",

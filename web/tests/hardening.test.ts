@@ -62,6 +62,7 @@ import {
   ProgressCircle,
   Radio,
   RadioGroup,
+  RailNav,
   RangeCalendar,
   ScrollArea,
   SearchField,
@@ -694,6 +695,7 @@ describe('Mason UI — Universal Ref Forwarding Parity', () => {
       ProgressCircle,
       Radio,
       RadioGroup,
+      RailNav,
       RangeCalendar,
       ScrollArea,
       SearchField,
@@ -885,6 +887,7 @@ describe('Mason UI — Tailwind CSS v4 Core Engine & Dual-Mode Distribution', ()
     expect(cn('bg-mason-canvas border-mason-border', 'bg-mason-surface border-mason-border-strong')).toBe(
       'bg-mason-surface border-mason-border-strong',
     );
+    expect(cn('text-mason-muted', 'text-mason-rail-active-ink')).toBe('text-mason-rail-active-ink');
   });
 
   it('bridges Mason tokens through @theme inline and registers physical stone @utility primitives', () => {
@@ -897,6 +900,10 @@ describe('Mason UI — Tailwind CSS v4 Core Engine & Dual-Mode Distribution', ()
       '--color-mason-canvas:',
       '--color-mason-ink:',
       '--color-mason-border:',
+      '--color-mason-rail-active-ink:',
+      '--color-mason-rail-active-border:',
+      '--color-mason-rail-hover:',
+      '--color-mason-selection-border:',
       '--radius-mason-md:',
       '--spacing-mason-md:',
       '--text-mason-sm:',
@@ -926,20 +933,31 @@ describe('Mason UI — Tailwind CSS v4 Core Engine & Dual-Mode Distribution', ()
       expect(utilitiesCss).toContain(util);
     }
 
-    for (const exp of ['./tailwind.css', './theme.css', './utilities.css', './layers.css']) {
+    for (const exp of [
+      './provider',
+      './tailwind.css',
+      './tailwind-core.css',
+      './theme.css',
+      './utilities.css',
+      './layers.css',
+    ]) {
       expect(pkg.exports).toHaveProperty(exp);
       expect(pkg.publishConfig.exports).toHaveProperty(exp);
     }
+    expect(pkg.files).toEqual(expect.arrayContaining(['dist', 'src', 'public/theme-init.js', 'README.md']));
     expect(pkg.peerDependencies.tailwindcss).toBe('>=4.0.0');
     expect(pkg.peerDependenciesMeta.tailwindcss.optional).toBe(true);
   });
 
-  it('emits dual-mode Tailwind v4 entry (dist/tailwind.css) and precompiled zero-Preflight standalone dist/styles.css', () => {
+  it('emits dual-mode Tailwind v4 entry (dist/tailwind.css), lightweight core entry (dist/tailwind-core.css), and precompiled zero-Preflight standalone dist/styles.css', () => {
     const twPath = resolve(pkgRoot, 'dist/tailwind.css');
+    const twCorePath = resolve(pkgRoot, 'dist/tailwind-core.css');
     const stylesPath = resolve(pkgRoot, 'dist/styles.css');
-    if (!existsSync(twPath) || !existsSync(stylesPath)) return;
+    const motionDtsPath = resolve(pkgRoot, 'dist/motion.d.ts');
+    if (!existsSync(twPath) || !existsSync(twCorePath) || !existsSync(stylesPath)) return;
 
     const twCss = readFileSync(twPath, 'utf8');
+    const twCoreCss = readFileSync(twCorePath, 'utf8');
     const stylesCss = readFileSync(stylesPath, 'utf8');
 
     // Tailwind v4 consumer entry ships @source + @theme inline + @utility without pulling tailwindcss itself
@@ -952,6 +970,28 @@ describe('Mason UI — Tailwind CSS v4 Core Engine & Dual-Mode Distribution', ()
     expect(twCss).toContain('@utility mason-obsidian-slab');
     expect(twCss).not.toMatch(/^\s*@import\s+['"]tailwindcss/m);
 
+    // Lightweight tailwind-core.css omits dates, collections, layout, materials, and workbench styles
+    expect(twCoreCss).toContain('@source "./*.js";');
+    expect(twCoreCss).toContain('@theme inline');
+    expect(twCoreCss).toContain('--color-mason-rail-active-ink:');
+    expect(twCoreCss).toContain('@utility mason-extruded-pill');
+    expect(twCoreCss).toContain('.mason-btn');
+    expect(twCoreCss).toContain('.mason-segmented');
+    expect(twCoreCss).not.toContain('.mason-calendar');
+    expect(twCoreCss).not.toContain('.mason-table');
+    expect(twCoreCss).not.toContain('.mason-shell-rail');
+    expect(twCoreCss).not.toContain('.mason-knob');
+    expect(twCoreCss).not.toContain('.mason-split');
+    expect(twCoreCss.length).toBeLessThan(twCss.length * 0.78);
+
+    // motion.d.ts must NOT widen spring presets to motion-dom internal Transition types (Motion 15+ compat)
+    if (existsSync(motionDtsPath)) {
+      const motionDts = readFileSync(motionDtsPath, 'utf8');
+      expect(motionDts).not.toContain('motion-dom');
+      expect(motionDts).not.toContain(': Transition');
+      expect(motionDts).toContain('readonly type: "spring"');
+    }
+
     // Precompiled standalone bundle ships compiled @layer utilities + all Mason physical utilities, zero Preflight
     expect(stylesCss).toContain('@layer utilities');
     expect(stylesCss).toContain('.flex{display:flex}');
@@ -961,5 +1001,33 @@ describe('Mason UI — Tailwind CSS v4 Core Engine & Dual-Mode Distribution', ()
     expect(stylesCss).toContain('.mason-sheet{');
     expect(stylesCss).toContain('.mason-obsidian-slab{');
     expect(stylesCss).not.toContain('@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}}');
+  });
+
+  it('exposes MasonProvider, Kbd/Shortcut, and RailNav via dedicated subpath entries and renders RailNav with light-mode contrast tokens', async () => {
+    const coreMod = await import('../src/core');
+    const providerMod = await import('../src/entries/provider');
+    const feedbackMod = await import('../src/entries/feedback');
+    const navMod = await import('../src/entries/navigation');
+
+    expect(coreMod.MasonProvider).toBe(MasonProvider);
+    expect(providerMod.MasonProvider).toBe(MasonProvider);
+    expect(feedbackMod.Kbd).toBe(Kbd);
+    expect(feedbackMod.Shortcut).toBe(Shortcut);
+    expect(navMod.RailNav).toBe(RailNav);
+
+    const html = renderToStaticMarkup(
+      h(RailNav, {
+        value: 'general',
+        onChange: () => {},
+        items: [
+          { id: 'general', label: '通用' },
+          { id: 'appearance', label: '外观' },
+        ],
+      }),
+    );
+    expect(html).toContain('data-slot="rail-nav"');
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain('mason-extruded-pill');
+    expect(html).toContain('text-mason-rail-active-ink');
   });
 });

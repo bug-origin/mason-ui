@@ -11,7 +11,10 @@ import {
 } from 'react';
 import { AnimatePresence, motion, type PanInfo } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react';
-import { assignRef, cn, useCarvedPointerLightRef, useMasonMessages } from '../core';
+import { assignRef } from '../core/refs';
+import { cn } from '../core/cn';
+import { useCarvedPointerLightRef } from '../core/pointer-light';
+import { useMasonMessages } from '../core/i18n';
 import { masonSpringStone, masonToast, useReducedMotionPreference } from '../motion';
 
 export type MasonToastTone = 'neutral' | 'emerald' | 'amber' | 'rose';

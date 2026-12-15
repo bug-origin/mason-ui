@@ -349,6 +349,17 @@ const items = [
     slots: ['segmented', 'item', 'thumb', 'label'],
   },
   {
+    name: 'rail-nav',
+    title: 'RailNav',
+    category: 'navigation',
+    compound: false,
+    files: ['src/components/RailNav.tsx'],
+    styles: [...CORE_STYLES, 'components/navigation.css'],
+    registryDependencies: ['core'],
+    peerDependencies: ['motion'],
+    slots: ['rail-nav', 'item', 'thumb', 'icon', 'label', 'badge'],
+  },
+  {
     name: 'navigation',
     title: 'Breadcrumbs & Pagination',
     category: 'navigation',
@@ -497,6 +508,7 @@ const registry = {
     tailwind: {
       version: 4,
       entry: 'tailwind.css',
+      coreEntry: 'tailwind-core.css',
       theme: 'theme.css',
       utilities: 'utilities.css',
     },

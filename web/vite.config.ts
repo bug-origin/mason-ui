@@ -16,6 +16,7 @@ export default defineConfig({
       entry: {
         index: resolve(root, 'src/index.ts'),
         core: resolve(root, 'src/core/index.ts'),
+        provider: resolve(root, 'src/entries/provider.ts'),
         button: resolve(root, 'src/components/Button.tsx'),
         surface: resolve(root, 'src/components/Surface.tsx'),
         layout: resolve(root, 'src/entries/layout.ts'),

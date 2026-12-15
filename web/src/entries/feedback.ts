@@ -29,7 +29,14 @@ export {
 } from '../components/Progress';
 export { Skeleton, type SkeletonProps } from '../components/Skeleton';
 export { ProgressCircle, type ProgressCircleProps, type ProgressCircleSlot } from '../components/ProgressCircle';
+export {
+  Avatar,
+  avatarToneIndex,
+  type AvatarProps,
+  type MasonAvatarSize,
+} from '../components/Avatar';
 export { AvatarGroup, type AvatarGroupMember, type AvatarGroupProps, type AvatarGroupSlot } from '../components/AvatarGroup';
+export { Kbd, Shortcut, type KbdProps, type ShortcutProps } from '../components/Kbd';
 export { EmptyState, type EmptyStateProps } from '../components/EmptyState';
 export {
   toast,

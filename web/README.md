@@ -61,13 +61,20 @@
 
 **方式 A · Tailwind CSS v4 项目（推荐，共享 JIT 工具池）**
 
-在应用主 CSS 文件顶部引入 `@mason-ui/react/tailwind.css`（务必位于 `@import "tailwindcss";` 之前以保证 `@layer` 顺序）：
+在应用主 CSS 文件顶部引入 `@mason-ui/react/tailwind.css`（或轻量核心入口 `@mason-ui/react/tailwind-core.css`，不含 `dates` / `collections` / `layout` / `materials` / `workbench`，大幅缩减轻量桌面端或 Web 体积；务必位于 `@import "tailwindcss";` 之前以保证 `@layer` 顺序）：
 
 ```css
-/* app.css */
+/* 完整入口（含日历、表格、布局、石材 Shader 与工作台样式） */
 @import "@mason-ui/react/tailwind.css";
 @import "tailwindcss";
+
+/* 或：轻量核心入口（仅基础高频控件：Button / Surface / Field / Controls / Navigation / Feedback / Overlays） */
+@import "@mason-ui/react/tailwind-core.css";
+@import "tailwindcss";
 ```
+
+> **提示 · GitHub 子目录安装**：支持直接通过 `pnpm add "@mason-ui/react@github:bug-origin/mason-ui#path:web"` 安装源码子路径。
+> **提示 · 深浅模式侧边栏激活文字对比度**：使用 `.mason-extruded-pill` 做侧边栏激活胶囊时，请搭配 `text-mason-rail-active-ink`（或直接使用内置的 `RailNav` 组件），避免在精磨白石浅色模式下出现“黑字压黑底”。
 
 **方式 B · 非 Tailwind 项目（零配置预编译，不含 Preflight）**
 
@@ -152,16 +159,35 @@ export function CustomControls() {
 }
 ```
 
-### 4. 子路径按需引入
+### 4. 子路径按需引入（严格 Tree-Shaking 速查表）
+
+在多窗口或轻量应用中，强烈推荐按子路径按需导入，避免根 barrel 拉入未使用的组件 chunk：
+
+| 子路径 | 导出内容 |
+| :--- | :--- |
+| `@mason-ui/react/provider` | `MasonProvider`（独立超轻入口，不引入其余组件） |
+| `@mason-ui/react/core` | `MasonProvider`、`MasonSurfaceProvider`、`useMasonSurface`、`MasonLocaleProvider`、`useMasonLocale`、`useMasonMessages`、`cn`、`slotClass`、`createVariants`、`createSlotVariants`、`assignRef`、`mergeRefs`、`registerMasonStone`、`MasonOverlayPopover`、`useCarvedPointerLight` |
+| `@mason-ui/react/button` | `Button`、`IconButton`、`buttonVariants` |
+| `@mason-ui/react/surface` | `Surface`、`ObsidianSlab`、`CoveWell`、`StoneCard`、`surfaceVariants`、`isLightStoneFinish` |
+| `@mason-ui/react/layout` | `Stack`、`VStack`、`HStack`、`Cluster`、`Spacer`、`Container`、`Grid`、`GridItem`、`PageHeader`、`Section`、`Panel`、`PanelHeader`、`PanelBody`、`PanelFooter`、`ScrollArea`、`SplitPane` |
+| `@mason-ui/react/field` | `Field`、`Input`、`TextArea`、`TextField`、`Label`、`SelectField`、`Select`（组合原语）、`NativeSelect`、`SearchField`、`ComboBox` |
+| `@mason-ui/react/controls` | `Switch`、`Checkbox`、`CheckboxGroup`、`RadioGroup`、`Radio`、`Slider`、`NumberField`、`ToggleButton`、`ToggleButtonGroup`、`HoldButton`、`StoneKnob`、`StoneMeter`、`ThemeToggle`、`ThemeModeSelector`、`StoneFinishSelector`、`useStoneAudio` |
+| `@mason-ui/react/navigation` | `Tabs`、`TabList`、`Tab`、`TabPanel`、`SegmentedControl`、`RailNav`、`Accordion`、`Breadcrumbs`、`Pagination`、`Divider` |
+| `@mason-ui/react/feedback` | `Alert`、`Badge`、`StatusBeacon`、`TagGroup`、`ProgressBar`、`ProgressCircle`、`Spinner`、`Skeleton`、`Avatar`、`AvatarGroup`、`Kbd`、`Shortcut`、`EmptyState`、`toast`、`createToastStore`、`MasonToaster` |
+| `@mason-ui/react/overlays` | `Dialog`、`DialogHeader`、`DialogBody`、`DialogFooter`、`Drawer`、`Popover`、`DropdownMenu`、`Menu`（组合原语）、`Tooltip` |
+| `@mason-ui/react/collections` | `ListBox`、`Table` |
+| `@mason-ui/react/dates` | `Calendar`、`RangeCalendar`、`DateField`、`TimeField`、`DatePicker`、`DateRangePicker` |
+| `@mason-ui/react/workbench` | `AppShell`、`CommandPalette`、`CodeSlab`、`ConsoleTrace`、`DiffViewer`、`TelemetryCard`、`TelemetryGrid`、`ApprovalCard` |
+| `@mason-ui/react/theme` | `configureMasonTheme`、`setMasonTheme`、`toggleMasonTheme`、`setMasonStoneFinish`、`useMasonTheme`、`useMasonStone`、`MASON_THEME_INIT_SCRIPT` |
+| `@mason-ui/react/motion` | `masonSpringStone` / `Pill` / `Sheet` / `Ceramic` / `Detent` / `Indicator` / `Snappy`、`masonEase*`、`masonModal` / `Popover` / `Toast` / `AccordionBody` 等（纯字面量类型，兼容 Motion 12–15+）、`useReducedMotionPreference` |
 
 ```tsx
-import '@mason-ui/react/layers.css';
-import '@mason-ui/react/tokens.css';
-import '@mason-ui/react/theme.css';
-import '@mason-ui/react/utilities.css';
-import '@mason-ui/react/styles/components/button.css';
-import { Button, buttonVariants } from '@mason-ui/react/button';
-import { Select } from '@mason-ui/react/field';
+import { MasonProvider } from '@mason-ui/react/provider';
+import { Button } from '@mason-ui/react/button';
+import { Surface } from '@mason-ui/react/surface';
+import { SelectField } from '@mason-ui/react/field';
+import { RailNav, SegmentedControl } from '@mason-ui/react/navigation';
+import { Badge, Kbd, Shortcut } from '@mason-ui/react/feedback';
 import { Dialog, Menu } from '@mason-ui/react/overlays';
 ```
 

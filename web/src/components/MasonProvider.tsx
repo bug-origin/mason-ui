@@ -4,7 +4,7 @@ import {
   MasonLocaleProvider,
   type MasonLocale,
   type MasonMessages,
-} from '../core';
+} from '../core/i18n';
 import { masonSpringStone } from '../motion';
 import {
   MasonToaster,

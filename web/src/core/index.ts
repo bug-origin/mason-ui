@@ -55,3 +55,4 @@ export {
   type PointerLightMetrics,
   type UseCarvedPointerLightOptions,
 } from './pointer-light';
+export { MasonProvider, type MasonProviderProps } from '../components/MasonProvider';

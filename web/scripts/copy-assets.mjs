@@ -141,6 +141,44 @@ await writeFile(
   distTailwindCss.replace('@source "./*.js";', '@source "../*.js";'),
 );
 
+// 1b. Lightweight Tailwind CSS v4 Core Entry (`@import "@mason-ui/react/tailwind-core.css"; @import "tailwindcss";`)
+//     Excludes dates, collections, layout, StoneCard WebGL materials, and workbench stylesheets
+//     for lightweight desktop & web apps using core interactive controls.
+const tailwindCoreOrder = [
+  'layers.css',
+  'tokens.css',
+  'theme.css',
+  'base.css',
+  'physical-primitives.css',
+  'utilities.css',
+  'components/button.css',
+  'components/surface.css',
+  'components/form.css',
+  'components/navigation.css',
+  'components/feedback.css',
+  'components/overlay.css',
+];
+
+const tailwindCoreHeader = [
+  '/* ==========================================================================',
+  ' * Mason UI (石匠 UI) — Lightweight Core Tailwind CSS v4 Entry',
+  ' * Import BEFORE `@import "tailwindcss";` in your application CSS:',
+  ' *   @import "@mason-ui/react/tailwind-core.css";',
+  ' *   @import "tailwindcss";',
+  ' * ========================================================================== */',
+  '',
+  '@source "./*.js";',
+  '',
+].join('\n');
+
+const distTailwindCoreCss =
+  tailwindCoreHeader + tailwindCoreOrder.map((rel) => rawByRel.get(rel)).join('\n\n') + '\n';
+await writeFile(resolve(dist, 'tailwind-core.css'), distTailwindCoreCss);
+await writeFile(
+  resolve(distStyles, 'tailwind-core.css'),
+  distTailwindCoreCss.replace('@source "./*.js";', '@source "../*.js";'),
+);
+
 // 2. Standalone zero-config precompiled bundle (`@import "@mason-ui/react/styles.css";`)
 //    Compiled via @tailwindcss/cli with NO Preflight so non-Tailwind hosts get every Mason utility
 //    and physical `@utility mason-*` material pre-bundled inside `@layer utilities`.
@@ -206,9 +244,11 @@ const fullMinBytes = Buffer.byteLength(compiledFullCss);
 const fullGzipBytes = gzipSync(compiledFullCss).length;
 const tailwindRawBytes = Buffer.byteLength(distTailwindCss);
 const tailwindGzipBytes = gzipSync(distTailwindCss).length;
+const tailwindCoreRawBytes = Buffer.byteLength(distTailwindCoreCss);
+const tailwindCoreGzipBytes = gzipSync(distTailwindCoreCss).length;
 const coreMinBytes = Buffer.byteLength(minCoreBundle);
 const coreGzipBytes = gzipSync(minCoreBundle).length;
 
 console.log(
-  `Mason UI assets prepared in dist/: styles.css ${formatKb(fullMinBytes)} (${formatKb(fullGzipBytes)} gzip), tailwind.css ${formatKb(tailwindRawBytes)} (${formatKb(tailwindGzipBytes)} gzip), core.css ${formatKb(coreMinBytes)} (${formatKb(coreGzipBytes)} gzip).`,
+  `Mason UI assets prepared in dist/: styles.css ${formatKb(fullMinBytes)} (${formatKb(fullGzipBytes)} gzip), tailwind.css ${formatKb(tailwindRawBytes)} (${formatKb(tailwindGzipBytes)} gzip), tailwind-core.css ${formatKb(tailwindCoreRawBytes)} (${formatKb(tailwindCoreGzipBytes)} gzip), core.css ${formatKb(coreMinBytes)} (${formatKb(coreGzipBytes)} gzip).`,
 );
