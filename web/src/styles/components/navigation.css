@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Mason UI — SegmentedControl, Tabs, Breadcrumbs & Pagination (@layer mason.components)
+   ========================================================================== */
+
+@layer mason.components {
+  /* --- SegmentedControl (Level -1 Carved Track + Slow-Flowing Directional Light + Extruded Key) --- */
+  .mason-segmented {
+    --mason-rim-power: 0%;
+    --mason-lx: 0;
+    --mason-ly: 1;
+    --mason-light-angle: 0deg;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 3px;
+    padding: 3px;
+    height: var(--mason-control-h);
+    border-radius: var(--mason-radius-md);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-face-lit) 0%,
+        var(--mason-cw-face-mid) 48%,
+        var(--mason-cw-face-dark) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-lip-hi) 0%,
+        var(--mason-cw-lip-mid1) 32%,
+        var(--mason-cw-lip-mid2) 76%,
+        var(--mason-cw-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
+        var(--mason-cw-in-deep),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-in-crease),
+      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
+        var(--mason-cw-in-hi),
+      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-out-hi);
+  }
+
+  .mason-segmented--sm {
+    height: var(--mason-h-sm);
+    padding: 2px;
+    border-radius: var(--mason-radius-sm);
+  }
+
+  .mason-segmented--md {
+    height: var(--mason-h-md);
+  }
+
+  .mason-segmented--lg {
+    height: var(--mason-h-lg);
+  }
+
+  .mason-segmented--full {
+    display: grid;
+    width: 100%;
+  }
+
+  .mason-segmented-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 11px;
+    border: 0;
+    border-radius: calc(var(--mason-radius-md) - 3px);
+    background: transparent;
+    color: var(--mason-muted);
+    font-family: var(--mason-font-sans);
+    font-size: var(--mason-fs-sm);
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: color var(--mason-dur-enter) var(--mason-ease-out);
+  }
+
+  .mason-segmented--sm .mason-segmented-item {
+    padding: 0 9px;
+    font-size: 11px;
+    border-radius: var(--mason-radius-xs);
+  }
+
+  .mason-segmented--lg .mason-segmented-item {
+    padding: 0 14px;
+    font-size: var(--mason-fs-md);
+  }
+
+  .mason-segmented-item:focus-visible {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .mason-segmented-item:disabled {
+    opacity: var(--mason-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .mason-segmented-item.is-active {
+    color: var(--mason-rail-active-ink);
+    font-weight: 600;
+  }
+
+  /* Static Monolithic Extruded Active Pill (Button-Matched Overhead Bevel, No Pointer Tracking) */
+  .mason-segmented-thumb,
+  .mason-tab-pill-indicator,
+  .mason-page-active-pill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        180deg,
+        var(--mason-pill-face-top) 0%,
+        var(--mason-pill-face-mid) 54%,
+        var(--mason-pill-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        180deg,
+        var(--mason-pill-lip-hi) 0%,
+        var(--mason-pill-lip-mid1) 24%,
+        var(--mason-pill-lip-mid2) 70%,
+        var(--mason-pill-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 1.5px 2px var(--mason-pill-in-hi),
+      inset 0 -1.5px 2.5px var(--mason-pill-in-lo),
+      0 -1.5px 3px var(--mason-pill-out-hi),
+      0 1px 1.5px var(--mason-pill-crease),
+      0 3px 5.5px -1px var(--mason-pill-cast);
+    z-index: 0;
+  }
+
+  .mason-segmented-label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 110ms var(--mason-ease-out);
+  }
+
+  .mason-segmented-item:not(:disabled):active .mason-segmented-label {
+    transform: scale(0.95);
+  }
+
+  /* --- Tabs (React Aria) --- */
+  .mason-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mason-tabs--pill .mason-tab-list {
+    --mason-rim-power: 0%;
+    --mason-lx: 0;
+    --mason-ly: 1;
+    --mason-light-angle: 0deg;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: var(--mason-control-h);
+    padding: 3px;
+    border-radius: var(--mason-radius-md);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-face-lit) 0%,
+        var(--mason-cw-face-mid) 48%,
+        var(--mason-cw-face-dark) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-lip-hi) 0%,
+        var(--mason-cw-lip-mid1) 32%,
+        var(--mason-cw-lip-mid2) 76%,
+        var(--mason-cw-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
+        var(--mason-cw-in-deep),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-in-crease),
+      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
+        var(--mason-cw-in-hi),
+      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-out-hi);
+    width: fit-content;
+  }
+
+  .mason-tabs--pill .mason-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 12px;
+    border-radius: calc(var(--mason-radius-md) - 3px);
+    font-size: var(--mason-fs-sm);
+    font-weight: 500;
+    color: var(--mason-muted);
+    cursor: pointer;
+    outline: none;
+    transition: color var(--mason-dur-enter) var(--mason-ease-out);
+  }
+
+  .mason-tabs--pill .mason-tab[data-selected] {
+    color: var(--mason-rail-active-ink);
+    font-weight: 600;
+  }
+
+  .mason-tab-label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 110ms var(--mason-ease-out);
+  }
+
+  .mason-tab:not([data-disabled]):active .mason-tab-label,
+  .mason-tab[data-pressed]:not([data-disabled]) .mason-tab-label {
+    transform: scale(0.96);
+  }
+
+  .mason-tabs--underline .mason-tab-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--mason-border);
+  }
+
+  .mason-tabs--underline .mason-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--mason-muted);
+    cursor: pointer;
+    outline: none;
+    margin-bottom: -1px;
+    transition: color var(--mason-dur-enter) var(--mason-ease-out);
+  }
+
+  .mason-tabs--underline .mason-tab[data-selected] {
+    color: var(--mason-ink);
+    font-weight: 600;
+  }
+
+  .mason-tab-underline-indicator {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--mason-selection-border);
+    z-index: 0;
+  }
+
+  .mason-tab[data-focus-visible] {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .mason-tab[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  @keyframes masonTabPanelIn {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 5px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .mason-tab-panel {
+    outline: none;
+    animation: masonTabPanelIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mason-tab-panel {
+      animation: none;
+    }
+  }
+
+  /* --- Breadcrumbs --- */
+  .mason-breadcrumbs-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 12.5px;
+  }
+
+  .mason-breadcrumbs-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mason-breadcrumbs-sep {
+    color: var(--mason-muted);
+    opacity: 0.65;
+  }
+
+  .mason-breadcrumbs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 6px;
+    border: 0;
+    border-radius: var(--mason-radius-xs);
+    background: transparent;
+    color: var(--mason-muted);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 110ms var(--mason-ease-out),
+      background-color 140ms var(--mason-ease-out),
+      color 140ms var(--mason-ease-out);
+  }
+
+  .mason-breadcrumbs-link:active {
+    transform: scale(0.955);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-breadcrumbs-link:hover {
+      background: var(--mason-hover-bg);
+      color: var(--mason-ink);
+    }
+  }
+
+  .mason-breadcrumbs-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 7px;
+    border-radius: var(--mason-radius-xs);
+    background: var(--mason-well);
+    border: 1px solid var(--mason-border);
+    color: var(--mason-ink);
+    font-weight: 600;
+  }
+
+  /* --- Pagination (Level -1 Carved Slow-Flowing Track + Level +1 Static Extruded Keycap) --- */
+  .mason-pagination {
+    --mason-rim-power: 0%;
+    --mason-lx: 0;
+    --mason-ly: 1;
+    --mason-light-angle: 0deg;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: var(--mason-h-sm);
+    padding: 2px;
+    border-radius: var(--mason-radius-sm);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-face-lit) 0%,
+        var(--mason-cw-face-mid) 48%,
+        var(--mason-cw-face-dark) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-lip-hi) 0%,
+        var(--mason-cw-lip-mid1) 32%,
+        var(--mason-cw-lip-mid2) 76%,
+        var(--mason-cw-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
+        var(--mason-cw-in-deep),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-in-crease),
+      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
+        var(--mason-cw-in-hi),
+      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-out-hi);
+  }
+
+  .mason-pagination--md {
+    height: var(--mason-h-md);
+    padding: 3px;
+    border-radius: var(--mason-radius-md);
+  }
+
+  .mason-page-btn {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 100%;
+    padding: 0 7px;
+    border: 0;
+    border-radius: var(--mason-radius-xs);
+    background: transparent;
+    color: var(--mason-muted);
+    font-family: var(--mason-font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform 110ms var(--mason-ease-out),
+      background-color 140ms var(--mason-ease-out),
+      color 140ms var(--mason-ease-out);
+  }
+
+  .mason-page-btn:not(:disabled):active {
+    transform: scale(0.92);
+  }
+
+  .mason-page-nav svg {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mason-pagination--md .mason-page-btn {
+    min-width: 30px;
+    border-radius: calc(var(--mason-radius-md) - 3px);
+    font-size: 12px;
+  }
+
+  .mason-page-btn.is-active {
+    color: var(--mason-rail-active-ink);
+    font-weight: 600;
+  }
+
+  .mason-page-btn:disabled {
+    opacity: var(--mason-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .mason-page-btn:focus-visible {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .mason-page-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mason-page-ellipsis {
+    padding: 0 4px;
+    font-size: 12px;
+    color: var(--mason-muted);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-segmented:hover,
+    .mason-segmented[data-mason-light='hover'],
+    .mason-tabs--pill .mason-tab-list:hover,
+    .mason-tabs--pill .mason-tab-list[data-mason-light='hover'],
+    .mason-pagination:hover,
+    .mason-pagination[data-mason-light='hover'] {
+      --mason-rim-power: 100%;
+    }
+    .mason-segmented-item:not(.is-active):not(:disabled):hover {
+      color: var(--mason-ink);
+    }
+    .mason-page-btn:not(.is-active):not(:disabled):hover {
+      color: var(--mason-ink);
+    }
+    .mason-tab:not([data-selected]):not([data-disabled]):hover {
+      color: var(--mason-ink);
+    }
+    .mason-page-nav:first-child:not(:disabled):hover svg {
+      transform: translateX(-1.5px);
+    }
+    .mason-page-nav:last-child:not(:disabled):hover svg {
+      transform: translateX(1.5px);
+    }
+  }
+}

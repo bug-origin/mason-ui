@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Mason UI — ListBox & Table Architectural Stone Collections
+   ========================================================================== */
+
+@layer mason.components {
+  /* --- ListBox (Carved Directional-Light Mineral Tray + Extruded Selected Plaques) --- */
+  .mason-list-box {
+    --mason-rim-power: 0%;
+    --mason-lx: 0;
+    --mason-ly: 1;
+    --mason-light-angle: 0deg;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-face-lit) 0%,
+        var(--mason-cw-face-mid) 48%,
+        var(--mason-cw-face-dark) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-lip-hi) 0%,
+        var(--mason-cw-lip-mid1) 32%,
+        var(--mason-cw-lip-mid2) 76%,
+        var(--mason-cw-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
+        var(--mason-cw-in-deep),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-in-crease),
+      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
+        var(--mason-cw-in-hi),
+      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-out-hi);
+    overscroll-behavior: contain;
+  }
+
+  .mason-list-box .mason-select-option {
+    --mason-extrude: 0;
+    --mason-extrude-mix: 0%;
+    --mason-option-hover: transparent;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--mason-bs-face-top) var(--mason-extrude-mix), var(--mason-option-hover)) 0%,
+        color-mix(in srgb, var(--mason-bs-face-mid) var(--mason-extrude-mix), var(--mason-option-hover)) 54%,
+        color-mix(in srgb, var(--mason-bs-face-bot) var(--mason-extrude-mix), var(--mason-option-hover)) 100%
+      ) padding-box,
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--mason-bs-lip-hi) var(--mason-extrude-mix), transparent) 0%,
+        color-mix(in srgb, var(--mason-bs-lip-mid1) var(--mason-extrude-mix), transparent) 26%,
+        color-mix(in srgb, var(--mason-bs-lip-mid2) var(--mason-extrude-mix), transparent) 72%,
+        color-mix(in srgb, var(--mason-bs-lip-lo) var(--mason-extrude-mix), transparent) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 calc(var(--mason-extrude) * 1px) calc(var(--mason-extrude) * 1.5px)
+        color-mix(in srgb, var(--mason-bs-in-hi) var(--mason-extrude-mix), transparent),
+      inset 0 calc(var(--mason-extrude) * -1px) calc(var(--mason-extrude) * 2px)
+        color-mix(in srgb, var(--mason-bs-in-lo) var(--mason-extrude-mix), transparent),
+      0 calc(var(--mason-extrude) * 1px) calc(var(--mason-extrude) * 1.5px)
+        color-mix(in srgb, var(--mason-bs-crease) var(--mason-extrude-mix), transparent),
+      0 calc(var(--mason-extrude) * 3px) calc(var(--mason-extrude) * 6px)
+        calc(var(--mason-extrude) * -1.5px)
+        color-mix(in srgb, var(--mason-bs-cast) var(--mason-extrude-mix), transparent);
+    transition:
+      transform 120ms var(--mason-ease-depth),
+      --mason-extrude 260ms var(--mason-ease-depth),
+      --mason-extrude-mix 260ms var(--mason-ease-depth),
+      color 140ms var(--mason-ease-out);
+  }
+
+  .mason-list-box .mason-select-option[data-focused],
+  .mason-list-box .mason-select-option[data-hovered] {
+    --mason-option-hover: color-mix(in srgb, var(--mason-ink) 5.5%, transparent);
+    color: var(--mason-ink);
+  }
+
+  .mason-list-box .mason-select-option[data-selected] {
+    --mason-extrude: 1;
+    --mason-extrude-mix: 100%;
+    color: var(--mason-ink);
+  }
+
+  .mason-list-box .mason-select-option[data-selected][data-focused] {
+    --mason-extrude: 1;
+    --mason-extrude-mix: 100%;
+  }
+
+  :is(.mason-list-box, .mason-combo-popover) .mason-select-option[data-focus-visible] {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .mason-list-box[data-focus-visible] {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .mason-collection-empty {
+    display: block;
+    padding: 20px 12px;
+    color: var(--mason-muted);
+    text-align: center;
+    font: 400 var(--mason-fs-sm) / 1.5 var(--mason-font-sans);
+  }
+
+  /* --- Table (Monolithic Extruded Button-Bevel Stone Ledger + Recessed Plinth Header) --- */
+  .mason-table-container {
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-face-top) 0%,
+        var(--mason-bs-face-mid) 54%,
+        var(--mason-bs-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-lip-hi) 0%,
+        var(--mason-bs-lip-mid1) 24%,
+        var(--mason-bs-lip-mid2) 70%,
+        var(--mason-bs-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+        var(--mason-bs-in-hi),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+        var(--mason-bs-in-lo),
+      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
+        var(--mason-bs-out-hi),
+      calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
+        var(--mason-bs-crease),
+      calc(var(--mason-lx, 0) * -3px) calc(var(--mason-ly, -1) * -3px) 5.5px -1px
+        var(--mason-bs-cast);
+    overscroll-behavior-inline: contain;
+    contain: layout style;
+  }
+
+  .mason-data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--mason-body);
+    font: 400 var(--mason-fs-md) / 1.45 var(--mason-font-sans);
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+    outline: none;
+  }
+
+  .mason-table-column {
+    padding: 9px 13px;
+    background: var(--mason-sheet-footer-bg, var(--mason-well-soft));
+    border-block-end: 1px solid var(--mason-sheet-seam, var(--mason-border-strong));
+    box-shadow: 0 1px 0 var(--mason-sheet-seam-etch, transparent);
+    color: var(--mason-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    text-align: start;
+    white-space: nowrap;
+    transition:
+      background-color 140ms var(--mason-ease-out),
+      color 140ms var(--mason-ease-out);
+  }
+
+  .mason-table-column:first-child {
+    border-start-start-radius: 13px;
+  }
+
+  .mason-table-column:last-child {
+    border-start-end-radius: 13px;
+  }
+
+  .mason-table-column-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .mason-table-sort-icon {
+    flex-shrink: 0;
+    opacity: 0.42;
+    transition:
+      opacity 140ms var(--mason-ease-out),
+      color 140ms var(--mason-ease-out),
+      transform 140ms var(--mason-ease-out);
+  }
+
+  .mason-table-column[data-allows-sorting] {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mason-table-column[data-allows-sorting][data-hovered] {
+    background: color-mix(in srgb, var(--mason-ink) 5%, transparent);
+    color: var(--mason-ink);
+  }
+
+  .mason-table-column[data-allows-sorting][data-hovered] .mason-table-sort-icon {
+    opacity: 0.85;
+  }
+
+  .mason-table-column[data-sort-direction] {
+    color: var(--mason-ink);
+  }
+
+  .mason-table-column[data-sort-direction] .mason-table-sort-icon {
+    opacity: 1;
+    color: var(--mason-emerald);
+  }
+
+  .mason-table-row {
+    transition: background-color 120ms var(--mason-ease-out);
+  }
+
+  .mason-table-cell {
+    padding: 10px 13px;
+    border-block-end: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    text-align: start;
+    font-weight: 400;
+    transition: box-shadow 140ms var(--mason-ease-out);
+  }
+
+  .mason-table-cell[role='rowheader'] {
+    color: var(--mason-ink);
+    font-weight: 560;
+  }
+
+  .mason-table-row:last-child .mason-table-cell {
+    border-block-end: 0;
+  }
+
+  .mason-table-row:last-child .mason-table-cell:first-child {
+    border-end-start-radius: 13px;
+  }
+
+  .mason-table-row:last-child .mason-table-cell:last-child {
+    border-end-end-radius: 13px;
+  }
+
+  .mason-data-table [data-align='end'] {
+    text-align: end;
+  }
+
+  .mason-table-row[data-selection-mode],
+  .mason-table-row[data-allows-dragging] {
+    cursor: pointer;
+  }
+
+  .mason-table-row[data-hovered] {
+    background: color-mix(in srgb, var(--mason-ink) 4.2%, transparent);
+  }
+
+  .mason-table-row[data-selected] {
+    background: color-mix(in srgb, var(--mason-emerald) 10%, transparent);
+  }
+
+  .mason-table-row[data-selected] > :first-child {
+    box-shadow: inset 2.5px 0 0 var(--mason-emerald);
+  }
+
+  .mason-table-row[data-disabled] {
+    opacity: var(--mason-disabled-opacity);
+    cursor: default;
+  }
+
+  .mason-data-table[data-focus-visible],
+  .mason-data-table [data-focus-visible] {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: -2px;
+  }
+
+  @media (forced-colors: active) {
+    .mason-table-row[data-selected] {
+      color: HighlightText;
+      background: Highlight;
+    }
+    .mason-list-box .mason-select-option[data-selected] {
+      border-color: Highlight;
+    }
+  }
+}

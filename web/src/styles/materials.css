@@ -1,0 +1,1333 @@
+@layer mason.materials {
+  /* ==========================================================================
+     Mason UI (石匠 UI) — Procedural Stone Material Engine
+     Zero external bitmap textures. Pure CSS + inline SVG Lambertian micro-relief
+     + natural mineral mottling + architectural CNC-chamfered stone bevels.
+     ========================================================================== */
+
+  :root {
+    /* --- Tunable Physical Material Parameters (can be live-adjusted or overridden) --- */
+    --mason-grain-opacity: 0.24;
+    --mason-mottle-opacity: 0.22;
+    --mason-chamfer-opacity: 1;
+    --mason-carve-strength: 1;
+
+    /* --- Procedural Seamless SVG Stone Textures (Cached on GPU Compositor) --- */
+
+    /* Layer 1: Top-lit Lambertian mineral micro-relief (3D honed stone tooth) */
+    --mason-tex-relief: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='r' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23ffffff' surfaceScale='1.45' diffuseConstant='1.05' result='l'%3E%3CfeDistantLight azimuth='245' elevation='56'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23r)'/%3E%3C/svg%3E");
+
+    /* Layer 2: Organic low-frequency volcanic basalt clouding & mineral patina */
+    --mason-tex-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.019' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.35 0 0 0 0.32  0.35 0 0 0 0.32  0.35 0 0 0 0.32  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23m)'/%3E%3C/svg%3E");
+
+    /* Layer 3: Subtle gallery plaster / honed limestone stage grain */
+    --mason-tex-stage: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23s)' opacity='0.045'/%3E%3C/svg%3E");
+
+    /* --- Default Stone Material: 精磨黑石 (Honed Volcanic Basalt · Faithful to Reference Hardware) --- */
+    --mason-stone-face:
+      radial-gradient(
+        115% 74% at 50% -4%,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(255, 255, 255, 0.022) 42%,
+        transparent 70%
+      ),
+      linear-gradient(180deg, #313339 0%, #27292e 24%, #202227 64%, #181a1e 100%);
+    /* 3.5px CNC-milled chamfer edge gradient (top studio catch-light → dark bottom undercut) */
+    --mason-stone-chamfer: linear-gradient(
+      180deg,
+      #7e828c 0%,
+      #565a62 8%,
+      #32343b 26%,
+      #1c1e22 68%,
+      #0b0c0e 100%
+    );
+    --mason-stone-mass-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.16),
+      inset 0 14px 28px -12px rgba(255, 255, 255, 0.04),
+      inset 0 -7px 14px -4px rgba(0, 0, 0, 0.48),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.74),
+      0 2px 5px rgba(0, 0, 0, 0.36),
+      0 14px 28px -8px rgba(0, 0, 0, 0.34),
+      0 34px 68px -18px rgba(0, 0, 0, 0.38);
+
+    /* Carved Recess (Inputs, Select, Slider Trough) inside Black Stone */
+    --mason-carve-face: linear-gradient(180deg, #121317 0%, #181a1f 52%, #202228 100%);
+    --mason-carve-face-focus: linear-gradient(180deg, #101115 0%, #16181d 52%, #1e2026 100%);
+    /* Inverted bevel lip: shadowed upper overhang → crisp grazed lower catch-light lip */
+    --mason-carve-lip: linear-gradient(
+      180deg,
+      #090a0c 0%,
+      #141519 24%,
+      #26282f 68%,
+      #565a64 100%
+    );
+    /* Focused carved bevel lip: preserves full inverted-bevel 3D depth with crisper lower catch-light */
+    --mason-carve-lip-focus: linear-gradient(
+      180deg,
+      #090a0c 0%,
+      #1b1d23 26%,
+      #343740 70%,
+      #6a6e7a 100%
+    );
+    /* Continuous focus overlay tints (interpolated smoothly via @property --mason-focus-mix on focus & blur) */
+    --mason-carve-focus-tint: rgba(0, 0, 0, 0.16);
+    --mason-carve-lip-focus-top: rgba(0, 0, 0, 0);
+    --mason-carve-lip-focus-mid: rgba(255, 255, 255, 0.07);
+    --mason-carve-lip-focus-bot: rgba(255, 255, 255, 0.16);
+    --mason-carve-shadow:
+      inset 0 5px 11px rgba(0, 0, 0, 0.74),
+      inset 0 1.5px 3.5px rgba(0, 0, 0, 0.88),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.09),
+      0 1px 0 rgba(255, 255, 255, 0.08);
+    --mason-carve-focus-shadow:
+      inset 0 5.5px 12px rgba(0, 0, 0, 0.78),
+      inset 0 1.5px 4px rgba(0, 0, 0, 0.9),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+      0 1px 0 rgba(255, 255, 255, 0.11);
+    --mason-carve-hover-ring: rgba(255, 255, 255, 0.14);
+    --mason-key-stone-pressed-brightness: 0.84;
+
+    /* Monolithic Extruded Black Stone Key (exact convex inverse of carved well — rises out of host basalt) */
+    --mason-key-stone-face: linear-gradient(180deg, #2f3138 0%, #27292f 54%, #212329 100%);
+    --mason-key-stone-lip: linear-gradient(
+      180deg,
+      #4b4f59 0%,
+      #343740 24%,
+      #202228 70%,
+      #101115 100%
+    );
+    --mason-key-stone-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.11),
+      inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.34),
+      0 -1.5px 3px rgba(255, 255, 255, 0.055),
+      0 1px 1.5px rgba(0, 0, 0, 0.52),
+      0 3px 5.5px -1px rgba(0, 0, 0, 0.42);
+    --mason-key-stone-hover-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.15),
+      inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.36),
+      0 -1.5px 3px rgba(255, 255, 255, 0.07),
+      0 1px 1.5px rgba(0, 0, 0, 0.54),
+      0 3.5px 6.5px -1px rgba(0, 0, 0, 0.46);
+
+    /* Seated Extruded Glazed Ceramic Key (grounded in milled basalt seat, zero floating air-gap) */
+    --mason-key-ceramic-face: linear-gradient(180deg, #f4f5f7 0%, #e9ebef 56%, #dce0e6 100%);
+    --mason-key-ceramic-lip: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #eaedf2 34%,
+      #cfd3dc 76%,
+      #adb2bc 100%
+    );
+    --mason-key-ceramic-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.11),
+      0 0 0 1px rgba(0, 0, 0, 0.36),
+      0 -1.5px 3px rgba(255, 255, 255, 0.05),
+      0 1.5px 2.5px rgba(0, 0, 0, 0.46),
+      0 3.5px 6.5px -1px rgba(0, 0, 0, 0.34);
+  }
+
+  /* ==========================================================================
+     Pure Architectural Stone Duality ([data-mason-stone="basalt" | "limestone"])
+     ========================================================================== */
+
+  /* 1. 精磨黑石 (Honed Basalt — Matte-Satin Volcanic Black Stone) */
+  [data-mason-stone='basalt'] {
+    --mason-stone-face:
+      radial-gradient(
+        115% 74% at 50% -4%,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(255, 255, 255, 0.022) 42%,
+        transparent 70%
+      ),
+      linear-gradient(180deg, #313339 0%, #27292e 24%, #202227 64%, #181a1e 100%);
+    --mason-stone-chamfer: linear-gradient(
+      180deg,
+      #7e828c 0%,
+      #565a62 8%,
+      #32343b 26%,
+      #1c1e22 68%,
+      #0b0c0e 100%
+    );
+    --mason-carve-face: linear-gradient(180deg, #121317 0%, #181a1f 52%, #202228 100%);
+    --mason-carve-face-focus: linear-gradient(180deg, #101115 0%, #16181d 52%, #1e2026 100%);
+    --mason-carve-lip: linear-gradient(180deg, #090a0c 0%, #141519 24%, #26282f 68%, #565a64 100%);
+    --mason-carve-lip-focus: linear-gradient(
+      180deg,
+      #090a0c 0%,
+      #1b1d23 26%,
+      #343740 70%,
+      #6a6e7a 100%
+    );
+    --mason-carve-focus-tint: rgba(0, 0, 0, 0.16);
+    --mason-carve-lip-focus-top: rgba(0, 0, 0, 0);
+    --mason-carve-lip-focus-mid: rgba(255, 255, 255, 0.07);
+    --mason-carve-lip-focus-bot: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Basalt scoped rim-light & ink tokens (never leak onto :root in Light mode) */
+  .mason-stone-card:not([data-mason-stone='limestone']),
+  [data-mason-stone='basalt']:not(:root) {
+    --mason-rim-light-hover: rgba(255, 255, 255, 0.22);
+    --mason-rim-light-focus: rgba(255, 255, 255, 0.36);
+    --mason-rim-light-sheen-hover: rgba(255, 255, 255, 0.02);
+    --mason-rim-light-sheen-focus: rgba(255, 255, 255, 0.034);
+    --mason-micro-rim-hover: rgba(255, 255, 255, 0.48);
+    --mason-micro-sheen-hover: rgba(255, 255, 255, 0.095);
+    --mason-switch-rim-selected: rgba(167, 255, 224, 0.68);
+    --mason-cta-rim-hover: rgba(255, 255, 255, 1);
+    --mason-cta-sheen-hover: rgba(255, 255, 255, 0.82);
+    --mason-cta-hover-shadow: var(--mason-ceramic-hover-shadow);
+    --mason-btn-rim-hover: rgba(255, 255, 255, 0.5);
+    --mason-btn-sheen-hover: rgba(255, 255, 255, 0.115);
+    --mason-btn-ghost-wash: rgba(255, 255, 255, 0.072);
+    --mason-btn-ghost-border: rgba(255, 255, 255, 0.11);
+    --mason-btn-ghost-rim: rgba(255, 255, 255, 0.3);
+    /* Basalt directional 3D extruded button lighting palette (exact 1:1 calm velvety rest optics) */
+    --mason-bs-face-top: #2f3138;
+    --mason-bs-face-hi: #2f3138;
+    --mason-bs-face-mid: #27292f;
+    --mason-bs-face-bot: #212329;
+    --mason-bs-lip-hi: #4b4f59;
+    --mason-bs-lip-hi-hover: #4b4f59;
+    --mason-bs-lip-mid1: #343740;
+    --mason-bs-lip-mid2: #202228;
+    --mason-bs-lip-lo: #101115;
+    --mason-bs-in-hi: rgba(255, 255, 255, 0.11);
+    --mason-bs-in-hi-hover: rgba(255, 255, 255, 0.11);
+    --mason-bs-in-lo: rgba(0, 0, 0, 0.34);
+    --mason-bs-out-hi: rgba(255, 255, 255, 0.055);
+    --mason-bs-out-hi-hover: rgba(255, 255, 255, 0.055);
+    --mason-bs-crease: rgba(0, 0, 0, 0.52);
+    --mason-bs-cast: rgba(0, 0, 0, 0.42);
+    --mason-obsidian-out-hi: rgba(255, 255, 255, 0.055);
+    --mason-obsidian-crease: rgba(0, 0, 0, 0.52);
+    --mason-obsidian-cast: rgba(0, 0, 0, 0.42);
+    --mason-bp-face-top: #f4f5f7;
+    --mason-bp-face-hi: #f4f5f7;
+    --mason-bp-face-mid: #e9ebef;
+    --mason-bp-face-bot: #dce0e6;
+    --mason-bp-lip-hi: #ffffff;
+    --mason-bp-lip-hi-hover: #ffffff;
+    --mason-bp-lip-mid1: #eaedf2;
+    --mason-bp-lip-mid2: #cfd3dc;
+    --mason-bp-lip-lo: #adb2bc;
+    --mason-bp-in-hi: rgba(255, 255, 255, 0.95);
+    --mason-bp-in-hi-hover: rgba(255, 255, 255, 0.95);
+    --mason-bp-in-lo: rgba(0, 0, 0, 0.12);
+    --mason-bp-out-hi: rgba(255, 255, 255, 0.055);
+    --mason-bp-out-hi-hover: rgba(255, 255, 255, 0.055);
+    --mason-bp-crease: rgba(0, 0, 0, 0.48);
+    --mason-bp-cast: rgba(0, 0, 0, 0.36);
+    --mason-bd-face-top: #3b2529;
+    --mason-bd-face-hi: #3b2529;
+    --mason-bd-face-mid: #311f23;
+    --mason-bd-face-bot: #27191c;
+    --mason-bd-lip-hi: #684148;
+    --mason-bd-lip-hi-hover: #684148;
+    --mason-bd-lip-mid1: #452a2f;
+    --mason-bd-lip-mid2: #28191c;
+    --mason-bd-lip-lo: #160d10;
+    --mason-bd-in-hi: rgba(254, 202, 202, 0.13);
+    --mason-bd-in-hi-hover: rgba(254, 202, 202, 0.13);
+    --mason-bd-in-lo: rgba(0, 0, 0, 0.4);
+    --mason-bd-out-hi: rgba(248, 113, 113, 0.065);
+    --mason-bd-out-hi-hover: rgba(248, 113, 113, 0.065);
+    --mason-bd-crease: rgba(0, 0, 0, 0.52);
+    --mason-bd-cast: rgba(0, 0, 0, 0.42);
+    /* Basalt directional carved concave well lighting palette */
+    --mason-cw-face-lit: #1e2026;
+    --mason-cw-face-mid: #17191e;
+    --mason-cw-face-dark: #121317;
+    --mason-cw-face-focus-lit: #1c1e24;
+    --mason-cw-face-focus-mid: #15171c;
+    --mason-cw-face-focus-dark: #101115;
+    --mason-cw-lip-hi: #3d4049;
+    --mason-cw-lip-focus-hi: #4b4f5a;
+    --mason-cw-lip-mid1: #212329;
+    --mason-cw-lip-mid2: #131418;
+    --mason-cw-lip-lo: #090a0c;
+    --mason-cw-in-deep: rgba(0, 0, 0, 0.74);
+    --mason-cw-in-crease: rgba(0, 0, 0, 0.88);
+    --mason-cw-in-hi: rgba(255, 255, 255, 0.05);
+    --mason-cw-out-hi: rgba(255, 255, 255, 0.032);
+    --mason-micro-face-lit: #20232a;
+    --mason-micro-face-mid: #15171c;
+    --mason-micro-face-dark: #0b0c0f;
+    --mason-micro-lip-hi: #464a54;
+    --mason-micro-lip-mid1: #252830;
+    --mason-micro-lip-mid2: #14161b;
+    --mason-micro-lip-lo: #060709;
+    --mason-micro-in-deep: rgba(0, 0, 0, 0.86);
+    --mason-micro-in-crease: rgba(0, 0, 0, 0.94);
+    --mason-micro-in-hi: rgba(255, 255, 255, 0.075);
+    --mason-micro-out-hi: rgba(255, 255, 255, 0.04);
+    /* Basalt extruded active pill / tag / pagination keycap palette */
+    --mason-pill-face-top: #2f3138;
+    --mason-pill-face-mid: #27292f;
+    --mason-pill-face-bot: #212329;
+    --mason-pill-lip-hi: #4b4f59;
+    --mason-pill-lip-mid1: #343740;
+    --mason-pill-lip-mid2: #202228;
+    --mason-pill-lip-lo: #101115;
+    --mason-pill-in-hi: rgba(255, 255, 255, 0.11);
+    --mason-pill-in-lo: rgba(0, 0, 0, 0.34);
+    --mason-pill-out-hi: rgba(255, 255, 255, 0.055);
+    --mason-pill-crease: rgba(0, 0, 0, 0.52);
+    --mason-pill-cast: rgba(0, 0, 0, 0.42);
+    /* Basalt button-extruded floating sheet tokens (Dialog, Drawer, Popover, Select, Tooltip, Toast) */
+    --mason-sheet-face: linear-gradient(
+      180deg,
+      var(--mason-bs-face-top) 0%,
+      var(--mason-bs-face-mid) 54%,
+      var(--mason-bs-face-bot) 100%
+    );
+    --mason-sheet-rim: linear-gradient(
+      180deg,
+      var(--mason-bs-lip-hi) 0%,
+      var(--mason-bs-lip-mid1) 24%,
+      var(--mason-bs-lip-mid2) 70%,
+      var(--mason-bs-lip-lo) 100%
+    );
+    --mason-sheet-crest: rgba(255, 255, 255, 0.24);
+    --mason-sheet-outer-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.56),
+      0 2px 4px rgba(0, 0, 0, 0.54),
+      0 12px 26px -6px rgba(0, 0, 0, 0.58),
+      0 26px 52px -14px rgba(0, 0, 0, 0.68);
+    --mason-sheet-shadow:
+      inset 0 1.5px 2px var(--mason-bs-in-hi),
+      inset 0 -1.5px 2.5px var(--mason-bs-in-lo),
+      var(--mason-sheet-outer-shadow);
+    --mason-sheet-seam: rgba(0, 0, 0, 0.46);
+    --mason-sheet-seam-etch: rgba(255, 255, 255, 0.055);
+    --mason-sheet-footer-bg: linear-gradient(
+      180deg,
+      rgba(10, 11, 14, 0.34) 0%,
+      rgba(8, 9, 12, 0.52) 100%
+    );
+    --mason-sheet-close-bg: rgba(255, 255, 255, 0.065);
+    --mason-sheet-close-border: rgba(255, 255, 255, 0.09);
+  }
+
+  /* 2. 精磨白石 (Honed Alabaster Limestone — Warm Gallery White Ceramic-Stone) */
+  [data-mason-stone='limestone']:not(:root) {
+    color-scheme: light;
+    --mason-ink: #16171a;
+    --mason-body: #3a3d45;
+    --mason-muted: #686b73;
+    --mason-placeholder: #81848d;
+    --mason-caret: #16171a;
+    --mason-focus-ring: rgba(0, 0, 0, 0.68);
+    --mason-focus-border: rgba(0, 0, 0, 0.22);
+    --mason-focus-halo: 0 0 0 2px rgba(0, 0, 0, 0.045);
+    --mason-key-pressed-shadow:
+      inset 0 2px 4px rgba(24, 23, 20, 0.18),
+      inset 0 1px 1.5px rgba(24, 23, 20, 0.12),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.8),
+      0 0.5px 1px rgba(24, 23, 20, 0.1);
+    --mason-carve-hover-ring: rgba(22, 23, 26, 0.18);
+    --mason-key-stone-pressed-brightness: 0.94;
+    --mason-divider: rgba(22, 23, 26, 0.095);
+    --mason-divider-shadow: rgba(255, 255, 255, 0.88);
+    --mason-switch-track-off: #d6d4ce;
+    --mason-slider-track-off: #cfcdc7;
+    --mason-radio-ring: #6f727a;
+    --mason-radio-well: linear-gradient(180deg, #d4d4d2 0%, #e3e3e1 55%, #f2f2f0 100%);
+    --mason-radio-lip: linear-gradient(180deg, #b0b0ae 0%, #cccccc 34%, #e9e9e7 74%, #ffffff 100%);
+    --mason-radio-shadow:
+      inset 0 3.5px 6.5px rgba(0, 0, 0, 0.21),
+      inset 0 1px 2px rgba(0, 0, 0, 0.25),
+      inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.88),
+      0 1px 0 rgba(255, 255, 255, 0.96);
+    --mason-radio-shadow-selected:
+      inset 0 4px 7.5px rgba(0, 0, 0, 0.25),
+      inset 0 1px 2.5px rgba(0, 0, 0, 0.29),
+      inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.9),
+      0 1px 0 rgba(255, 255, 255, 0.96);
+    --mason-stone-face:
+      radial-gradient(
+        120% 78% at 50% -8%,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.28) 44%,
+        transparent 74%
+      ),
+      linear-gradient(180deg, #f9f8f5 0%, #f1f0eb 40%, #e7e6e0 100%);
+    --mason-stone-chamfer: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f7f6f2 14%,
+      #e0ded8 48%,
+      #c8c6be 84%,
+      #b5b3aa 100%
+    );
+    --mason-stone-mass-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+      inset 0 -5px 10px -4px rgba(30, 28, 24, 0.07),
+      0 2px 5px rgba(24, 23, 20, 0.08),
+      0 16px 32px -10px rgba(24, 23, 20, 0.11),
+      0 34px 68px -18px rgba(24, 23, 20, 0.13);
+    --mason-carve-face: linear-gradient(180deg, #e2e2e0 0%, #eaeae8 52%, #f1f1ef 100%);
+    --mason-carve-face-focus: linear-gradient(180deg, #e7e7e5 0%, #efefed 52%, #f5f5f3 100%);
+    --mason-carve-lip: linear-gradient(180deg, #c6c6c4 0%, #d8d8d6 28%, #e9e9e7 72%, #ffffff 100%);
+    --mason-carve-lip-focus: linear-gradient(
+      180deg,
+      #b5b5b3 0%,
+      #cacac8 28%,
+      #e2e2e0 72%,
+      #ffffff 100%
+    );
+    --mason-carve-focus-tint: rgba(255, 255, 255, 0.26);
+    --mason-carve-lip-focus-top: rgba(0, 0, 0, 0.09);
+    --mason-carve-lip-focus-mid: rgba(0, 0, 0, 0.055);
+    --mason-carve-lip-focus-bot: rgba(255, 255, 255, 0.24);
+    --mason-rim-light-hover: rgba(0, 0, 0, 0.17);
+    --mason-rim-light-focus: rgba(0, 0, 0, 0.28);
+    --mason-rim-light-sheen-hover: rgba(255, 255, 255, 0.38);
+    --mason-rim-light-sheen-focus: rgba(255, 255, 255, 0.56);
+    --mason-micro-rim-hover: rgba(0, 0, 0, 0.3);
+    --mason-micro-sheen-hover: rgba(255, 255, 255, 0.72);
+    --mason-switch-rim-selected: rgba(167, 255, 224, 0.62);
+    --mason-carve-shadow:
+      inset 0 4.5px 9px rgba(0, 0, 0, 0.1),
+      inset 0 1.5px 3px rgba(0, 0, 0, 0.13),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.78),
+      0 1px 0 rgba(255, 255, 255, 0.92);
+    --mason-carve-focus-shadow:
+      inset 0 5px 10px rgba(0, 0, 0, 0.11),
+      inset 0 1.5px 3.5px rgba(0, 0, 0, 0.14),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.86),
+      0 1px 0 rgba(255, 255, 255, 0.95);
+    --mason-key-stone-face: linear-gradient(180deg, #f9f8f5 0%, #f1f0eb 54%, #e9e7e1 100%);
+    --mason-key-stone-lip: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f2f1ec 28%,
+      #dddbd4 74%,
+      #c7c4bc 100%
+    );
+    --mason-key-stone-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.96),
+      inset 0 -1.5px 2.5px rgba(30, 28, 22, 0.065),
+      0 -2px 4px rgba(255, 255, 255, 0.9),
+      0 -0.5px 1px rgba(255, 255, 255, 0.95),
+      0 1px 1.5px rgba(24, 23, 20, 0.1),
+      0 3px 6px -1px rgba(24, 23, 20, 0.1);
+    --mason-key-stone-hover-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+      inset 0 -1.5px 2.5px rgba(30, 28, 22, 0.075),
+      0 -2px 4px rgba(255, 255, 255, 0.94),
+      0 -0.5px 1px rgba(255, 255, 255, 0.98),
+      0 1px 1.5px rgba(24, 23, 20, 0.12),
+      0 3.5px 7px -1px rgba(24, 23, 20, 0.12);
+    --mason-key-ceramic-face: linear-gradient(180deg, #32343b 0%, #25272d 52%, #1a1c21 100%);
+    --mason-key-ceramic-lip: linear-gradient(
+      180deg,
+      #545863 0%,
+      #343740 28%,
+      #1c1e23 76%,
+      #0d0e11 100%
+    );
+    --mason-key-ceramic-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.16),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.44),
+      0 -1.5px 3px rgba(255, 255, 255, 0.82),
+      0 1px 2px rgba(15, 16, 20, 0.24),
+      0 3px 6px -1px rgba(15, 16, 20, 0.22);
+    --mason-cta-ink: #f5f6f8;
+    --mason-cta-rim-hover: rgba(255, 255, 255, 0.54);
+    --mason-cta-sheen-hover: rgba(255, 255, 255, 0.14);
+    --mason-cta-hover-shadow: var(--mason-obsidian-cta-hover-shadow);
+    --mason-btn-rim-hover: rgba(22, 23, 26, 0.34);
+    --mason-btn-sheen-hover: rgba(22, 23, 26, 0.045);
+    --mason-btn-ghost-wash: rgba(22, 23, 26, 0.055);
+    --mason-btn-ghost-border: rgba(22, 23, 26, 0.095);
+    --mason-btn-ghost-rim: rgba(22, 23, 26, 0.26);
+    /* Limestone directional 3D extruded button lighting palette */
+    --mason-bs-face-top: #f9f8f5;
+    --mason-bs-face-hi: #f9f8f5;
+    --mason-bs-face-mid: #f1f0eb;
+    --mason-bs-face-bot: #e9e7e1;
+    --mason-bs-lip-hi: #ffffff;
+    --mason-bs-lip-hi-hover: #ffffff;
+    --mason-bs-lip-mid1: #f2f1ec;
+    --mason-bs-lip-mid2: #dddbd4;
+    --mason-bs-lip-lo: #c7c4bc;
+    --mason-bs-in-hi: rgba(255, 255, 255, 0.96);
+    --mason-bs-in-hi-hover: rgba(255, 255, 255, 0.96);
+    --mason-bs-in-lo: rgba(30, 28, 22, 0.068);
+    --mason-bs-out-hi: rgba(255, 255, 255, 0.9);
+    --mason-bs-out-hi-hover: rgba(255, 255, 255, 0.9);
+    --mason-bs-crease: rgba(24, 23, 20, 0.11);
+    --mason-bs-cast: rgba(24, 23, 20, 0.11);
+    --mason-obsidian-out-hi: rgba(255, 255, 255, 0.84);
+    --mason-obsidian-crease: rgba(15, 16, 20, 0.25);
+    --mason-obsidian-cast: rgba(15, 16, 20, 0.23);
+    --mason-bp-face-top: #32343b;
+    --mason-bp-face-hi: #32343b;
+    --mason-bp-face-mid: #25272d;
+    --mason-bp-face-bot: #1a1c21;
+    --mason-bp-lip-hi: #545863;
+    --mason-bp-lip-hi-hover: #545863;
+    --mason-bp-lip-mid1: #343740;
+    --mason-bp-lip-mid2: #1c1e23;
+    --mason-bp-lip-lo: #0d0e11;
+    --mason-bp-in-hi: rgba(255, 255, 255, 0.16);
+    --mason-bp-in-hi-hover: rgba(255, 255, 255, 0.16);
+    --mason-bp-in-lo: rgba(0, 0, 0, 0.44);
+    --mason-bp-out-hi: rgba(255, 255, 255, 0.84);
+    --mason-bp-out-hi-hover: rgba(255, 255, 255, 0.84);
+    --mason-bp-crease: rgba(15, 16, 20, 0.25);
+    --mason-bp-cast: rgba(15, 16, 20, 0.23);
+    --mason-bd-face-top: #fcf5f5;
+    --mason-bd-face-hi: #fcf5f5;
+    --mason-bd-face-mid: #f7ebeb;
+    --mason-bd-face-bot: #efe0e0;
+    --mason-bd-lip-hi: #ffffff;
+    --mason-bd-lip-hi-hover: #ffffff;
+    --mason-bd-lip-mid1: #f5e5e5;
+    --mason-bd-lip-mid2: #e2c8c8;
+    --mason-bd-lip-lo: #cca9a9;
+    --mason-bd-in-hi: rgba(255, 255, 255, 0.94);
+    --mason-bd-in-hi-hover: rgba(255, 255, 255, 0.94);
+    --mason-bd-in-lo: rgba(153, 27, 27, 0.08);
+    --mason-bd-out-hi: rgba(255, 255, 255, 0.88);
+    --mason-bd-out-hi-hover: rgba(255, 255, 255, 0.88);
+    --mason-bd-crease: rgba(127, 29, 29, 0.14);
+    --mason-bd-cast: rgba(127, 29, 29, 0.12);
+    /* Limestone directional carved concave well lighting palette */
+    --mason-cw-face-lit: #f1f1ef;
+    --mason-cw-face-mid: #eaeae8;
+    --mason-cw-face-dark: #e2e2e0;
+    --mason-cw-face-focus-lit: #f5f5f3;
+    --mason-cw-face-focus-mid: #efefed;
+    --mason-cw-face-focus-dark: #e7e7e5;
+    --mason-cw-lip-hi: #faf9f6;
+    --mason-cw-lip-focus-hi: #ffffff;
+    --mason-cw-lip-mid1: #e8e7e4;
+    --mason-cw-lip-mid2: #d6d6d3;
+    --mason-cw-lip-lo: #c2c2bf;
+    --mason-cw-in-deep: rgba(0, 0, 0, 0.105);
+    --mason-cw-in-crease: rgba(0, 0, 0, 0.13);
+    --mason-cw-in-hi: rgba(255, 255, 255, 0.65);
+    --mason-cw-out-hi: rgba(255, 255, 255, 0.68);
+    --mason-micro-face-lit: #f2f2f0;
+    --mason-micro-face-mid: #e3e3e1;
+    --mason-micro-face-dark: #d4d4d2;
+    --mason-micro-lip-hi: #ffffff;
+    --mason-micro-lip-mid1: #e9e9e7;
+    --mason-micro-lip-mid2: #cccccc;
+    --mason-micro-lip-lo: #b0b0ae;
+    --mason-micro-in-deep: rgba(0, 0, 0, 0.21);
+    --mason-micro-in-crease: rgba(0, 0, 0, 0.25);
+    --mason-micro-in-hi: rgba(255, 255, 255, 0.88);
+    --mason-micro-out-hi: rgba(255, 255, 255, 0.94);
+    /* Limestone extruded active pill / tag / pagination keycap palette (Honed Obsidian) */
+    --mason-pill-face-top: #32343b;
+    --mason-pill-face-mid: #25272d;
+    --mason-pill-face-bot: #1a1c21;
+    --mason-pill-lip-hi: #545863;
+    --mason-pill-lip-mid1: #343740;
+    --mason-pill-lip-mid2: #1c1e23;
+    --mason-pill-lip-lo: #0d0e11;
+    --mason-pill-in-hi: rgba(255, 255, 255, 0.16);
+    --mason-pill-in-lo: rgba(0, 0, 0, 0.44);
+    --mason-pill-out-hi: rgba(255, 255, 255, 0.52);
+    --mason-pill-crease: rgba(15, 16, 20, 0.25);
+    --mason-pill-cast: rgba(15, 16, 20, 0.22);
+    /* Limestone button-extruded floating sheet tokens (Dialog, Drawer, Popover, Select, Tooltip, Toast) */
+    --mason-sheet-face: linear-gradient(
+      180deg,
+      var(--mason-bs-face-top) 0%,
+      var(--mason-bs-face-mid) 54%,
+      var(--mason-bs-face-bot) 100%
+    );
+    --mason-sheet-rim: linear-gradient(
+      180deg,
+      var(--mason-bs-lip-hi) 0%,
+      var(--mason-bs-lip-mid1) 24%,
+      var(--mason-bs-lip-mid2) 70%,
+      var(--mason-bs-lip-lo) 100%
+    );
+    --mason-sheet-crest: rgba(255, 255, 255, 0.95);
+    --mason-sheet-outer-shadow:
+      0 0 0 0.5px rgba(24, 23, 20, 0.1),
+      0 2px 4px rgba(24, 23, 20, 0.11),
+      0 12px 24px -6px rgba(24, 23, 20, 0.14),
+      0 26px 50px -14px rgba(24, 23, 20, 0.18);
+    --mason-sheet-shadow:
+      inset 0 1.5px 2px var(--mason-bs-in-hi),
+      inset 0 -1.5px 2.5px var(--mason-bs-in-lo),
+      var(--mason-sheet-outer-shadow);
+    --mason-sheet-seam: rgba(24, 24, 22, 0.075);
+    --mason-sheet-seam-etch: rgba(255, 255, 255, 0.86);
+    --mason-sheet-footer-bg: linear-gradient(
+      180deg,
+      rgba(24, 24, 22, 0.018) 0%,
+      rgba(24, 24, 22, 0.042) 100%
+    );
+    --mason-sheet-close-bg: rgba(24, 24, 22, 0.045);
+    --mason-sheet-close-border: rgba(24, 24, 22, 0.085);
+  }
+
+  /* ==========================================================================
+     Monumental Carved Stone Slab & Controls Material Application
+     ========================================================================== */
+
+  .mason-stone-card {
+    position: relative;
+    --mason-control-h: var(--mason-h-lg);
+    border-radius: var(--mason-radius-panel);
+    border: 3.5px solid transparent;
+    background:
+      var(--mason-stone-face) padding-box,
+      var(--mason-stone-chamfer) border-box;
+    box-shadow: var(--mason-stone-mass-shadow);
+    isolation: isolate;
+    contain: layout style;
+  }
+
+  /* Procedural Mineral Grain + Natural Cloud Mottling Overlay (Exact Concentric Radius) */
+  .mason-stone-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--mason-radius-panel) - 3.5px);
+    pointer-events: none;
+    z-index: 0;
+    background-image: var(--mason-tex-relief), var(--mason-tex-mottle);
+    background-size: 220px 220px, 520px 520px;
+    background-repeat: repeat, repeat;
+    mix-blend-mode: soft-light;
+    opacity: var(--mason-grain-opacity);
+  }
+
+  /* Secondary Organic Cloud Patina Layer for unmistakable stone depth */
+  .mason-stone-card::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--mason-radius-panel) - 3.5px);
+    pointer-events: none;
+    z-index: 0;
+    background-image: var(--mason-tex-mottle);
+    background-size: 460px 460px;
+    mix-blend-mode: overlay;
+    opacity: var(--mason-mottle-opacity);
+    transform: none;
+  }
+
+  .mason-stone-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* White-stone card title & footer overrides */
+  .mason-stone-card[data-mason-stone='limestone'] .mason-stone-card-title {
+    color: var(--mason-ink);
+  }
+
+  .mason-stone-card[data-mason-stone='limestone'] .mason-stone-card-footer {
+    border-top-color: var(--mason-divider);
+    box-shadow: inset 0 1px 0 var(--mason-divider-shadow);
+  }
+
+  /* --- Level -1 Carved Recess Wells inside StoneCard (Inherits Unified Slow Directional Lighting) --- */
+  .mason-stone-card .mason-input,
+  .mason-stone-card .mason-input-shell,
+  .mason-stone-card .mason-textarea,
+  .mason-stone-card .mason-select,
+  .mason-stone-card .mason-number-group,
+  .mason-stone-card .mason-slider-trough,
+  .mason-stone-card .mason-segmented,
+  .mason-stone-card .mason-tabs--pill .mason-tab-list {
+    border-radius: var(--mason-radius-md);
+  }
+
+  /* --- Level +1 Sculpted Tactile Stone & Ceramic Keys inside StoneCard (Exact 44px Match) --- */
+  .mason-stone-card .mason-btn {
+    padding: 0 22px;
+    border-radius: var(--mason-radius-md);
+    font-size: var(--mason-fs-lg);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .mason-stone-card .mason-btn--sm {
+    padding: 0 var(--mason-px-sm);
+    font-size: var(--mason-fs-sm);
+    border-radius: var(--mason-radius-sm);
+  }
+
+  .mason-stone-card .mason-btn--secondary,
+  .mason-stone-card .mason-btn--primary,
+  .mason-stone-card .mason-btn--danger,
+  .mason-stone-card .mason-btn--danger-soft {
+    border-width: 2px;
+  }
+
+  .mason-stone-card .mason-btn--secondary {
+    color: var(--mason-ink);
+  }
+
+  .mason-stone-card .mason-btn--primary {
+    color: var(--mason-cta-ink);
+    font-weight: 600;
+  }
+
+  /* --- Carved Emerald Switch & Slider Precision inside StoneCard --- */
+  .mason-stone-card .mason-switch-track {
+    width: 52px;
+    height: 30px;
+    padding: 2.5px;
+  }
+
+  .mason-stone-card .mason-switch-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mason-stone-card .mason-slider-bar {
+    height: 7px;
+  }
+
+  .mason-stone-card .mason-slider-thumb {
+    --mason-thumb-size: 22px;
+  }
+
+  /* Generous Monumental Proportions on StoneCard */
+  .mason-stone-card-header {
+    padding: 28px 34px 12px;
+  }
+
+  .mason-stone-card-title {
+    font-size: 20px;
+    letter-spacing: -0.022em;
+  }
+
+  .mason-stone-led {
+    width: 10px;
+    height: 10px;
+  }
+
+  .mason-stone-card-body {
+    padding: 14px 34px 28px;
+  }
+
+  .mason-stone-card-footer {
+    margin: 0 34px;
+    padding: 20px 0 28px;
+    gap: 12px;
+  }
+
+  /* Alert Ink Scoping inside StoneCard & Scoped Limestone/Basalt Containers
+     (Extruded bevel + slow directional light inherited directly from .mason-alert) */
+  .mason-stone-card:not([data-mason-stone='limestone']) .mason-alert,
+  [data-mason-stone='basalt']:not(:root) .mason-alert {
+    --mason-ink: var(--mason-stone-ink);
+    --mason-body: var(--mason-stone-muted);
+    --mason-muted: var(--mason-stone-muted);
+  }
+
+  .mason-stone-card[data-mason-stone='limestone'] .mason-alert,
+  [data-mason-stone='limestone']:not(:root) .mason-alert {
+    --mason-ink: #16171a;
+    --mason-body: #3a3d45;
+    --mason-muted: #686b73;
+  }
+
+  [data-mason-stone='limestone']:not(:root) .mason-alert--emerald {
+    --mason-alert-glow: rgba(16, 185, 129, 0.085);
+    --mason-alert-icon-glow: rgba(16, 185, 129, 0.14);
+  }
+  [data-mason-stone='limestone']:not(:root) .mason-alert--amber {
+    --mason-alert-glow: rgba(217, 119, 6, 0.085);
+    --mason-alert-icon-glow: rgba(217, 119, 6, 0.14);
+  }
+  [data-mason-stone='limestone']:not(:root) .mason-alert--rose {
+    --mason-alert-glow: rgba(220, 38, 38, 0.085);
+    --mason-alert-icon-glow: rgba(220, 38, 38, 0.14);
+  }
+  [data-mason-stone='limestone']:not(:root) .mason-alert--blue {
+    --mason-alert-glow: rgba(37, 99, 235, 0.085);
+    --mason-alert-icon-glow: rgba(37, 99, 235, 0.14);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-stone-card .mason-input:not(:disabled):not(:focus):not([aria-invalid='true']):hover,
+    .mason-stone-card .mason-input-shell:not([data-disabled]):not(:focus-within):not([data-invalid]):hover,
+    .mason-stone-card .mason-textarea:not(:disabled):not(:focus):not([aria-invalid='true']):hover,
+    .mason-stone-card .mason-select:not(:disabled):not(:focus):not([aria-invalid='true']):hover,
+    .mason-stone-card .mason-number-group:not(:focus-within):hover,
+    .mason-stone-card .mason-slider:not([data-disabled]) .mason-slider-trough:hover,
+    .mason-stone-card .mason-segmented:hover,
+    .mason-stone-card .mason-segmented[data-mason-light='hover'] {
+      --mason-rim-power: 100%;
+    }
+  }
+
+  /* ==========================================================================
+     Live WebGL PBR Stone Canvas, Dynamic Chamfer Rim & Heavy-Stone 3D Tilt
+     ========================================================================== */
+
+  .mason-stone-tilt-wrap {
+    will-change: transform;
+    transform-style: preserve-3d;
+  }
+
+  .mason-stone-shader {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--mason-radius-panel) - 3.5px);
+    pointer-events: none;
+    z-index: 0;
+    display: block;
+  }
+
+  /* When live PBR WebGL shader is active, soften CSS texture overlay so shader drives topography */
+  .mason-stone-card[data-mason-shader='true']::before {
+    opacity: calc(var(--mason-grain-opacity) * 0.28);
+  }
+
+  .mason-stone-card[data-mason-shader='true']::after {
+    opacity: calc(var(--mason-mottle-opacity) * 0.25);
+  }
+
+  /* Pre-Baked GPU-Composited Pointer Spotlight (Zero Radial-Gradient Repaints Per Frame) */
+  .mason-stone-rim-clip {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--mason-radius-panel) - 3.5px);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .mason-stone-rim-light {
+    position: absolute;
+    left: -340px;
+    top: -340px;
+    width: 680px;
+    height: 680px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 36%,
+      transparent 72%
+    );
+    opacity: 0;
+    mix-blend-mode: soft-light;
+    will-change: transform, opacity;
+    transition: opacity 260ms var(--mason-ease-out);
+  }
+
+  /* ==========================================================================
+     StoneKnob — CNC-Milled Rotary Volcanic Stone Hardware Dial
+     ========================================================================== */
+
+  .mason-knob {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .mason-knob.is-disabled {
+    opacity: 0.48;
+  }
+
+  .mason-knob-dial {
+    position: relative;
+    display: grid;
+    place-items: center;
+    cursor: ns-resize;
+    outline: none;
+    touch-action: none;
+    contain: layout style;
+  }
+
+  .mason-knob-dial:focus-visible .mason-knob-well {
+    box-shadow:
+      var(--mason-carve-shadow),
+      0 0 0 1px var(--mason-focus-border),
+      var(--mason-focus-halo);
+  }
+
+  .mason-knob-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .mason-knob-tick {
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    transition: stroke 140ms var(--mason-ease-out);
+  }
+
+  [data-mason-stone='limestone']:not(:root) .mason-knob-tick {
+    stroke: rgba(24, 25, 28, 0.24);
+  }
+
+  .mason-knob-tick.is-lit {
+    stroke: #18c28d;
+  }
+
+  .mason-knob-arc-track {
+    stroke: rgba(0, 0, 0, 0.45);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+  }
+
+  [data-mason-stone='limestone']:not(:root) .mason-knob-arc-track {
+    stroke: rgba(24, 25, 28, 0.14);
+  }
+
+  .mason-knob-arc-fill {
+    stroke: #12b886;
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.42));
+    transition: stroke 160ms var(--mason-ease-out);
+  }
+
+  .mason-knob.is-dragging .mason-knob-arc-fill {
+    stroke: #22d39b;
+  }
+
+  .mason-knob-well {
+    width: 66%;
+    height: 66%;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    padding: 6px;
+    border: 1.5px solid transparent;
+    background:
+      var(--mason-carve-face) padding-box,
+      var(--mason-carve-lip) border-box;
+    box-shadow: var(--mason-carve-shadow);
+  }
+
+  .mason-knob-cap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    background:
+      radial-gradient(circle at 38% 24%, rgba(255, 255, 255, 0.14) 0%, transparent 56%),
+      var(--mason-key-stone-face) padding-box,
+      var(--mason-key-stone-lip) border-box;
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.52),
+      0 5px 14px rgba(0, 0, 0, 0.56),
+      0 1.5px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .mason-knob-notch {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 3.5px;
+    height: 12px;
+    margin-left: -1.75px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #5ef2be 0%, #10b981 65%, #077552 100%);
+    box-shadow:
+      0 0 8px rgba(16, 185, 129, 0.65),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .mason-knob-readout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .mason-knob-label {
+    font-size: 11.5px;
+    color: var(--mason-muted);
+    font-weight: 500;
+  }
+
+  .mason-knob-value {
+    font-family: var(--mason-font-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--mason-ink);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 160ms var(--mason-ease-out);
+  }
+
+  .mason-knob.is-dragging .mason-knob-value {
+    color: var(--mason-emerald);
+    transform: scale(1.06);
+  }
+
+  /* ==========================================================================
+     HoldButton — Clip-Path Mineral Sweep Hold-to-Commit Stone Key
+     ========================================================================== */
+
+  .mason-hold-btn {
+    --mason-rim-power: 0%;
+    --mason-carve: 0;
+    --mason-carve-mix: 0%;
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    --mason-hold-fill-r: calc(var(--mason-radius-md) - 3.5px);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--mason-control-h);
+    padding: 0 var(--mason-px-lg);
+    border-radius: var(--mason-radius-md);
+    border: 2px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(
+            in srgb,
+            var(--mason-cw-face-dark) var(--mason-carve-mix),
+            color-mix(in srgb, var(--mason-bs-face-hi) var(--mason-rim-power), var(--mason-bs-face-top))
+          )
+          0%,
+        color-mix(in srgb, var(--mason-cw-face-mid) var(--mason-carve-mix), var(--mason-bs-face-mid))
+          54%,
+        color-mix(in srgb, var(--mason-cw-face-lit) var(--mason-carve-mix), var(--mason-bs-face-bot))
+          100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(
+            in srgb,
+            var(--mason-cw-lip-lo) var(--mason-carve-mix),
+            color-mix(in srgb, var(--mason-bs-lip-hi-hover) var(--mason-rim-power), var(--mason-bs-lip-hi))
+          )
+          0%,
+        color-mix(in srgb, var(--mason-cw-lip-mid2) var(--mason-carve-mix), var(--mason-bs-lip-mid1))
+          24%,
+        color-mix(in srgb, var(--mason-cw-lip-mid1) var(--mason-carve-mix), var(--mason-bs-lip-mid2))
+          70%,
+        color-mix(in srgb, var(--mason-cw-lip-hi) var(--mason-carve-mix), var(--mason-bs-lip-lo))
+          100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1.5px * (1 - var(--mason-carve)))
+        calc(2px * (1 - var(--mason-carve)))
+        color-mix(
+          in srgb,
+          transparent var(--mason-carve-mix),
+          color-mix(in srgb, var(--mason-bs-in-hi-hover) var(--mason-rim-power), var(--mason-bs-in-hi))
+        ),
+      inset calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(2.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-in-lo)),
+      calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(3px * (1 - var(--mason-carve)))
+        color-mix(
+          in srgb,
+          transparent var(--mason-carve-mix),
+          color-mix(in srgb, var(--mason-bs-out-hi-hover) var(--mason-rim-power), var(--mason-bs-out-hi))
+        ),
+      calc(var(--mason-lx, 0) * -1px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1px * (1 - var(--mason-carve)))
+        calc(1.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-crease)),
+      calc(var(--mason-lx, 0) * -3px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -3px * (1 - var(--mason-carve)))
+        calc(5.5px * (1 - var(--mason-carve)))
+        calc(-1px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-cast)),
+      inset calc(var(--mason-lx, 0) * -4.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -4.5px * var(--mason-carve))
+        calc(10px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-deep) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-crease) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * 1.2px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * 1.2px * var(--mason-carve))
+        calc(1.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-hi) var(--mason-carve-mix), transparent),
+      calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-out-hi) var(--mason-carve-mix), transparent);
+    color: var(--mason-stone-ink);
+    font-family: var(--mason-font-sans);
+    font-size: var(--mason-fs-md);
+    font-weight: 500;
+    cursor: pointer;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+      --mason-carve var(--mason-dur-press-out) var(--mason-ease-depth),
+      --mason-carve-mix var(--mason-dur-press-out) var(--mason-ease-depth),
+      --mason-rim-power 240ms var(--mason-ease-out),
+      border-color 180ms var(--mason-ease-out);
+  }
+
+  .mason-hold-btn.mason-control--sm {
+    --mason-hold-fill-r: calc(var(--mason-radius-sm) - 3px);
+  }
+
+  .mason-hold-btn:focus-visible {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .mason-hold-btn:disabled {
+    --mason-rim-power: 0%;
+    opacity: var(--mason-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  [data-mason-stone='limestone']:not(:root) .mason-hold-btn,
+  [data-mason-theme='light'] .mason-hold-btn {
+    color: var(--mason-ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-hold-btn:not(:disabled):not(.is-holding):not(.is-committed):hover,
+    .mason-hold-btn[data-mason-light='hover']:not(:disabled):not(.is-holding):not(.is-committed) {
+      --mason-rim-power: 100%;
+    }
+  }
+
+  .mason-hold-btn.is-holding {
+    --mason-rim-power: 0%;
+    --mason-carve: 1;
+    --mason-carve-mix: 100%;
+    transition:
+      --mason-carve 180ms var(--mason-ease-depth),
+      --mason-carve-mix 180ms var(--mason-ease-depth),
+      --mason-rim-power 100ms var(--mason-ease-out),
+      border-color 180ms var(--mason-ease-out);
+  }
+
+  .mason-hold-btn--emerald.is-holding,
+  .mason-hold-btn--emerald.is-committed {
+    border-color: rgba(16, 185, 129, 0.65);
+  }
+
+  .mason-hold-btn--amber.is-holding,
+  .mason-hold-btn--amber.is-committed {
+    border-color: rgba(245, 158, 11, 0.65);
+  }
+
+  .mason-hold-btn--rose.is-holding,
+  .mason-hold-btn--rose.is-committed {
+    border-color: rgba(239, 68, 68, 0.65);
+  }
+
+  .mason-hold-base,
+  .mason-hold-fill,
+  .mason-hold-label-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .mason-hold-fill {
+    position: absolute;
+    inset: 3px;
+    border-radius: var(--mason-hold-fill-r);
+    border: 1px solid transparent;
+    color: #ffffff;
+    font-weight: 500;
+    clip-path: inset(0% 100% 0% 0% round 6.5px);
+    pointer-events: none;
+  }
+
+  .mason-hold-btn.mason-control--sm .mason-hold-fill {
+    clip-path: inset(0% 100% 0% 0% round 5px);
+  }
+
+  .mason-hold-btn--emerald .mason-hold-fill {
+    background: linear-gradient(180deg, #16c28e 0%, #0d946b 55%, #097655 100%);
+    border-color: rgba(4, 64, 46, 0.72);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -1px 0 rgba(0, 38, 26, 0.36);
+  }
+
+  .mason-hold-btn--amber .mason-hold-fill {
+    background: linear-gradient(180deg, #f59e0b 0%, #c77706 60%, #9a5804 100%);
+    border-color: rgba(110, 46, 12, 0.68);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -1px 0 rgba(69, 26, 3, 0.36);
+  }
+
+  .mason-hold-btn--rose .mason-hold-fill {
+    background: linear-gradient(180deg, #ef4444 0%, #c62828 60%, #991b1b 100%);
+    border-color: rgba(110, 22, 22, 0.68);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.36),
+      inset 0 -1px 0 rgba(69, 10, 10, 0.38);
+  }
+
+  /* ==========================================================================
+     StoneMeter — Recessed Jewel Segment Bar
+     ========================================================================== */
+
+  .mason-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .mason-meter-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mason-meter-value {
+    font-family: var(--mason-font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mason-ink);
+  }
+
+  .mason-meter-trough {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 7px 9px;
+    border-radius: var(--mason-radius-md);
+    border: 1.5px solid transparent;
+    background:
+      var(--mason-carve-face) padding-box,
+      var(--mason-carve-lip) border-box;
+    box-shadow: var(--mason-carve-shadow);
+  }
+
+  .mason-meter-cell {
+    height: 14px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+    transition:
+      background-color 140ms var(--mason-ease-out),
+      box-shadow 140ms var(--mason-ease-out);
+  }
+
+  [data-mason-stone='limestone']:not(:root) .mason-meter-cell {
+    background: rgba(24, 25, 28, 0.08);
+    box-shadow: inset 0 1px 1.5px rgba(24, 25, 28, 0.14);
+  }
+
+  .mason-meter-cell--emerald.is-lit {
+    background: linear-gradient(180deg, #34e2a9 0%, #0ea476 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      0 0 8px rgba(16, 185, 129, 0.45);
+  }
+
+  .mason-meter-cell--amber.is-lit {
+    background: linear-gradient(180deg, #fcd34d 0%, #d97706 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      0 0 8px rgba(245, 158, 11, 0.45);
+  }
+
+  .mason-meter-cell--rose.is-lit {
+    background: linear-gradient(180deg, #fca5a5 0%, #dc2626 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.36),
+      0 0 8px rgba(239, 68, 68, 0.45);
+  }
+
+  /* ==========================================================================
+     Global Carved Stone DNA Across All Mason UI Primitives & Workbench Surfaces
+     Ensures Dialog, Popover, CodeSlab, ConsoleTrace, TelemetryCard, Buttons,
+     and Root Stone Theme Selector carry the exact honed volcanic stone craft.
+     ========================================================================== */
+
+  /* Global stone-finish root mapping for Dark Mode & always-dark stone hardware */
+  :root[data-mason-stone='basalt'] {
+    --mason-stone-bg: var(--mason-stone-face);
+  }
+
+  /* Popover, Dialog, and Drawer all derive directly from scoped --mason-sheet-* tokens */
+  .mason-popover[data-mason-stone='limestone'] {
+    color-scheme: light;
+  }
+
+  .mason-popover[data-mason-stone='basalt'] {
+    color-scheme: dark;
+  }
+
+  /* Always-dark volcanic obsidian workbench slabs carry unified 1.5px extruded obsidian button bevel */
+  .mason-code-slab,
+  .mason-console-trace {
+    position: relative;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(180deg, #2f3138 0%, #24262c 54%, #1b1d22 100%) padding-box,
+      linear-gradient(180deg, #4f535e 0%, #343740 24%, #1e2026 70%, #0d0e11 100%) border-box;
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.13),
+      inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.42),
+      0 -1.5px 3px var(--mason-obsidian-out-hi, rgba(255, 255, 255, 0.055)),
+      0 1px 1.5px var(--mason-obsidian-crease, rgba(0, 0, 0, 0.52)),
+      0 3px 5.5px -1px var(--mason-obsidian-cast, rgba(0, 0, 0, 0.42));
+  }
+
+  /* Carved stone finish swatch inside StoneFinishSelector */
+  .mason-stone-swatch-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border-width: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .mason-stone-swatch-dot::before,
+  .mason-stone-swatch-dot::after {
+    border-radius: 8px;
+  }
+
+  .mason-stone-swatch-dot .mason-stone-led {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Subtle honed plaster/stone grain on full-app canvas */
+  .mason-shell {
+    background-image: var(--mason-tex-stage);
+    background-size: 260px 260px;
+  }
+}

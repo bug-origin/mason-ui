@@ -1,0 +1,1608 @@
+@property --mason-rim-power {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --mason-focus-mix {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --mason-rim-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 190px;
+}
+
+@property --mason-light-x {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --mason-light-y {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --mason-lx {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --mason-ly {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: -1;
+}
+
+@property --mason-light-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 180deg;
+}
+
+@property --mason-carve {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --mason-carve-mix {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --mason-extrude {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --mason-extrude-mix {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@layer mason.tokens {
+  /* ==========================================================================
+     Mason UI (石匠 UI) — Design Tokens
+     Carved Matte-Satin Volcanic Obsidian Stone + Glazed Ceramic Porcelain System
+     - Light Mode ("白瓷黑曜"): Warm Gallery Alabaster Canvas + Honed Obsidian Hardware
+     - Dark Mode  ("黑曜石暗夜"): Carved Basalt-Obsidian Plates + Glazed Ceramic CTAs
+     - Supports global <meta name="color-scheme"> AND scoped [data-mason-theme="light"|"dark"]
+     ========================================================================== */
+
+  :root {
+    color-scheme: light dark;
+    accent-color: #10b981;
+
+    /* --- Signature Honed Volcanic Obsidian Stone Hardware (Shared Across Both Modes) --- */
+    /* Matte-satin sculpted charcoal basalt with architectural top chamfer & deep undercut */
+    --mason-stone-bg:
+      radial-gradient(
+        125% 75% at 50% 0%,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(255, 255, 255, 0.02) 44%,
+        transparent 72%
+      ),
+      linear-gradient(180deg, #32343a 0%, #27292e 26%, #1f2126 68%, #181a1e 100%);
+    --mason-stone-hover:
+      radial-gradient(
+        125% 75% at 50% 0%,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.03) 46%,
+        transparent 74%
+      ),
+      linear-gradient(180deg, #3b3e45 0%, #2e3137 30%, #25272d 70%, #1d1f24 100%);
+    --mason-stone-border: rgba(255, 255, 255, 0.14);
+    --mason-stone-ink: #f3f4f6;
+    --mason-stone-muted: #9a9da6;
+    --mason-stone-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.62),
+      0 20px 44px -12px rgba(0, 0, 0, 0.36),
+      0 6px 14px -4px rgba(0, 0, 0, 0.26);
+
+    /* Monolithic extruded basalt button material (exact convex inverse of carved well) */
+    --mason-stone-btn-bg: linear-gradient(180deg, #32343b 0%, #25272d 52%, #1b1d22 100%);
+    --mason-stone-btn-lip: linear-gradient(
+      180deg,
+      #545863 0%,
+      #343740 28%,
+      #1c1e23 76%,
+      #0d0e11 100%
+    );
+    --mason-basalt-btn-bg: linear-gradient(180deg, #303239 0%, #282a30 54%, #212329 100%);
+    --mason-basalt-btn-lip: linear-gradient(
+      180deg,
+      #4b4f59 0%,
+      #343740 26%,
+      #202228 72%,
+      #101115 100%
+    );
+    --mason-basalt-btn-hover: linear-gradient(180deg, #363941 0%, #2d3037 54%, #25272e 100%);
+    --mason-basalt-btn-pressed: linear-gradient(180deg, #212328 0%, #25272d 54%, #2a2c33 100%);
+    --mason-basalt-btn-border: rgba(255, 255, 255, 0.14);
+    --mason-basalt-btn-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.12),
+      inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.36),
+      0 -1.5px 3px rgba(255, 255, 255, 0.055),
+      0 1px 1.5px rgba(0, 0, 0, 0.52),
+      0 3px 5.5px -1px rgba(0, 0, 0, 0.42);
+    --mason-basalt-btn-hover-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.16),
+      inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.38),
+      0 -1.5px 3px rgba(255, 255, 255, 0.07),
+      0 1px 1.5px rgba(0, 0, 0, 0.54),
+      0 3.5px 6.5px -1px rgba(0, 0, 0, 0.46);
+
+    /* Seated extruded obsidian primary shadow on Light surfaces (grounded, never floating) */
+    --mason-obsidian-cta-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.16),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.44),
+      0 -1.5px 3px rgba(255, 255, 255, 0.82),
+      0 1px 2px rgba(15, 16, 20, 0.24),
+      0 3px 6px -1px rgba(15, 16, 20, 0.22);
+    --mason-obsidian-cta-hover-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.22),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.46),
+      0 -1.5px 3px rgba(255, 255, 255, 0.88),
+      0 1px 2px rgba(15, 16, 20, 0.28),
+      0 3.5px 7px -1px rgba(15, 16, 20, 0.26);
+
+    /* Seated extruded porcelain secondary material on Light surfaces (convex inverse of carved well) */
+    --mason-porcelain-btn-bg: linear-gradient(180deg, #faf9f6 0%, #f2f1ec 54%, #eae8e2 100%);
+    --mason-porcelain-btn-lip: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f2f1ec 28%,
+      #dddbd4 74%,
+      #c7c4bc 100%
+    );
+    --mason-porcelain-btn-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.96),
+      inset 0 -1.5px 2.5px rgba(30, 28, 22, 0.065),
+      0 -2px 4px rgba(255, 255, 255, 0.9),
+      0 -0.5px 1px rgba(255, 255, 255, 0.95),
+      0 1px 1.5px rgba(24, 23, 20, 0.1),
+      0 3px 6px -1px rgba(24, 23, 20, 0.1);
+    --mason-porcelain-btn-hover-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+      inset 0 -1.5px 2.5px rgba(30, 28, 22, 0.075),
+      0 -2px 4px rgba(255, 255, 255, 0.94),
+      0 -0.5px 1px rgba(255, 255, 255, 0.98),
+      0 1px 1.5px rgba(24, 23, 20, 0.12),
+      0 3.5px 7px -1px rgba(24, 23, 20, 0.12);
+
+    /* Glazed ceramic white keycap material (seated extrusion with satin headroom for pointer bloom) */
+    --mason-ceramic-bg: linear-gradient(180deg, #f4f5f7 0%, #e9ebef 56%, #dce0e6 100%);
+    --mason-ceramic-lip: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #eaedf2 34%,
+      #cfd3dc 76%,
+      #adb2bc 100%
+    );
+    --mason-ceramic-hover: linear-gradient(180deg, #ffffff 0%, #f5f6f8 62%, #e6e8ed 100%);
+    --mason-ceramic-ink: #141518;
+    --mason-ceramic-border: rgba(255, 255, 255, 0.78);
+    --mason-ceramic-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.11),
+      0 0 0 1px rgba(0, 0, 0, 0.36),
+      0 -1.5px 3px rgba(255, 255, 255, 0.05),
+      0 1.5px 2.5px rgba(0, 0, 0, 0.46),
+      0 3.5px 6.5px -1px rgba(0, 0, 0, 0.34);
+    --mason-ceramic-hover-shadow:
+      inset 0 1.5px 2px #ffffff,
+      inset 0 -2px 3px rgba(0, 0, 0, 0.12),
+      0 0 0 1px rgba(255, 255, 255, 0.26),
+      0 -1.5px 3px rgba(255, 255, 255, 0.07),
+      0 1.5px 3px rgba(0, 0, 0, 0.48),
+      0 4px 8px -1px rgba(0, 0, 0, 0.38);
+
+    /* Always-dark carved volcanic obsidian slab (code blocks, CLI traces, YAML, hardware widgets) */
+    --mason-slab-bg:
+      radial-gradient(
+        115% 65% at 50% 0%,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.015) 40%,
+        transparent 68%
+      ),
+      linear-gradient(180deg, #222429 0%, #191b1f 48%, #131418 100%);
+    --mason-slab-border: rgba(255, 255, 255, 0.11);
+    --mason-slab-ink: #eceef2;
+    --mason-slab-muted: #9498a3;
+    --mason-slab-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 2px 8px rgba(0, 0, 0, 0.52),
+      0 12px 28px -10px rgba(0, 0, 0, 0.42);
+
+    /* Signature carved jewel emerald material (LED, Switch track, Slider fill, Checkbox) */
+    --mason-emerald-beacon: #10b981;
+    --mason-emerald-track-bg: linear-gradient(180deg, #076d4f 0%, #0d966d 58%, #14b885 100%);
+    --mason-emerald-fill-bg: linear-gradient(180deg, #16c28e 0%, #0ea476 55%, #0a8761 100%);
+
+    /* --- Typography --- */
+    --mason-font-display:
+      'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC',
+      'Microsoft YaHei', sans-serif;
+    --mason-font-sans:
+      'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB',
+      'Microsoft YaHei', sans-serif;
+    --mason-font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* --- Unified Control Geometry Scale (Strict 4px/2px Architectural Rhythm) --- */
+    /* Every form control (Input, InputShell, Select, Slider, Segmented, Tabs) & Button aligns! */
+    --mason-h-sm: 32px;
+    --mason-h-md: 38px;
+    --mason-h-lg: 44px;
+    --mason-control-h: var(--mason-h-md);
+    --mason-px-sm: 10px;
+    --mason-px-md: 14px;
+    --mason-px-lg: 18px;
+    --mason-fs-sm: 12px;
+    --mason-fs-md: 13px;
+    --mason-fs-lg: 14px;
+
+    /* --- Unified Concentric Radius Scale (Zero Stray Magic Pixels) --- */
+    --mason-radius-xs: 6px;
+    --mason-radius-sm: 8px;
+    --mason-radius-md: 10px;
+    --mason-radius-lg: 16px;
+    --mason-radius-panel: 24px;
+    --mason-radius-pill: 999px;
+
+    /* --- Unified Interactive State Tokens (Architectural Monochrome Focus · Zero Neon Clutter) --- */
+    /* Emerald stays strictly reserved for hardware inlays (LED, Switch, Slider, Checkbox, Radio) */
+    --mason-focus-ring: rgba(0, 0, 0, 0.68);
+    --mason-focus-border: rgba(0, 0, 0, 0.18);
+    --mason-focus-halo: 0 0 0 2px rgba(0, 0, 0, 0.045);
+    --mason-rim-light-hover: rgba(0, 0, 0, 0.17);
+    --mason-rim-light-focus: rgba(0, 0, 0, 0.28);
+    --mason-rim-light-sheen-hover: rgba(255, 255, 255, 0.38);
+    --mason-rim-light-sheen-focus: rgba(255, 255, 255, 0.58);
+    --mason-micro-rim-hover: rgba(0, 0, 0, 0.3);
+    --mason-micro-sheen-hover: rgba(255, 255, 255, 0.72);
+    --mason-switch-rim-selected: rgba(167, 255, 224, 0.62);
+    --mason-invalid-border: var(--mason-rose);
+    --mason-invalid-halo: 0 0 0 2.5px rgba(220, 38, 38, 0.13);
+    --mason-disabled-opacity: 0.46;
+
+    /* --- Unified Spacing Scale & Motion Choreography Tokens --- */
+    --mason-space-xs: 4px;
+    --mason-space-sm: 8px;
+    --mason-space-md: 14px;
+    --mason-space-lg: 20px;
+    --mason-space-xl: 28px;
+    --mason-space-2xl: 40px;
+
+    /* --- Unified Motion Choreography Tokens --- */
+    --mason-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --mason-ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+    --mason-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --mason-ease-depth: cubic-bezier(0.22, 1, 0.36, 1);
+    --mason-dur-press: 130ms;
+    --mason-dur-press-in: 95ms;
+    --mason-dur-press-out: 230ms;
+    --mason-dur-morph: 340ms;
+    --mason-dur-enter: 180ms;
+    --mason-dur-exit: 130ms;
+    --mason-dur-panel: 240ms;
+
+    /* --- Dual-Mode Color Tokens (Light Mode Defaults: 白瓷黑曜 · Warm Alabaster Porcelain) --- */
+    --mason-scrollbar-thumb: #96989e;
+    --mason-scrollbar-track: #ecece9;
+
+    --mason-well: #eaeae7;
+    --mason-well-soft: #f0f0ed;
+    --mason-well-focus: #f2f2ef;
+
+    --mason-rail-solid: #efefec;
+    --mason-rail-elevated: #ffffff;
+    --mason-rail-active: #1f2126;
+    --mason-rail-border: #dfdfdc;
+    --mason-rail-border-strong: #cccdca;
+    --mason-rail-ink: #16171a;
+    --mason-rail-muted: #646770;
+    --mason-rail-hover-bg: rgba(20, 22, 26, 0.055);
+    --mason-rail-bottom-bg: #e7e7e4;
+
+    --mason-canvas: #f3f3f1;
+    --mason-sheet: #ffffff;
+    --mason-sheet-header: #f7f7f5;
+    --mason-inspector: #efefec;
+
+    --mason-border: #e0e0dd;
+    --mason-border-strong: #cacbc8;
+    --mason-divider: #e6e6e3;
+    --mason-divider-shadow: rgba(255, 255, 255, 0.85);
+    --mason-subtle: #ededeb;
+    --mason-hover-bg: #e7e7e4;
+    --mason-hover-border: #a5a7ae;
+    --mason-selection-border: #1b1d22;
+
+    --mason-ink: #141518;
+    --mason-body: #363940;
+    --mason-muted: #666a73;
+    --mason-placeholder: #7a7e88;
+    --mason-caret: #141518;
+    --mason-link: #1d4ed8;
+    --mason-link-hover: #1e40af;
+
+    --mason-cta-ink: #f5f6f8;
+    --mason-cta-border: #181a1e;
+    --mason-cta-disabled-bg: #e2e3e0;
+    --mason-cta-disabled-border: #d0d1ce;
+    --mason-cta-disabled-ink: #8e9199;
+    --mason-rail-active-ink: #ffffff;
+    --mason-rail-active-border: #181a1e;
+    --mason-presence-ring: #f3f3f1;
+    --mason-avatar-ring: #ffffff;
+
+    /* Strictly Functional Semantic Accents */
+    --mason-emerald: #0a8560;
+    --mason-emerald-bg: #e7f9f2;
+    --mason-emerald-border: #9be8cd;
+
+    --mason-amber: #a85d0a;
+    --mason-amber-title: #78350f;
+    --mason-amber-bg: #fef9eb;
+    --mason-amber-border: #f3d27d;
+
+    --mason-lavender: #6429c9;
+    --mason-lavender-bg: #f3effe;
+    --mason-lavender-border: #d5c6fc;
+
+    --mason-rose: #b91c1c;
+    --mason-rose-bg: #fef2f2;
+    --mason-rose-border: #fecaca;
+
+    --mason-blue: #1d4ed8;
+    --mason-blue-bg: #eff6ff;
+    --mason-blue-border: #bfdbfe;
+
+    /* Status Colors */
+    --mason-status-online: #10b981;
+    --mason-status-thinking: #2563eb;
+    --mason-status-working: #d97706;
+    --mason-status-error: #dc2626;
+    --mason-status-offline: #90949e;
+
+    /* Diff Tokens */
+    --mason-diff-line-ink: #475569;
+    --mason-diff-add-bg: #ecfdf5;
+    --mason-diff-add-ink: #065f46;
+    --mason-diff-del-bg: #fef2f2;
+    --mason-diff-del-ink: #991b1b;
+    --mason-diff-hunk-bg: #eceef2;
+    --mason-diff-hunk-ink: #334155;
+
+    /* Avatar Ceramic Tones */
+    --mason-avatar-default-bg: #f2ebe5;
+    --mason-avatar-default-border: #e5d8cd;
+    --mason-avatar-default-ink: #3a2d24;
+    --mason-avatar-tone-0-bg: #eaf0fb;
+    --mason-avatar-tone-0-border: #cfdcf4;
+    --mason-avatar-tone-0-ink: #1e3a8a;
+    --mason-avatar-tone-1-bg: #f0ebfa;
+    --mason-avatar-tone-1-border: #d9cdf3;
+    --mason-avatar-tone-1-ink: #4c1d95;
+    --mason-avatar-tone-2-bg: #e6f4ef;
+    --mason-avatar-tone-2-border: #bce2d4;
+    --mason-avatar-tone-2-ink: #065f46;
+    --mason-avatar-tone-3-bg: #fbf0e3;
+    --mason-avatar-tone-3-border: #efd5b8;
+    --mason-avatar-tone-3-ink: #78350f;
+    --mason-avatar-tone-4-bg: #fae9ee;
+    --mason-avatar-tone-4-border: #efc9d4;
+    --mason-avatar-tone-4-ink: #881337;
+
+    /* --- 4-Level Physical Depth Grammar (Light Mode: Alabaster Porcelain + Basalt) --- */
+    --mason-rail-bg: linear-gradient(180deg, #f2f2ef 0%, #eaeae6 100%);
+    --mason-plate-bg: linear-gradient(180deg, #ffffff 0%, #fafaf8 100%);
+    --mason-plate-hover-bg: linear-gradient(180deg, #ffffff 0%, #f4f4f1 100%);
+    /* Level +1 Raised Plate */
+    --mason-bevel:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 0 rgba(20, 22, 26, 0.05),
+      0 3px 12px rgba(15, 16, 20, 0.055),
+      0 1px 2px rgba(15, 16, 20, 0.045);
+    --mason-bevel-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -1px 0 rgba(20, 22, 26, 0.06),
+      0 8px 20px -4px rgba(15, 16, 20, 0.095),
+      0 2px 4px rgba(15, 16, 20, 0.05);
+    /* Level +1 Pressed Tactile Key (compressed shadow as key seats downward) */
+    --mason-key-pressed-shadow:
+      inset 0 2px 4px rgba(15, 17, 22, 0.17),
+      inset 0 1px 1.5px rgba(15, 17, 22, 0.12),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.72),
+      0 0.5px 1px rgba(15, 16, 20, 0.08);
+    /* Level +2 Floating Monolith / Overlay */
+    --mason-bevel-strong:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 24px 56px -10px rgba(15, 16, 20, 0.16),
+      0 4px 12px rgba(15, 16, 20, 0.07);
+    /* Level -1 Carved Recessed Well (Inputs, Selects, Tracks, Troughs) */
+    --mason-recess:
+      inset 0 2px 5px rgba(0, 0, 0, 0.11),
+      inset 0 1px 2px rgba(0, 0, 0, 0.08),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.94),
+      0 1px 0 rgba(255, 255, 255, 0.8);
+    --mason-recess-focus:
+      inset 0 2.5px 5.5px rgba(0, 0, 0, 0.115),
+      inset 0 1px 2px rgba(0, 0, 0, 0.085),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.95),
+      0 1px 0 rgba(255, 255, 255, 0.84);
+    --mason-recess-invalid: var(--mason-recess), var(--mason-invalid-halo);
+    --mason-header-bg: rgba(248, 248, 246, 0.88);
+    --mason-header-bevel: inset 0 -1px 0 rgba(15, 16, 20, 0.045);
+    --mason-dialog-bg: linear-gradient(
+      180deg,
+      var(--mason-bs-face-top) 0%,
+      var(--mason-bs-face-mid) 54%,
+      var(--mason-bs-face-bot) 100%
+    );
+    --mason-sheet-face: var(--mason-dialog-bg);
+    --mason-sheet-rim: linear-gradient(
+      180deg,
+      var(--mason-bs-lip-hi) 0%,
+      var(--mason-bs-lip-mid1) 24%,
+      var(--mason-bs-lip-mid2) 70%,
+      var(--mason-bs-lip-lo) 100%
+    );
+    --mason-sheet-crest: rgba(255, 255, 255, 0.95);
+    --mason-sheet-outer-shadow:
+      0 0 0 0.5px rgba(24, 23, 20, 0.1),
+      0 2px 4px rgba(24, 23, 20, 0.11),
+      0 12px 24px -6px rgba(24, 23, 20, 0.14),
+      0 26px 50px -14px rgba(24, 23, 20, 0.18);
+    --mason-sheet-shadow:
+      inset 0 1.5px 2px var(--mason-bs-in-hi),
+      inset 0 -1.5px 2.5px var(--mason-bs-in-lo),
+      var(--mason-sheet-outer-shadow);
+    --mason-sheet-seam: rgba(24, 24, 22, 0.075);
+    --mason-sheet-seam-etch: rgba(255, 255, 255, 0.86);
+    --mason-sheet-footer-bg: linear-gradient(
+      180deg,
+      rgba(24, 24, 22, 0.018) 0%,
+      rgba(24, 24, 22, 0.042) 100%
+    );
+    --mason-sheet-close-bg: rgba(24, 24, 22, 0.045);
+    --mason-sheet-close-border: rgba(24, 24, 22, 0.085);
+    --mason-backdrop-scrim: radial-gradient(
+      ellipse 80% 64% at 50% 28%,
+      rgba(24, 24, 22, 0.16) 0%,
+      rgba(18, 18, 16, 0.34) 100%
+    );
+    --mason-approval-bg: linear-gradient(180deg, #fffdf5 0%, #fef7e0 100%);
+    --mason-selected-card-bg: linear-gradient(180deg, #ffffff 0%, #f6f6f3 100%);
+    --mason-selected-card-shadow: inset 0 1px 0 #ffffff, 0 12px 28px rgba(15, 16, 20, 0.1);
+    --mason-kbd-bg: linear-gradient(180deg, #ffffff 0%, #eeeeea 100%);
+    --mason-kbd-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(15, 16, 20, 0.08);
+    --mason-statusbar-bg: #ebebe8;
+    --mason-backdrop-bg: rgba(22, 22, 20, 0.3);
+    --mason-switch-track-off: #dadad6;
+    --mason-slider-track-off: #d2d3cf;
+    --mason-radio-ring: #7c8089;
+    --mason-radio-well: linear-gradient(180deg, #d7d7d5 0%, #e5e5e3 55%, #f3f3f1 100%);
+    --mason-radio-lip: linear-gradient(180deg, #b5b5b3 0%, #cfcfcd 34%, #ebebea 74%, #ffffff 100%);
+    --mason-radio-shadow:
+      inset 0 3.5px 6px rgba(0, 0, 0, 0.2),
+      inset 0 1px 2px rgba(0, 0, 0, 0.24),
+      inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.88),
+      0 1px 0 rgba(255, 255, 255, 0.96);
+    --mason-radio-shadow-selected:
+      inset 0 4px 7px rgba(0, 0, 0, 0.24),
+      inset 0 1px 2.5px rgba(0, 0, 0, 0.28),
+      inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.9),
+      0 1px 0 rgba(255, 255, 255, 0.96);
+
+    /* Light Mode signature: Primary CTAs & Active Segmented Thumbs are Honed Basalt Obsidian */
+    --mason-cta-bg: var(--mason-stone-btn-bg);
+    --mason-cta-lip: var(--mason-stone-btn-lip);
+    --mason-cta-hover-bg: var(--mason-stone-hover);
+    --mason-cta-shadow: var(--mason-obsidian-cta-shadow);
+    --mason-cta-hover-shadow: var(--mason-obsidian-cta-hover-shadow);
+    --mason-cta-rim-hover: rgba(255, 255, 255, 0.54);
+    --mason-cta-sheen-hover: rgba(255, 255, 255, 0.14);
+    --mason-secondary-btn-bg: var(--mason-porcelain-btn-bg);
+    --mason-secondary-btn-lip: var(--mason-porcelain-btn-lip);
+    --mason-secondary-btn-hover: var(--mason-plate-hover-bg);
+    --mason-secondary-btn-pressed: linear-gradient(180deg, #e7e7e4 0%, #efefe9 100%);
+    --mason-secondary-btn-border: var(--mason-border-strong);
+    --mason-secondary-btn-shadow: var(--mason-porcelain-btn-shadow);
+    --mason-secondary-btn-hover-shadow: var(--mason-porcelain-btn-hover-shadow);
+    /* Directional 3D Volumetric Extruded Button Lighting Palette — Light Mode */
+    --mason-bs-face-top: #faf9f6;
+    --mason-bs-face-hi: #faf9f6;
+    --mason-bs-face-mid: #f2f1ec;
+    --mason-bs-face-bot: #eae8e2;
+    --mason-bs-lip-hi: #ffffff;
+    --mason-bs-lip-hi-hover: #ffffff;
+    --mason-bs-lip-mid1: #f2f1ec;
+    --mason-bs-lip-mid2: #dddbd4;
+    --mason-bs-lip-lo: #c7c4bc;
+    --mason-bs-in-hi: rgba(255, 255, 255, 0.96);
+    --mason-bs-in-hi-hover: rgba(255, 255, 255, 0.96);
+    --mason-bs-in-lo: rgba(30, 28, 22, 0.068);
+    --mason-bs-out-hi: rgba(255, 255, 255, 0.88);
+    --mason-bs-out-hi-hover: rgba(255, 255, 255, 0.88);
+    --mason-bs-crease: rgba(24, 23, 20, 0.11);
+    --mason-bs-cast: rgba(24, 23, 20, 0.11);
+    --mason-obsidian-out-hi: rgba(255, 255, 255, 0.84);
+    --mason-obsidian-crease: rgba(15, 16, 20, 0.25);
+    --mason-obsidian-cast: rgba(15, 16, 20, 0.23);
+    --mason-bp-face-top: #32343b;
+    --mason-bp-face-hi: #32343b;
+    --mason-bp-face-mid: #25272d;
+    --mason-bp-face-bot: #1a1c21;
+    --mason-bp-lip-hi: #545863;
+    --mason-bp-lip-hi-hover: #545863;
+    --mason-bp-lip-mid1: #343740;
+    --mason-bp-lip-mid2: #1c1e23;
+    --mason-bp-lip-lo: #0d0e11;
+    --mason-bp-in-hi: rgba(255, 255, 255, 0.16);
+    --mason-bp-in-hi-hover: rgba(255, 255, 255, 0.16);
+    --mason-bp-in-lo: rgba(0, 0, 0, 0.44);
+    --mason-bp-out-hi: rgba(255, 255, 255, 0.82);
+    --mason-bp-out-hi-hover: rgba(255, 255, 255, 0.82);
+    --mason-bp-crease: rgba(15, 16, 20, 0.25);
+    --mason-bp-cast: rgba(15, 16, 20, 0.23);
+    --mason-bd-face-top: #fcf5f5;
+    --mason-bd-face-hi: #fcf5f5;
+    --mason-bd-face-mid: #f7ebeb;
+    --mason-bd-face-bot: #efe0e0;
+    --mason-bd-lip-hi: #ffffff;
+    --mason-bd-lip-hi-hover: #ffffff;
+    --mason-bd-lip-mid1: #f5e5e5;
+    --mason-bd-lip-mid2: #e2c8c8;
+    --mason-bd-lip-lo: #cca9a9;
+    --mason-bd-in-hi: rgba(255, 255, 255, 0.94);
+    --mason-bd-in-hi-hover: rgba(255, 255, 255, 0.94);
+    --mason-bd-in-lo: rgba(153, 27, 27, 0.08);
+    --mason-bd-out-hi: rgba(255, 255, 255, 0.86);
+    --mason-bd-out-hi-hover: rgba(255, 255, 255, 0.86);
+    --mason-bd-crease: rgba(127, 29, 29, 0.14);
+    --mason-bd-cast: rgba(127, 29, 29, 0.12);
+    /* Directional 3D Volumetric Carved Concave Well Lighting Palette — Light Mode */
+    --mason-cw-face-lit: #f1f1ef;
+    --mason-cw-face-mid: #eaeae8;
+    --mason-cw-face-dark: #e2e2e0;
+    --mason-cw-face-focus-lit: #f5f5f3;
+    --mason-cw-face-focus-mid: #efefed;
+    --mason-cw-face-focus-dark: #e7e7e5;
+    --mason-cw-lip-hi: #faf9f6;
+    --mason-cw-lip-focus-hi: #ffffff;
+    --mason-cw-lip-mid1: #e8e7e4;
+    --mason-cw-lip-mid2: #d6d6d3;
+    --mason-cw-lip-lo: #c2c2bf;
+    --mason-cw-in-deep: rgba(0, 0, 0, 0.105);
+    --mason-cw-in-crease: rgba(0, 0, 0, 0.13);
+    --mason-cw-in-hi: rgba(255, 255, 255, 0.65);
+    --mason-cw-out-hi: rgba(255, 255, 255, 0.68);
+    --mason-micro-face-lit: #f2f2f0;
+    --mason-micro-face-mid: #e3e3e1;
+    --mason-micro-face-dark: #d4d4d2;
+    --mason-micro-lip-hi: #ffffff;
+    --mason-micro-lip-mid1: #e9e9e7;
+    --mason-micro-lip-mid2: #cccccc;
+    --mason-micro-lip-lo: #b0b0ae;
+    --mason-micro-in-deep: rgba(0, 0, 0, 0.21);
+    --mason-micro-in-crease: rgba(0, 0, 0, 0.25);
+    --mason-micro-in-hi: rgba(255, 255, 255, 0.88);
+    --mason-micro-out-hi: rgba(255, 255, 255, 0.94);
+    /* Static Extruded Active Pill / Tag / Pagination Keycap Lighting Palette — Light Mode (Honed Obsidian) */
+    --mason-pill-face-top: #32343b;
+    --mason-pill-face-mid: #25272d;
+    --mason-pill-face-bot: #1a1c21;
+    --mason-pill-lip-hi: #545863;
+    --mason-pill-lip-mid1: #343740;
+    --mason-pill-lip-mid2: #1c1e23;
+    --mason-pill-lip-lo: #0d0e11;
+    --mason-pill-in-hi: rgba(255, 255, 255, 0.16);
+    --mason-pill-in-lo: rgba(0, 0, 0, 0.44);
+    --mason-pill-out-hi: rgba(255, 255, 255, 0.52);
+    --mason-pill-crease: rgba(15, 16, 20, 0.25);
+    --mason-pill-cast: rgba(15, 16, 20, 0.22);
+    --mason-btn-rim-hover: rgba(15, 16, 20, 0.36);
+    --mason-btn-sheen-hover: rgba(15, 16, 20, 0.042);
+    --mason-btn-ghost-wash: rgba(15, 16, 20, 0.052);
+    --mason-btn-ghost-border: rgba(15, 16, 20, 0.09);
+    --mason-btn-ghost-rim: rgba(15, 16, 20, 0.24);
+    --mason-rail-active-bg: var(--mason-stone-bg);
+    --mason-rail-active-shadow:
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.2),
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.48),
+      0 1px 1.5px rgba(0, 0, 0, 0.34),
+      0 2.5px 4.5px -1px rgba(0, 0, 0, 0.26);
+
+    /* --- Fallback Dark Colors for engines without light-dark() --- */
+    @media (prefers-color-scheme: dark) {
+      --mason-scrollbar-thumb: #595d67;
+      --mason-scrollbar-track: #111215;
+      --mason-well: #15161a;
+      --mason-well-soft: #1a1c20;
+      --mason-well-focus: #0f1014;
+      --mason-rail-solid: #141519;
+      --mason-rail-elevated: #222429;
+      --mason-rail-active: #2e3036;
+      --mason-rail-border: rgba(255, 255, 255, 0.08);
+      --mason-rail-border-strong: rgba(255, 255, 255, 0.14);
+      --mason-rail-ink: #f3f4f6;
+      --mason-rail-muted: #9397a2;
+      --mason-rail-hover-bg: rgba(255, 255, 255, 0.055);
+      --mason-rail-bottom-bg: #101114;
+      --mason-canvas: #131418;
+      --mason-sheet: #23252a;
+      --mason-sheet-header: #1d1f24;
+      --mason-inspector: #15161a;
+      --mason-border: rgba(255, 255, 255, 0.09);
+      --mason-border-strong: rgba(255, 255, 255, 0.15);
+      --mason-divider: rgba(255, 255, 255, 0.08);
+      --mason-divider-shadow: rgba(0, 0, 0, 0.55);
+      --mason-subtle: #27292f;
+      --mason-hover-bg: #2e3138;
+      --mason-hover-border: rgba(255, 255, 255, 0.24);
+      --mason-selection-border: #f3f4f6;
+      --mason-ink: #f3f4f6;
+      --mason-body: #d3d6de;
+      --mason-muted: #9397a2;
+      --mason-placeholder: #7c808b;
+      --mason-caret: #ffffff;
+      --mason-link: #93c5fd;
+      --mason-link-hover: #bfdbfe;
+      --mason-cta-ink: #141518;
+      --mason-cta-border: rgba(255, 255, 255, 0.92);
+      --mason-cta-disabled-bg: #26282e;
+      --mason-cta-disabled-border: rgba(255, 255, 255, 0.08);
+      --mason-cta-disabled-ink: #6a6e78;
+      --mason-rail-active-ink: #ffffff;
+      --mason-rail-active-border: rgba(255, 255, 255, 0.16);
+      --mason-presence-ring: #131418;
+      --mason-avatar-ring: #1b1d22;
+      --mason-emerald: #2fd099;
+      --mason-emerald-bg: rgba(16, 185, 129, 0.14);
+      --mason-emerald-border: rgba(16, 185, 129, 0.34);
+      --mason-amber: #fbbf24;
+      --mason-amber-title: #fde68a;
+      --mason-amber-bg: rgba(245, 158, 11, 0.13);
+      --mason-amber-border: rgba(245, 158, 11, 0.32);
+      --mason-lavender: #c4b5fd;
+      --mason-lavender-bg: rgba(139, 92, 246, 0.15);
+      --mason-lavender-border: rgba(139, 92, 246, 0.34);
+      --mason-rose: #fca5a5;
+      --mason-rose-bg: rgba(239, 68, 68, 0.13);
+      --mason-rose-border: rgba(239, 68, 68, 0.32);
+      --mason-blue: #93c5fd;
+      --mason-blue-bg: rgba(59, 130, 246, 0.16);
+      --mason-blue-border: rgba(96, 165, 250, 0.34);
+      --mason-status-thinking: #60a5fa;
+      --mason-status-working: #fbbf24;
+      --mason-status-error: #f87171;
+      --mason-status-offline: #6b6f7a;
+      --mason-diff-line-ink: #a0a5b2;
+      --mason-diff-add-bg: rgba(16, 185, 129, 0.14);
+      --mason-diff-add-ink: #6ee7b7;
+      --mason-diff-del-bg: rgba(239, 68, 68, 0.15);
+      --mason-diff-del-ink: #fca5a5;
+      --mason-diff-hunk-bg: #1e2026;
+      --mason-diff-hunk-ink: #93c5fd;
+      --mason-avatar-default-bg: #292523;
+      --mason-avatar-default-border: rgba(255, 255, 255, 0.12);
+      --mason-avatar-default-ink: #f3f4f6;
+      --mason-avatar-tone-0-bg: #1e2633;
+      --mason-avatar-tone-0-border: rgba(147, 197, 253, 0.24);
+      --mason-avatar-tone-0-ink: #bfdbfe;
+      --mason-avatar-tone-1-bg: #252034;
+      --mason-avatar-tone-1-border: rgba(196, 181, 253, 0.24);
+      --mason-avatar-tone-1-ink: #ddd6fe;
+      --mason-avatar-tone-2-bg: #182b25;
+      --mason-avatar-tone-2-border: rgba(110, 231, 183, 0.24);
+      --mason-avatar-tone-2-ink: #a7f3d0;
+      --mason-avatar-tone-3-bg: #2e241b;
+      --mason-avatar-tone-3-border: rgba(253, 230, 138, 0.24);
+      --mason-avatar-tone-3-ink: #fde68a;
+      --mason-avatar-tone-4-bg: #2f1d24;
+      --mason-avatar-tone-4-border: rgba(254, 205, 211, 0.24);
+      --mason-avatar-tone-4-ink: #fecdd3;
+      --mason-backdrop-bg: rgba(5, 6, 9, 0.64);
+      --mason-switch-track-off: #17181c;
+      --mason-slider-track-off: #3a3d45;
+      --mason-radio-ring: rgba(255, 255, 255, 0.72);
+    }
+
+    /* --- Dynamic light-dark() Pairs Driven Automatically by color-scheme --- */
+    @supports (color: light-dark(white, black)) {
+      --mason-scrollbar-thumb: light-dark(#96989e, #595d67);
+      --mason-scrollbar-track: light-dark(#ecece9, #111215);
+      --mason-well: light-dark(#eaeae7, #15161a);
+      --mason-well-soft: light-dark(#f0f0ed, #1a1c20);
+      --mason-well-focus: light-dark(#f2f2ef, #121317);
+      --mason-rail-solid: light-dark(#efefec, #141519);
+      --mason-rail-elevated: light-dark(#ffffff, #222429);
+      --mason-rail-active: light-dark(#1f2126, #2e3036);
+      --mason-rail-border: light-dark(#dfdfdc, rgba(255, 255, 255, 0.08));
+      --mason-rail-border-strong: light-dark(#cccdca, rgba(255, 255, 255, 0.14));
+      --mason-rail-ink: light-dark(#16171a, #f3f4f6);
+      --mason-rail-muted: light-dark(#646770, #9397a2);
+      --mason-rail-hover-bg: light-dark(rgba(20, 22, 26, 0.055), rgba(255, 255, 255, 0.055));
+      --mason-rail-bottom-bg: light-dark(#e7e7e4, #101114);
+      --mason-canvas: light-dark(#f3f3f1, #131418);
+      --mason-sheet: light-dark(#ffffff, #23252a);
+      --mason-sheet-header: light-dark(#f7f7f5, #1d1f24);
+      --mason-inspector: light-dark(#efefec, #15161a);
+      --mason-border: light-dark(#e0e0dd, rgba(255, 255, 255, 0.09));
+      --mason-border-strong: light-dark(#cacbc8, rgba(255, 255, 255, 0.15));
+      --mason-divider: light-dark(#e6e6e3, rgba(255, 255, 255, 0.08));
+      --mason-divider-shadow: light-dark(rgba(255, 255, 255, 0.85), rgba(0, 0, 0, 0.55));
+      --mason-subtle: light-dark(#ededeb, #27292f);
+      --mason-hover-bg: light-dark(#e7e7e4, #2e3138);
+      --mason-hover-border: light-dark(#a5a7ae, rgba(255, 255, 255, 0.24));
+      --mason-selection-border: light-dark(#1b1d22, #f3f4f6);
+      --mason-ink: light-dark(#141518, #f3f4f6);
+      --mason-body: light-dark(#363940, #d3d6de);
+      --mason-muted: light-dark(#666a73, #9397a2);
+      --mason-placeholder: light-dark(#7a7e88, #7c808b);
+      --mason-caret: light-dark(#141518, #ffffff);
+      --mason-link: light-dark(#1d4ed8, #93c5fd);
+      --mason-link-hover: light-dark(#1e40af, #bfdbfe);
+      --mason-cta-ink: light-dark(#f5f6f8, #141518);
+      --mason-cta-border: light-dark(#181a1e, rgba(255, 255, 255, 0.92));
+      --mason-cta-disabled-bg: light-dark(#e2e3e0, #26282e);
+      --mason-cta-disabled-border: light-dark(#d0d1ce, rgba(255, 255, 255, 0.08));
+      --mason-cta-disabled-ink: light-dark(#8e9199, #6a6e78);
+      --mason-rail-active-ink: #ffffff;
+      --mason-rail-active-border: light-dark(#181a1e, rgba(255, 255, 255, 0.16));
+      --mason-presence-ring: light-dark(#f3f3f1, #131418);
+      --mason-avatar-ring: light-dark(#ffffff, #1b1d22);
+      --mason-emerald: light-dark(#0a8560, #2fd099);
+      --mason-emerald-bg: light-dark(#e7f9f2, rgba(16, 185, 129, 0.14));
+      --mason-emerald-border: light-dark(#9be8cd, rgba(16, 185, 129, 0.34));
+      --mason-amber: light-dark(#a85d0a, #fbbf24);
+      --mason-amber-title: light-dark(#78350f, #fde68a);
+      --mason-amber-bg: light-dark(#fef9eb, rgba(245, 158, 11, 0.13));
+      --mason-amber-border: light-dark(#f3d27d, rgba(245, 158, 11, 0.32));
+      --mason-lavender: light-dark(#6429c9, #c4b5fd);
+      --mason-lavender-bg: light-dark(#f3effe, rgba(139, 92, 246, 0.15));
+      --mason-lavender-border: light-dark(#d5c6fc, rgba(139, 92, 246, 0.34));
+      --mason-rose: light-dark(#b91c1c, #fca5a5);
+      --mason-rose-bg: light-dark(#fef2f2, rgba(239, 68, 68, 0.13));
+      --mason-rose-border: light-dark(#fecaca, rgba(239, 68, 68, 0.32));
+      --mason-blue: light-dark(#1d4ed8, #93c5fd);
+      --mason-blue-bg: light-dark(#eff6ff, rgba(59, 130, 246, 0.16));
+      --mason-blue-border: light-dark(#bfdbfe, rgba(96, 165, 250, 0.34));
+      --mason-status-thinking: light-dark(#2563eb, #60a5fa);
+      --mason-status-working: light-dark(#d97706, #fbbf24);
+      --mason-status-error: light-dark(#dc2626, #f87171);
+      --mason-status-offline: light-dark(#90949e, #6b6f7a);
+      --mason-diff-line-ink: light-dark(#475569, #a0a5b2);
+      --mason-diff-add-bg: light-dark(#ecfdf5, rgba(16, 185, 129, 0.14));
+      --mason-diff-add-ink: light-dark(#065f46, #6ee7b7);
+      --mason-diff-del-bg: light-dark(#fef2f2, rgba(239, 68, 68, 0.15));
+      --mason-diff-del-ink: light-dark(#991b1b, #fca5a5);
+      --mason-diff-hunk-bg: light-dark(#eceef2, #1e2026);
+      --mason-diff-hunk-ink: light-dark(#334155, #93c5fd);
+      --mason-avatar-default-bg: light-dark(#f2ebe5, #292523);
+      --mason-avatar-default-border: light-dark(#e5d8cd, rgba(255, 255, 255, 0.12));
+      --mason-avatar-default-ink: light-dark(#3a2d24, #f3f4f6);
+      --mason-avatar-tone-0-bg: light-dark(#eaf0fb, #1e2633);
+      --mason-avatar-tone-0-border: light-dark(#cfdcf4, rgba(147, 197, 253, 0.24));
+      --mason-avatar-tone-0-ink: light-dark(#1e3a8a, #bfdbfe);
+      --mason-avatar-tone-1-bg: light-dark(#f0ebfa, #252034);
+      --mason-avatar-tone-1-border: light-dark(#d9cdf3, rgba(196, 181, 253, 0.24));
+      --mason-avatar-tone-1-ink: light-dark(#4c1d95, #ddd6fe);
+      --mason-avatar-tone-2-bg: light-dark(#e6f4ef, #182b25);
+      --mason-avatar-tone-2-border: light-dark(#bce2d4, rgba(110, 231, 183, 0.24));
+      --mason-avatar-tone-2-ink: light-dark(#065f46, #a7f3d0);
+      --mason-avatar-tone-3-bg: light-dark(#fbf0e3, #2e241b);
+      --mason-avatar-tone-3-border: light-dark(#efd5b8, rgba(253, 230, 138, 0.24));
+      --mason-avatar-tone-3-ink: light-dark(#78350f, #fde68a);
+      --mason-avatar-tone-4-bg: light-dark(#fae9ee, #2f1d24);
+      --mason-avatar-tone-4-border: light-dark(#efc9d4, rgba(254, 205, 211, 0.24));
+      --mason-avatar-tone-4-ink: light-dark(#881337, #fecdd3);
+      --mason-backdrop-bg: light-dark(rgba(22, 22, 20, 0.3), rgba(5, 6, 9, 0.64));
+      --mason-switch-track-off: light-dark(#dadad6, #17181c);
+      --mason-slider-track-off: light-dark(#d2d3cf, #3a3d45);
+      --mason-radio-ring: light-dark(#7c8089, rgba(255, 255, 255, 0.74));
+    }
+  }
+
+  /* Reflect explicit <meta name="color-scheme"> override in CSS */
+  :root:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+  :root:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  /* Dark Mode Non-Color Surface Gradients & Carved Shadows ("黑曜石暗夜": Honed Basalt Obsidian) */
+  :root:has(> head > meta[name='color-scheme'][content='dark']),
+  [data-mason-theme='dark'],
+  .mason-surface--stone {
+    color-scheme: dark;
+    --mason-rail-bg: linear-gradient(180deg, #191b1f 0%, #121317 100%);
+    --mason-plate-bg:
+      radial-gradient(
+        125% 75% at 50% 0%,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(255, 255, 255, 0.018) 42%,
+        transparent 70%
+      ),
+      linear-gradient(180deg, #2d2f35 0%, #23252a 36%, #1b1d22 100%);
+    --mason-plate-hover-bg:
+      radial-gradient(
+        125% 75% at 50% 0%,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.025) 44%,
+        transparent 72%
+      ),
+      linear-gradient(180deg, #353840 0%, #2a2c32 36%, #202228 100%);
+    --mason-focus-ring: rgba(243, 244, 246, 0.72);
+    --mason-focus-border: rgba(255, 255, 255, 0.16);
+    --mason-focus-halo: 0 0 0 2px rgba(255, 255, 255, 0.04);
+    --mason-rim-light-hover: rgba(255, 255, 255, 0.22);
+    --mason-rim-light-focus: rgba(255, 255, 255, 0.36);
+    --mason-rim-light-sheen-hover: rgba(255, 255, 255, 0.02);
+    --mason-rim-light-sheen-focus: rgba(255, 255, 255, 0.034);
+    --mason-micro-rim-hover: rgba(255, 255, 255, 0.48);
+    --mason-micro-sheen-hover: rgba(255, 255, 255, 0.095);
+    --mason-switch-rim-selected: rgba(167, 255, 224, 0.68);
+    --mason-bevel:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.55),
+      0 14px 32px -8px rgba(0, 0, 0, 0.52),
+      0 2px 5px rgba(0, 0, 0, 0.36);
+    --mason-bevel-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.58),
+      0 18px 38px -8px rgba(0, 0, 0, 0.62),
+      0 3px 7px rgba(0, 0, 0, 0.42);
+    --mason-key-pressed-shadow:
+      inset 0 2.5px 5px rgba(0, 0, 0, 0.74),
+      inset 0 1px 2px rgba(0, 0, 0, 0.86),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.11),
+      0 1px 1px rgba(0, 0, 0, 0.48);
+    --mason-bevel-strong:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.62),
+      0 28px 60px -12px rgba(0, 0, 0, 0.72),
+      0 6px 16px rgba(0, 0, 0, 0.48);
+    /* Signature carved-in obsidian trough with deep inner top shadow + crisp bottom catch-light */
+    --mason-recess:
+      inset 0 3px 6px rgba(0, 0, 0, 0.72),
+      inset 0 1px 2px rgba(0, 0, 0, 0.84),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+      0 1px 0 rgba(255, 255, 255, 0.09);
+    --mason-recess-focus:
+      inset 0 3.5px 7px rgba(0, 0, 0, 0.78),
+      inset 0 1px 2.5px rgba(0, 0, 0, 0.88),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+      0 1px 0 rgba(255, 255, 255, 0.11);
+    --mason-recess-invalid: var(--mason-recess), var(--mason-invalid-halo);
+    --mason-header-bg: rgba(20, 21, 25, 0.88);
+    --mason-header-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --mason-dialog-bg: linear-gradient(
+      180deg,
+      var(--mason-bs-face-top) 0%,
+      var(--mason-bs-face-mid) 54%,
+      var(--mason-bs-face-bot) 100%
+    );
+    --mason-sheet-face: var(--mason-dialog-bg);
+    --mason-sheet-rim: linear-gradient(
+      180deg,
+      var(--mason-bs-lip-hi) 0%,
+      var(--mason-bs-lip-mid1) 24%,
+      var(--mason-bs-lip-mid2) 70%,
+      var(--mason-bs-lip-lo) 100%
+    );
+    --mason-sheet-crest: rgba(255, 255, 255, 0.24);
+    --mason-sheet-outer-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.56),
+      0 2px 4px rgba(0, 0, 0, 0.54),
+      0 12px 26px -6px rgba(0, 0, 0, 0.58),
+      0 26px 52px -14px rgba(0, 0, 0, 0.68);
+    --mason-sheet-shadow:
+      inset 0 1.5px 2px var(--mason-bs-in-hi),
+      inset 0 -1.5px 2.5px var(--mason-bs-in-lo),
+      var(--mason-sheet-outer-shadow);
+    --mason-sheet-seam: rgba(0, 0, 0, 0.46);
+    --mason-sheet-seam-etch: rgba(255, 255, 255, 0.055);
+    --mason-sheet-footer-bg: linear-gradient(
+      180deg,
+      rgba(10, 11, 14, 0.34) 0%,
+      rgba(8, 9, 12, 0.52) 100%
+    );
+    --mason-sheet-close-bg: rgba(255, 255, 255, 0.065);
+    --mason-sheet-close-border: rgba(255, 255, 255, 0.09);
+    --mason-backdrop-scrim: radial-gradient(
+      ellipse 80% 64% at 50% 28%,
+      rgba(6, 7, 10, 0.52) 0%,
+      rgba(4, 5, 8, 0.74) 100%
+    );
+    --mason-approval-bg: linear-gradient(170deg, rgba(245, 158, 11, 0.13) 0%, #1d1c18 100%);
+    --mason-selected-card-bg:
+      radial-gradient(125% 75% at 50% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 64%),
+      linear-gradient(180deg, #34373e 0%, #26282e 45%, #1d1f24 100%);
+    --mason-selected-card-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 14px 34px rgba(0, 0, 0, 0.58);
+    --mason-kbd-bg: linear-gradient(180deg, #2d3037 0%, #1d1f24 100%);
+    --mason-kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.45);
+    --mason-statusbar-bg: #101114;
+    --mason-radio-well: linear-gradient(180deg, #0b0c0f 0%, #15171c 56%, #22252c 100%);
+    --mason-radio-lip: linear-gradient(180deg, #060709 0%, #14161b 30%, #2d3038 72%, #626673 100%);
+    --mason-radio-shadow:
+      inset 0 4px 7px rgba(0, 0, 0, 0.88),
+      inset 0 1.5px 2.5px rgba(0, 0, 0, 0.95),
+      inset 0 -1px 1.5px rgba(255, 255, 255, 0.14),
+      0 1px 0 rgba(255, 255, 255, 0.14);
+    --mason-radio-shadow-selected:
+      inset 0 4.5px 8px rgba(0, 0, 0, 0.92),
+      inset 0 1.5px 3px rgba(0, 0, 0, 0.96),
+      inset 0 -1px 1.5px rgba(255, 255, 255, 0.18),
+      0 1px 0 rgba(255, 255, 255, 0.16);
+    /* Dark Mode & Stone Panels: Glazed Ceramic Primary CTA + Monolithic Extruded Basalt Button */
+    --mason-cta-bg: var(--mason-ceramic-bg);
+    --mason-cta-lip: var(--mason-ceramic-lip);
+    --mason-cta-hover-bg: var(--mason-ceramic-hover);
+    --mason-cta-shadow: var(--mason-ceramic-shadow);
+    --mason-cta-hover-shadow: var(--mason-ceramic-hover-shadow);
+    --mason-cta-rim-hover: rgba(255, 255, 255, 1);
+    --mason-cta-sheen-hover: rgba(255, 255, 255, 0.82);
+    --mason-secondary-btn-bg: var(--mason-basalt-btn-bg);
+    --mason-secondary-btn-lip: var(--mason-basalt-btn-lip);
+    --mason-secondary-btn-hover: var(--mason-basalt-btn-hover);
+    --mason-secondary-btn-pressed: var(--mason-basalt-btn-pressed);
+    --mason-secondary-btn-border: var(--mason-basalt-btn-border);
+    --mason-secondary-btn-shadow: var(--mason-basalt-btn-shadow);
+    --mason-secondary-btn-hover-shadow: var(--mason-basalt-btn-hover-shadow);
+    /* Directional 3D Volumetric Extruded Button Lighting Palette — Dark Basalt */
+    --mason-bs-face-top: #2f3138;
+    --mason-bs-face-hi: #2f3138;
+    --mason-bs-face-mid: #27292f;
+    --mason-bs-face-bot: #212329;
+    --mason-bs-lip-hi: #4b4f59;
+    --mason-bs-lip-hi-hover: #4b4f59;
+    --mason-bs-lip-mid1: #343740;
+    --mason-bs-lip-mid2: #202228;
+    --mason-bs-lip-lo: #101115;
+    --mason-bs-in-hi: rgba(255, 255, 255, 0.11);
+    --mason-bs-in-hi-hover: rgba(255, 255, 255, 0.11);
+    --mason-bs-in-lo: rgba(0, 0, 0, 0.34);
+    --mason-bs-out-hi: rgba(255, 255, 255, 0.055);
+    --mason-bs-out-hi-hover: rgba(255, 255, 255, 0.055);
+    --mason-bs-crease: rgba(0, 0, 0, 0.52);
+    --mason-bs-cast: rgba(0, 0, 0, 0.42);
+    --mason-obsidian-out-hi: rgba(255, 255, 255, 0.055);
+    --mason-obsidian-crease: rgba(0, 0, 0, 0.52);
+    --mason-obsidian-cast: rgba(0, 0, 0, 0.42);
+    --mason-bp-face-top: #f4f5f7;
+    --mason-bp-face-hi: #f4f5f7;
+    --mason-bp-face-mid: #e9ebef;
+    --mason-bp-face-bot: #dce0e6;
+    --mason-bp-lip-hi: #ffffff;
+    --mason-bp-lip-hi-hover: #ffffff;
+    --mason-bp-lip-mid1: #eaedf2;
+    --mason-bp-lip-mid2: #cfd3dc;
+    --mason-bp-lip-lo: #adb2bc;
+    --mason-bp-in-hi: rgba(255, 255, 255, 0.95);
+    --mason-bp-in-hi-hover: rgba(255, 255, 255, 0.95);
+    --mason-bp-in-lo: rgba(0, 0, 0, 0.12);
+    --mason-bp-out-hi: rgba(255, 255, 255, 0.055);
+    --mason-bp-out-hi-hover: rgba(255, 255, 255, 0.055);
+    --mason-bp-crease: rgba(0, 0, 0, 0.48);
+    --mason-bp-cast: rgba(0, 0, 0, 0.36);
+    --mason-bd-face-top: #3b2529;
+    --mason-bd-face-hi: #3b2529;
+    --mason-bd-face-mid: #311f23;
+    --mason-bd-face-bot: #27191c;
+    --mason-bd-lip-hi: #684148;
+    --mason-bd-lip-hi-hover: #684148;
+    --mason-bd-lip-mid1: #452a2f;
+    --mason-bd-lip-mid2: #28191c;
+    --mason-bd-lip-lo: #160d10;
+    --mason-bd-in-hi: rgba(254, 202, 202, 0.13);
+    --mason-bd-in-hi-hover: rgba(254, 202, 202, 0.13);
+    --mason-bd-in-lo: rgba(0, 0, 0, 0.4);
+    --mason-bd-out-hi: rgba(248, 113, 113, 0.065);
+    --mason-bd-out-hi-hover: rgba(248, 113, 113, 0.065);
+    --mason-bd-crease: rgba(0, 0, 0, 0.52);
+    --mason-bd-cast: rgba(0, 0, 0, 0.42);
+    /* Directional 3D Volumetric Carved Concave Well Lighting Palette — Dark Basalt */
+    --mason-cw-face-lit: #1e2026;
+    --mason-cw-face-mid: #17191e;
+    --mason-cw-face-dark: #121317;
+    --mason-cw-face-focus-lit: #1c1e24;
+    --mason-cw-face-focus-mid: #15171c;
+    --mason-cw-face-focus-dark: #101115;
+    --mason-cw-lip-hi: #3d4049;
+    --mason-cw-lip-focus-hi: #4b4f5a;
+    --mason-cw-lip-mid1: #212329;
+    --mason-cw-lip-mid2: #131418;
+    --mason-cw-lip-lo: #090a0c;
+    --mason-cw-in-deep: rgba(0, 0, 0, 0.74);
+    --mason-cw-in-crease: rgba(0, 0, 0, 0.88);
+    --mason-cw-in-hi: rgba(255, 255, 255, 0.05);
+    --mason-cw-out-hi: rgba(255, 255, 255, 0.032);
+    --mason-micro-face-lit: #20232a;
+    --mason-micro-face-mid: #15171c;
+    --mason-micro-face-dark: #0b0c0f;
+    --mason-micro-lip-hi: #464a54;
+    --mason-micro-lip-mid1: #252830;
+    --mason-micro-lip-mid2: #14161b;
+    --mason-micro-lip-lo: #060709;
+    --mason-micro-in-deep: rgba(0, 0, 0, 0.86);
+    --mason-micro-in-crease: rgba(0, 0, 0, 0.94);
+    --mason-micro-in-hi: rgba(255, 255, 255, 0.075);
+    --mason-micro-out-hi: rgba(255, 255, 255, 0.04);
+    /* Static Extruded Active Pill / Tag / Pagination Keycap Lighting Palette — Dark Basalt */
+    --mason-pill-face-top: #2f3138;
+    --mason-pill-face-mid: #27292f;
+    --mason-pill-face-bot: #212329;
+    --mason-pill-lip-hi: #4b4f59;
+    --mason-pill-lip-mid1: #343740;
+    --mason-pill-lip-mid2: #202228;
+    --mason-pill-lip-lo: #101115;
+    --mason-pill-in-hi: rgba(255, 255, 255, 0.11);
+    --mason-pill-in-lo: rgba(0, 0, 0, 0.34);
+    --mason-pill-out-hi: rgba(255, 255, 255, 0.055);
+    --mason-pill-crease: rgba(0, 0, 0, 0.52);
+    --mason-pill-cast: rgba(0, 0, 0, 0.42);
+    --mason-btn-rim-hover: rgba(255, 255, 255, 0.48);
+    --mason-btn-sheen-hover: rgba(255, 255, 255, 0.115);
+    --mason-btn-ghost-wash: rgba(255, 255, 255, 0.068);
+    --mason-btn-ghost-border: rgba(255, 255, 255, 0.1);
+    --mason-btn-ghost-rim: rgba(255, 255, 255, 0.28);
+    --mason-rail-active-bg:
+      radial-gradient(130% 90% at 50% 0%, rgba(255, 255, 255, 0.13) 0%, transparent 62%),
+      linear-gradient(180deg, #393c43 0%, #2a2c32 50%, #202227 100%);
+    --mason-rail-active-shadow:
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.16),
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.45),
+      0 1px 1.5px rgba(0, 0, 0, 0.52),
+      0 3px 5.5px -1px rgba(0, 0, 0, 0.42);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+      --mason-rail-bg: linear-gradient(180deg, #191b1f 0%, #121317 100%);
+      --mason-plate-bg:
+        radial-gradient(
+          125% 75% at 50% 0%,
+          rgba(255, 255, 255, 0.07) 0%,
+          rgba(255, 255, 255, 0.018) 42%,
+          transparent 70%
+        ),
+        linear-gradient(180deg, #2d2f35 0%, #23252a 36%, #1b1d22 100%);
+      --mason-plate-hover-bg:
+        radial-gradient(
+          125% 75% at 50% 0%,
+          rgba(255, 255, 255, 0.1) 0%,
+          rgba(255, 255, 255, 0.025) 44%,
+          transparent 72%
+        ),
+        linear-gradient(180deg, #353840 0%, #2a2c32 36%, #202228 100%);
+      --mason-focus-ring: rgba(243, 244, 246, 0.72);
+      --mason-focus-border: rgba(255, 255, 255, 0.16);
+      --mason-focus-halo: 0 0 0 2px rgba(255, 255, 255, 0.04);
+      --mason-rim-light-hover: rgba(255, 255, 255, 0.22);
+      --mason-rim-light-focus: rgba(255, 255, 255, 0.36);
+      --mason-rim-light-sheen-hover: rgba(255, 255, 255, 0.02);
+      --mason-rim-light-sheen-focus: rgba(255, 255, 255, 0.034);
+      --mason-micro-rim-hover: rgba(255, 255, 255, 0.48);
+      --mason-micro-sheen-hover: rgba(255, 255, 255, 0.095);
+      --mason-switch-rim-selected: rgba(167, 255, 224, 0.68);
+      --mason-bevel:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.55),
+        0 14px 32px -8px rgba(0, 0, 0, 0.52),
+        0 2px 5px rgba(0, 0, 0, 0.36);
+      --mason-bevel-hover:
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.58),
+        0 18px 38px -8px rgba(0, 0, 0, 0.62),
+        0 3px 7px rgba(0, 0, 0, 0.42);
+      --mason-key-pressed-shadow:
+        inset 0 2.5px 5px rgba(0, 0, 0, 0.74),
+        inset 0 1px 2px rgba(0, 0, 0, 0.86),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.11),
+        0 1px 1px rgba(0, 0, 0, 0.48);
+      --mason-bevel-strong:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.62),
+        0 28px 60px -12px rgba(0, 0, 0, 0.72),
+        0 6px 16px rgba(0, 0, 0, 0.48);
+      --mason-recess:
+        inset 0 3px 6px rgba(0, 0, 0, 0.72),
+        inset 0 1px 2px rgba(0, 0, 0, 0.84),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+        0 1px 0 rgba(255, 255, 255, 0.09);
+      --mason-recess-focus:
+        inset 0 3.5px 7px rgba(0, 0, 0, 0.78),
+        inset 0 1px 2.5px rgba(0, 0, 0, 0.88),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+        0 1px 0 rgba(255, 255, 255, 0.11);
+      --mason-recess-invalid: var(--mason-recess), var(--mason-invalid-halo);
+      --mason-header-bg: rgba(20, 21, 25, 0.88);
+      --mason-header-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --mason-dialog-bg: linear-gradient(
+        180deg,
+        var(--mason-bs-face-top) 0%,
+        var(--mason-bs-face-mid) 54%,
+        var(--mason-bs-face-bot) 100%
+      );
+      --mason-sheet-face: var(--mason-dialog-bg);
+      --mason-sheet-rim: linear-gradient(
+        180deg,
+        var(--mason-bs-lip-hi) 0%,
+        var(--mason-bs-lip-mid1) 24%,
+        var(--mason-bs-lip-mid2) 70%,
+        var(--mason-bs-lip-lo) 100%
+      );
+      --mason-sheet-crest: rgba(255, 255, 255, 0.24);
+      --mason-sheet-outer-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.56),
+        0 2px 4px rgba(0, 0, 0, 0.54),
+        0 12px 26px -6px rgba(0, 0, 0, 0.58),
+        0 26px 52px -14px rgba(0, 0, 0, 0.68);
+      --mason-sheet-shadow:
+        inset 0 1.5px 2px var(--mason-bs-in-hi),
+        inset 0 -1.5px 2.5px var(--mason-bs-in-lo),
+        var(--mason-sheet-outer-shadow);
+      --mason-sheet-seam: rgba(0, 0, 0, 0.46);
+      --mason-sheet-seam-etch: rgba(255, 255, 255, 0.055);
+      --mason-sheet-footer-bg: linear-gradient(
+        180deg,
+        rgba(10, 11, 14, 0.34) 0%,
+        rgba(8, 9, 12, 0.52) 100%
+      );
+      --mason-sheet-close-bg: rgba(255, 255, 255, 0.065);
+      --mason-sheet-close-border: rgba(255, 255, 255, 0.09);
+      --mason-backdrop-scrim: radial-gradient(
+        ellipse 80% 64% at 50% 28%,
+        rgba(6, 7, 10, 0.52) 0%,
+        rgba(4, 5, 8, 0.74) 100%
+      );
+      --mason-approval-bg: linear-gradient(170deg, rgba(245, 158, 11, 0.13) 0%, #1d1c18 100%);
+      --mason-selected-card-bg:
+        radial-gradient(125% 75% at 50% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 64%),
+        linear-gradient(180deg, #34373e 0%, #26282e 45%, #1d1f24 100%);
+      --mason-selected-card-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 14px 34px rgba(0, 0, 0, 0.58);
+      --mason-kbd-bg: linear-gradient(180deg, #2d3037 0%, #1d1f24 100%);
+      --mason-kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.45);
+      --mason-statusbar-bg: #101114;
+      --mason-radio-well: linear-gradient(180deg, #0b0c0f 0%, #15171c 56%, #22252c 100%);
+      --mason-radio-lip: linear-gradient(180deg, #060709 0%, #14161b 30%, #2d3038 72%, #626673 100%);
+      --mason-radio-shadow:
+        inset 0 4px 7px rgba(0, 0, 0, 0.88),
+        inset 0 1.5px 2.5px rgba(0, 0, 0, 0.95),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+      --mason-radio-shadow-selected:
+        inset 0 4.5px 8px rgba(0, 0, 0, 0.92),
+        inset 0 1.5px 3px rgba(0, 0, 0, 0.96),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.18),
+        0 1px 0 rgba(255, 255, 255, 0.16);
+      --mason-cta-bg: var(--mason-ceramic-bg);
+      --mason-cta-lip: var(--mason-ceramic-lip);
+      --mason-cta-hover-bg: var(--mason-ceramic-hover);
+      --mason-cta-shadow: var(--mason-ceramic-shadow);
+      --mason-cta-hover-shadow: var(--mason-ceramic-hover-shadow);
+      --mason-cta-rim-hover: rgba(255, 255, 255, 1);
+      --mason-cta-sheen-hover: rgba(255, 255, 255, 0.82);
+      --mason-secondary-btn-bg: var(--mason-basalt-btn-bg);
+      --mason-secondary-btn-lip: var(--mason-basalt-btn-lip);
+      --mason-secondary-btn-hover: var(--mason-basalt-btn-hover);
+      --mason-secondary-btn-pressed: var(--mason-basalt-btn-pressed);
+      --mason-secondary-btn-border: var(--mason-basalt-btn-border);
+      --mason-secondary-btn-shadow: var(--mason-basalt-btn-shadow);
+      --mason-secondary-btn-hover-shadow: var(--mason-basalt-btn-hover-shadow);
+      --mason-bs-face-top: #2f3138;
+      --mason-bs-face-hi: #2f3138;
+      --mason-bs-face-mid: #27292f;
+      --mason-bs-face-bot: #212329;
+      --mason-bs-lip-hi: #4b4f59;
+      --mason-bs-lip-hi-hover: #4b4f59;
+      --mason-bs-lip-mid1: #343740;
+      --mason-bs-lip-mid2: #202228;
+      --mason-bs-lip-lo: #101115;
+      --mason-bs-in-hi: rgba(255, 255, 255, 0.11);
+      --mason-bs-in-hi-hover: rgba(255, 255, 255, 0.11);
+      --mason-bs-in-lo: rgba(0, 0, 0, 0.34);
+      --mason-bs-out-hi: rgba(255, 255, 255, 0.055);
+      --mason-bs-out-hi-hover: rgba(255, 255, 255, 0.055);
+      --mason-bs-crease: rgba(0, 0, 0, 0.52);
+      --mason-bs-cast: rgba(0, 0, 0, 0.42);
+      --mason-obsidian-out-hi: rgba(255, 255, 255, 0.055);
+      --mason-obsidian-crease: rgba(0, 0, 0, 0.52);
+      --mason-obsidian-cast: rgba(0, 0, 0, 0.42);
+      --mason-bp-face-top: #f4f5f7;
+      --mason-bp-face-hi: #f4f5f7;
+      --mason-bp-face-mid: #e9ebef;
+      --mason-bp-face-bot: #dce0e6;
+      --mason-bp-lip-hi: #ffffff;
+      --mason-bp-lip-hi-hover: #ffffff;
+      --mason-bp-lip-mid1: #eaedf2;
+      --mason-bp-lip-mid2: #cfd3dc;
+      --mason-bp-lip-lo: #adb2bc;
+      --mason-bp-in-hi: rgba(255, 255, 255, 0.95);
+      --mason-bp-in-hi-hover: rgba(255, 255, 255, 0.95);
+      --mason-bp-in-lo: rgba(0, 0, 0, 0.12);
+      --mason-bp-out-hi: rgba(255, 255, 255, 0.055);
+      --mason-bp-out-hi-hover: rgba(255, 255, 255, 0.055);
+      --mason-bp-crease: rgba(0, 0, 0, 0.48);
+      --mason-bp-cast: rgba(0, 0, 0, 0.36);
+      --mason-bd-face-top: #3b2529;
+      --mason-bd-face-hi: #3b2529;
+      --mason-bd-face-mid: #311f23;
+      --mason-bd-face-bot: #27191c;
+      --mason-bd-lip-hi: #684148;
+      --mason-bd-lip-hi-hover: #684148;
+      --mason-bd-lip-mid1: #452a2f;
+      --mason-bd-lip-mid2: #28191c;
+      --mason-bd-lip-lo: #160d10;
+      --mason-bd-in-hi: rgba(254, 202, 202, 0.13);
+      --mason-bd-in-hi-hover: rgba(254, 202, 202, 0.13);
+      --mason-bd-in-lo: rgba(0, 0, 0, 0.4);
+      --mason-bd-out-hi: rgba(248, 113, 113, 0.065);
+      --mason-bd-out-hi-hover: rgba(248, 113, 113, 0.065);
+      --mason-bd-crease: rgba(0, 0, 0, 0.52);
+      --mason-bd-cast: rgba(0, 0, 0, 0.42);
+      --mason-cw-face-lit: #1e2026;
+      --mason-cw-face-mid: #17191e;
+      --mason-cw-face-dark: #121317;
+      --mason-cw-face-focus-lit: #1c1e24;
+      --mason-cw-face-focus-mid: #15171c;
+      --mason-cw-face-focus-dark: #101115;
+      --mason-cw-lip-hi: #3d4049;
+      --mason-cw-lip-focus-hi: #4b4f5a;
+      --mason-cw-lip-mid1: #212329;
+      --mason-cw-lip-mid2: #131418;
+      --mason-cw-lip-lo: #090a0c;
+      --mason-cw-in-deep: rgba(0, 0, 0, 0.74);
+      --mason-cw-in-crease: rgba(0, 0, 0, 0.88);
+      --mason-cw-in-hi: rgba(255, 255, 255, 0.05);
+      --mason-cw-out-hi: rgba(255, 255, 255, 0.032);
+      --mason-micro-face-lit: #20232a;
+      --mason-micro-face-mid: #15171c;
+      --mason-micro-face-dark: #0b0c0f;
+      --mason-micro-lip-hi: #464a54;
+      --mason-micro-lip-mid1: #252830;
+      --mason-micro-lip-mid2: #14161b;
+      --mason-micro-lip-lo: #060709;
+      --mason-micro-in-deep: rgba(0, 0, 0, 0.86);
+      --mason-micro-in-crease: rgba(0, 0, 0, 0.94);
+      --mason-micro-in-hi: rgba(255, 255, 255, 0.075);
+      --mason-micro-out-hi: rgba(255, 255, 255, 0.04);
+      --mason-pill-face-top: #2f3138;
+      --mason-pill-face-mid: #27292f;
+      --mason-pill-face-bot: #212329;
+      --mason-pill-lip-hi: #4b4f59;
+      --mason-pill-lip-mid1: #343740;
+      --mason-pill-lip-mid2: #202228;
+      --mason-pill-lip-lo: #101115;
+      --mason-pill-in-hi: rgba(255, 255, 255, 0.11);
+      --mason-pill-in-lo: rgba(0, 0, 0, 0.34);
+      --mason-pill-out-hi: rgba(255, 255, 255, 0.055);
+      --mason-pill-crease: rgba(0, 0, 0, 0.52);
+      --mason-pill-cast: rgba(0, 0, 0, 0.42);
+      --mason-btn-rim-hover: rgba(255, 255, 255, 0.48);
+      --mason-btn-sheen-hover: rgba(255, 255, 255, 0.115);
+      --mason-btn-ghost-wash: rgba(255, 255, 255, 0.068);
+      --mason-btn-ghost-border: rgba(255, 255, 255, 0.1);
+      --mason-btn-ghost-rim: rgba(255, 255, 255, 0.28);
+      --mason-rail-active-bg:
+        radial-gradient(130% 90% at 50% 0%, rgba(255, 255, 255, 0.13) 0%, transparent 62%),
+        linear-gradient(180deg, #393c43 0%, #2a2c32 50%, #202227 100%);
+      --mason-rail-active-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.16),
+        inset 0 -1.5px 2px rgba(0, 0, 0, 0.45),
+        0 1px 1.5px rgba(0, 0, 0, 0.52),
+        0 3px 5.5px -1px rgba(0, 0, 0, 0.42);
+    }
+  }
+
+  /* Scoped Light Subtree Override (forces Porcelain & Obsidian even inside Dark page) */
+  [data-mason-theme='light'] {
+    color-scheme: light;
+    --mason-rail-bg: linear-gradient(180deg, #f2f2ef 0%, #eaeae6 100%);
+    --mason-plate-bg: linear-gradient(180deg, #ffffff 0%, #fafaf8 100%);
+    --mason-plate-hover-bg: linear-gradient(180deg, #ffffff 0%, #f4f4f1 100%);
+    --mason-focus-ring: rgba(0, 0, 0, 0.68);
+    --mason-focus-border: rgba(0, 0, 0, 0.18);
+    --mason-focus-halo: 0 0 0 2px rgba(0, 0, 0, 0.045);
+    --mason-rim-light-hover: rgba(0, 0, 0, 0.17);
+    --mason-rim-light-focus: rgba(0, 0, 0, 0.28);
+    --mason-rim-light-sheen-hover: rgba(255, 255, 255, 0.38);
+    --mason-rim-light-sheen-focus: rgba(255, 255, 255, 0.58);
+    --mason-micro-rim-hover: rgba(0, 0, 0, 0.3);
+    --mason-micro-sheen-hover: rgba(255, 255, 255, 0.72);
+    --mason-switch-rim-selected: rgba(167, 255, 224, 0.62);
+    --mason-bevel:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 0 rgba(20, 22, 26, 0.05),
+      0 3px 12px rgba(15, 16, 20, 0.055),
+      0 1px 2px rgba(15, 16, 20, 0.045);
+    --mason-bevel-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -1px 0 rgba(20, 22, 26, 0.06),
+      0 8px 20px -4px rgba(15, 16, 20, 0.095),
+      0 2px 4px rgba(15, 16, 20, 0.05);
+    --mason-key-pressed-shadow:
+      inset 0 2px 4px rgba(15, 17, 22, 0.17),
+      inset 0 1px 1.5px rgba(15, 17, 22, 0.12),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.72),
+      0 0.5px 1px rgba(15, 16, 20, 0.08);
+    --mason-bevel-strong:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 24px 56px -10px rgba(15, 16, 20, 0.16),
+      0 4px 12px rgba(15, 16, 20, 0.07);
+    --mason-recess:
+      inset 0 2px 5px rgba(0, 0, 0, 0.11),
+      inset 0 1px 2px rgba(0, 0, 0, 0.08),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.94),
+      0 1px 0 rgba(255, 255, 255, 0.8);
+    --mason-recess-focus:
+      inset 0 2.5px 5.5px rgba(0, 0, 0, 0.115),
+      inset 0 1px 2px rgba(0, 0, 0, 0.085),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.95),
+      0 1px 0 rgba(255, 255, 255, 0.84);
+    --mason-recess-invalid: var(--mason-recess), var(--mason-invalid-halo);
+    --mason-header-bg: rgba(248, 248, 246, 0.88);
+    --mason-header-bevel: inset 0 -1px 0 rgba(15, 16, 20, 0.045);
+    --mason-dialog-bg: linear-gradient(
+      180deg,
+      var(--mason-bs-face-top) 0%,
+      var(--mason-bs-face-mid) 54%,
+      var(--mason-bs-face-bot) 100%
+    );
+    --mason-sheet-face: var(--mason-dialog-bg);
+    --mason-sheet-rim: linear-gradient(
+      180deg,
+      var(--mason-bs-lip-hi) 0%,
+      var(--mason-bs-lip-mid1) 24%,
+      var(--mason-bs-lip-mid2) 70%,
+      var(--mason-bs-lip-lo) 100%
+    );
+    --mason-sheet-crest: rgba(255, 255, 255, 0.95);
+    --mason-sheet-outer-shadow:
+      0 0 0 0.5px rgba(24, 23, 20, 0.1),
+      0 2px 4px rgba(24, 23, 20, 0.11),
+      0 12px 24px -6px rgba(24, 23, 20, 0.14),
+      0 26px 50px -14px rgba(24, 23, 20, 0.18);
+    --mason-sheet-shadow:
+      inset 0 1.5px 2px var(--mason-bs-in-hi),
+      inset 0 -1.5px 2.5px var(--mason-bs-in-lo),
+      var(--mason-sheet-outer-shadow);
+    --mason-sheet-seam: rgba(24, 24, 22, 0.075);
+    --mason-sheet-seam-etch: rgba(255, 255, 255, 0.86);
+    --mason-sheet-footer-bg: linear-gradient(
+      180deg,
+      rgba(24, 24, 22, 0.018) 0%,
+      rgba(24, 24, 22, 0.042) 100%
+    );
+    --mason-sheet-close-bg: rgba(24, 24, 22, 0.045);
+    --mason-sheet-close-border: rgba(24, 24, 22, 0.085);
+    --mason-backdrop-scrim: radial-gradient(
+      ellipse 80% 64% at 50% 28%,
+      rgba(24, 24, 22, 0.16) 0%,
+      rgba(18, 18, 16, 0.34) 100%
+    );
+    --mason-approval-bg: linear-gradient(180deg, #fffdf5 0%, #fef7e0 100%);
+    --mason-selected-card-bg: linear-gradient(180deg, #ffffff 0%, #f6f6f3 100%);
+    --mason-selected-card-shadow: inset 0 1px 0 #ffffff, 0 12px 28px rgba(15, 16, 20, 0.1);
+    --mason-kbd-bg: linear-gradient(180deg, #ffffff 0%, #eeeeea 100%);
+    --mason-kbd-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(15, 16, 20, 0.08);
+    --mason-statusbar-bg: #ebebe8;
+    --mason-radio-well: linear-gradient(180deg, #d7d7d5 0%, #e5e5e3 55%, #f3f3f1 100%);
+    --mason-radio-lip: linear-gradient(180deg, #b5b5b3 0%, #cfcfcd 34%, #ebebea 74%, #ffffff 100%);
+    --mason-radio-shadow:
+      inset 0 3.5px 6px rgba(0, 0, 0, 0.2),
+      inset 0 1px 2px rgba(0, 0, 0, 0.24),
+      inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.88),
+      0 1px 0 rgba(255, 255, 255, 0.96);
+    --mason-radio-shadow-selected:
+      inset 0 4px 7px rgba(0, 0, 0, 0.24),
+      inset 0 1px 2.5px rgba(0, 0, 0, 0.28),
+      inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.9),
+      0 1px 0 rgba(255, 255, 255, 0.96);
+    --mason-cta-bg: var(--mason-stone-btn-bg);
+    --mason-cta-lip: var(--mason-stone-btn-lip);
+    --mason-cta-hover-bg: var(--mason-stone-hover);
+    --mason-cta-shadow: var(--mason-obsidian-cta-shadow);
+    --mason-cta-hover-shadow: var(--mason-obsidian-cta-hover-shadow);
+    --mason-cta-rim-hover: rgba(255, 255, 255, 0.54);
+    --mason-cta-sheen-hover: rgba(255, 255, 255, 0.14);
+    --mason-secondary-btn-bg: var(--mason-porcelain-btn-bg);
+    --mason-secondary-btn-lip: var(--mason-porcelain-btn-lip);
+    --mason-secondary-btn-hover: var(--mason-plate-hover-bg);
+    --mason-secondary-btn-pressed: linear-gradient(180deg, #e7e7e4 0%, #efefe9 100%);
+    --mason-secondary-btn-border: var(--mason-border-strong);
+    --mason-secondary-btn-shadow: var(--mason-porcelain-btn-shadow);
+    --mason-secondary-btn-hover-shadow: var(--mason-porcelain-btn-hover-shadow);
+    /* Directional 3D Volumetric Extruded Button Lighting Palette — Light Mode */
+    --mason-bs-face-top: #faf9f6;
+    --mason-bs-face-hi: #faf9f6;
+    --mason-bs-face-mid: #f2f1ec;
+    --mason-bs-face-bot: #eae8e2;
+    --mason-bs-lip-hi: #ffffff;
+    --mason-bs-lip-hi-hover: #ffffff;
+    --mason-bs-lip-mid1: #f2f1ec;
+    --mason-bs-lip-mid2: #dddbd4;
+    --mason-bs-lip-lo: #c7c4bc;
+    --mason-bs-in-hi: rgba(255, 255, 255, 0.96);
+    --mason-bs-in-hi-hover: rgba(255, 255, 255, 0.96);
+    --mason-bs-in-lo: rgba(30, 28, 22, 0.068);
+    --mason-bs-out-hi: rgba(255, 255, 255, 0.88);
+    --mason-bs-out-hi-hover: rgba(255, 255, 255, 0.88);
+    --mason-bs-crease: rgba(24, 23, 20, 0.11);
+    --mason-bs-cast: rgba(24, 23, 20, 0.11);
+    --mason-obsidian-out-hi: rgba(255, 255, 255, 0.84);
+    --mason-obsidian-crease: rgba(15, 16, 20, 0.25);
+    --mason-obsidian-cast: rgba(15, 16, 20, 0.23);
+    --mason-bp-face-top: #32343b;
+    --mason-bp-face-hi: #32343b;
+    --mason-bp-face-mid: #25272d;
+    --mason-bp-face-bot: #1a1c21;
+    --mason-bp-lip-hi: #545863;
+    --mason-bp-lip-hi-hover: #545863;
+    --mason-bp-lip-mid1: #343740;
+    --mason-bp-lip-mid2: #1c1e23;
+    --mason-bp-lip-lo: #0d0e11;
+    --mason-bp-in-hi: rgba(255, 255, 255, 0.16);
+    --mason-bp-in-hi-hover: rgba(255, 255, 255, 0.16);
+    --mason-bp-in-lo: rgba(0, 0, 0, 0.44);
+    --mason-bp-out-hi: rgba(255, 255, 255, 0.82);
+    --mason-bp-out-hi-hover: rgba(255, 255, 255, 0.82);
+    --mason-bp-crease: rgba(15, 16, 20, 0.25);
+    --mason-bp-cast: rgba(15, 16, 20, 0.23);
+    --mason-bd-face-top: #fcf5f5;
+    --mason-bd-face-hi: #fcf5f5;
+    --mason-bd-face-mid: #f7ebeb;
+    --mason-bd-face-bot: #efe0e0;
+    --mason-bd-lip-hi: #ffffff;
+    --mason-bd-lip-hi-hover: #ffffff;
+    --mason-bd-lip-mid1: #f5e5e5;
+    --mason-bd-lip-mid2: #e2c8c8;
+    --mason-bd-lip-lo: #cca9a9;
+    --mason-bd-in-hi: rgba(255, 255, 255, 0.94);
+    --mason-bd-in-hi-hover: rgba(255, 255, 255, 0.94);
+    --mason-bd-in-lo: rgba(153, 27, 27, 0.08);
+    --mason-bd-out-hi: rgba(255, 255, 255, 0.86);
+    --mason-bd-out-hi-hover: rgba(255, 255, 255, 0.86);
+    --mason-bd-crease: rgba(127, 29, 29, 0.14);
+    --mason-bd-cast: rgba(127, 29, 29, 0.12);
+    /* Directional 3D Volumetric Carved Concave Well Lighting Palette — Light Mode */
+    --mason-cw-face-lit: #f1f1ef;
+    --mason-cw-face-mid: #eaeae8;
+    --mason-cw-face-dark: #e2e2e0;
+    --mason-cw-face-focus-lit: #f5f5f3;
+    --mason-cw-face-focus-mid: #efefed;
+    --mason-cw-face-focus-dark: #e7e7e5;
+    --mason-cw-lip-hi: #faf9f6;
+    --mason-cw-lip-focus-hi: #ffffff;
+    --mason-cw-lip-mid1: #e8e7e4;
+    --mason-cw-lip-mid2: #d6d6d3;
+    --mason-cw-lip-lo: #c2c2bf;
+    --mason-cw-in-deep: rgba(0, 0, 0, 0.105);
+    --mason-cw-in-crease: rgba(0, 0, 0, 0.13);
+    --mason-cw-in-hi: rgba(255, 255, 255, 0.65);
+    --mason-cw-out-hi: rgba(255, 255, 255, 0.68);
+    --mason-micro-face-lit: #f2f2f0;
+    --mason-micro-face-mid: #e3e3e1;
+    --mason-micro-face-dark: #d4d4d2;
+    --mason-micro-lip-hi: #ffffff;
+    --mason-micro-lip-mid1: #e9e9e7;
+    --mason-micro-lip-mid2: #cccccc;
+    --mason-micro-lip-lo: #b0b0ae;
+    --mason-micro-in-deep: rgba(0, 0, 0, 0.21);
+    --mason-micro-in-crease: rgba(0, 0, 0, 0.25);
+    --mason-micro-in-hi: rgba(255, 255, 255, 0.88);
+    --mason-micro-out-hi: rgba(255, 255, 255, 0.94);
+    /* Static Extruded Active Pill / Tag / Pagination Keycap Lighting Palette — Light Mode (Honed Obsidian) */
+    --mason-pill-face-top: #32343b;
+    --mason-pill-face-mid: #25272d;
+    --mason-pill-face-bot: #1a1c21;
+    --mason-pill-lip-hi: #545863;
+    --mason-pill-lip-mid1: #343740;
+    --mason-pill-lip-mid2: #1c1e23;
+    --mason-pill-lip-lo: #0d0e11;
+    --mason-pill-in-hi: rgba(255, 255, 255, 0.16);
+    --mason-pill-in-lo: rgba(0, 0, 0, 0.44);
+    --mason-pill-out-hi: rgba(255, 255, 255, 0.52);
+    --mason-pill-crease: rgba(15, 16, 20, 0.25);
+    --mason-pill-cast: rgba(15, 16, 20, 0.22);
+    --mason-btn-rim-hover: rgba(15, 16, 20, 0.36);
+    --mason-btn-sheen-hover: rgba(15, 16, 20, 0.042);
+    --mason-btn-ghost-wash: rgba(15, 16, 20, 0.052);
+    --mason-btn-ghost-border: rgba(15, 16, 20, 0.09);
+    --mason-btn-ghost-rim: rgba(15, 16, 20, 0.24);
+    --mason-rail-active-bg: var(--mason-stone-bg);
+    --mason-rail-active-shadow:
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.2),
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.48),
+      0 1px 1.5px rgba(0, 0, 0, 0.34),
+      0 2.5px 4.5px -1px rgba(0, 0, 0, 0.26);
+  }
+
+  /* Re-bind light-dark() on scoped subtrees AND stone hardware surfaces so controls nested inside a dark stone panel automatically adopt Dark obsidian wells & ceramic CTAs! */
+  @supports (color: light-dark(white, black)) {
+    [data-mason-theme='light'],
+    [data-mason-theme='dark'],
+    .mason-surface--stone {
+      --mason-well: light-dark(#eaeae7, #15161a);
+      --mason-well-soft: light-dark(#f0f0ed, #1a1c20);
+      --mason-well-focus: light-dark(#f2f2ef, #121317);
+      --mason-rail-solid: light-dark(#efefec, #141519);
+      --mason-rail-border: light-dark(#dfdfdc, rgba(255, 255, 255, 0.08));
+      --mason-rail-border-strong: light-dark(#cccdca, rgba(255, 255, 255, 0.14));
+      --mason-rail-ink: light-dark(#16171a, #f3f4f6);
+      --mason-rail-muted: light-dark(#646770, #9397a2);
+      --mason-rail-hover-bg: light-dark(rgba(20, 22, 26, 0.055), rgba(255, 255, 255, 0.055));
+      --mason-canvas: light-dark(#f3f3f1, #131418);
+      --mason-sheet: light-dark(#ffffff, #23252a);
+      --mason-sheet-header: light-dark(#f7f7f5, #1d1f24);
+      --mason-inspector: light-dark(#efefec, #15161a);
+      --mason-border: light-dark(#e0e0dd, rgba(255, 255, 255, 0.09));
+      --mason-border-strong: light-dark(#cacbc8, rgba(255, 255, 255, 0.15));
+      --mason-divider: light-dark(#e6e6e3, rgba(255, 255, 255, 0.08));
+      --mason-divider-shadow: light-dark(rgba(255, 255, 255, 0.85), rgba(0, 0, 0, 0.55));
+      --mason-subtle: light-dark(#ededeb, #27292f);
+      --mason-hover-bg: light-dark(#e7e7e4, #2e3138);
+      --mason-hover-border: light-dark(#a5a7ae, rgba(255, 255, 255, 0.24));
+      --mason-selection-border: light-dark(#1b1d22, #f3f4f6);
+      --mason-ink: light-dark(#141518, #f3f4f6);
+      --mason-body: light-dark(#363940, #d3d6de);
+      --mason-muted: light-dark(#666a73, #9397a2);
+      --mason-placeholder: light-dark(#7a7e88, #7c808b);
+      --mason-caret: light-dark(#141518, #ffffff);
+      --mason-link: light-dark(#1d4ed8, #93c5fd);
+      --mason-cta-ink: light-dark(#f5f6f8, #141518);
+      --mason-cta-border: light-dark(#181a1e, rgba(255, 255, 255, 0.92));
+      --mason-rail-active-border: light-dark(#181a1e, rgba(255, 255, 255, 0.16));
+      --mason-emerald: light-dark(#0a8560, #2fd099);
+      --mason-emerald-bg: light-dark(#e7f9f2, rgba(16, 185, 129, 0.14));
+      --mason-emerald-border: light-dark(#9be8cd, rgba(16, 185, 129, 0.34));
+      --mason-amber: light-dark(#a85d0a, #fbbf24);
+      --mason-amber-title: light-dark(#78350f, #fde68a);
+      --mason-amber-bg: light-dark(#fef9eb, rgba(245, 158, 11, 0.13));
+      --mason-amber-border: light-dark(#f3d27d, rgba(245, 158, 11, 0.32));
+      --mason-lavender: light-dark(#6429c9, #c4b5fd);
+      --mason-lavender-bg: light-dark(#f3effe, rgba(139, 92, 246, 0.15));
+      --mason-lavender-border: light-dark(#d5c6fc, rgba(139, 92, 246, 0.34));
+      --mason-rose: light-dark(#b91c1c, #fca5a5);
+      --mason-rose-bg: light-dark(#fef2f2, rgba(239, 68, 68, 0.13));
+      --mason-rose-border: light-dark(#fecaca, rgba(239, 68, 68, 0.32));
+      --mason-blue: light-dark(#1d4ed8, #93c5fd);
+      --mason-blue-bg: light-dark(#eff6ff, rgba(59, 130, 246, 0.16));
+      --mason-blue-border: light-dark(#bfdbfe, rgba(96, 165, 250, 0.34));
+      --mason-diff-line-ink: light-dark(#475569, #a0a5b2);
+      --mason-diff-add-bg: light-dark(#ecfdf5, rgba(16, 185, 129, 0.14));
+      --mason-diff-add-ink: light-dark(#065f46, #6ee7b7);
+      --mason-diff-del-bg: light-dark(#fef2f2, rgba(239, 68, 68, 0.15));
+      --mason-diff-del-ink: light-dark(#991b1b, #fca5a5);
+      --mason-diff-hunk-bg: light-dark(#eceef2, #1e2026);
+      --mason-diff-hunk-ink: light-dark(#334155, #93c5fd);
+      --mason-switch-track-off: light-dark(#dadad6, #17181c);
+      --mason-slider-track-off: light-dark(#d2d3cf, #3a3d45);
+      --mason-radio-ring: light-dark(#7c8089, rgba(255, 255, 255, 0.74));
+    }
+
+    [data-mason-theme='light'],
+    [data-mason-theme='dark'] {
+      color: var(--mason-ink);
+      background: var(--mason-canvas);
+    }
+  }
+}

@@ -1,0 +1,641 @@
+/* ==========================================================================
+   Mason UI — Button & IconButton Styles (@layer mason.components)
+   120fps Directional 3D Volumetric Extruded Stone Lighting:
+   The entire relief illumination (outer stone-slope bloom, honed inner bevel,
+   chamfer gradient angle, diffuse face tilt, and opposite grounded shadow)
+   moves smoothly as one physical overhead light source following the pointer.
+   Zero separate border ring, zero upward hover bounce, zero filter blur.
+   ========================================================================== */
+
+@layer mason.components {
+  /* --- ToggleButtonGroup (Carved Tracking Trough + Static Extruded Stone Active Pills) --- */
+  .mason-toggle-group {
+    --mason-rim-power: 0%;
+    --mason-lx: 0;
+    --mason-ly: 1;
+    --mason-light-angle: 0deg;
+    display: inline-flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 3px;
+    max-inline-size: 100%;
+    border-radius: var(--mason-radius-md);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-face-lit) 0%,
+        var(--mason-cw-face-mid) 48%,
+        var(--mason-cw-face-dark) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-lip-hi) 0%,
+        var(--mason-cw-lip-mid1) 32%,
+        var(--mason-cw-lip-mid2) 76%,
+        var(--mason-cw-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
+        var(--mason-cw-in-deep),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-in-crease),
+      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
+        var(--mason-cw-in-hi),
+      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-out-hi);
+  }
+
+  .mason-toggle-group[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+
+  .mason-toggle-item {
+    --mason-extrude: 0;
+    --mason-extrude-mix: 0%;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: calc(var(--mason-h-md) - 6px);
+    padding: 0 11px;
+    border-radius: calc(var(--mason-radius-md) - 3px);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--mason-pill-face-top) var(--mason-extrude-mix), transparent) 0%,
+        color-mix(in srgb, var(--mason-pill-face-mid) var(--mason-extrude-mix), transparent) 54%,
+        color-mix(in srgb, var(--mason-pill-face-bot) var(--mason-extrude-mix), transparent) 100%
+      ) padding-box,
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--mason-pill-lip-hi) var(--mason-extrude-mix), transparent) 0%,
+        color-mix(in srgb, var(--mason-pill-lip-mid1) var(--mason-extrude-mix), transparent) 24%,
+        color-mix(in srgb, var(--mason-pill-lip-mid2) var(--mason-extrude-mix), transparent) 70%,
+        color-mix(in srgb, var(--mason-pill-lip-lo) var(--mason-extrude-mix), transparent) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 calc(var(--mason-extrude) * 1.5px) calc(var(--mason-extrude) * 2px)
+        color-mix(in srgb, var(--mason-pill-in-hi) var(--mason-extrude-mix), transparent),
+      inset 0 calc(var(--mason-extrude) * -1.5px) calc(var(--mason-extrude) * 2.5px)
+        color-mix(in srgb, var(--mason-pill-in-lo) var(--mason-extrude-mix), transparent),
+      0 calc(var(--mason-extrude) * -1.5px) calc(var(--mason-extrude) * 3px)
+        color-mix(in srgb, var(--mason-pill-out-hi) var(--mason-extrude-mix), transparent),
+      0 calc(var(--mason-extrude) * 1px) calc(var(--mason-extrude) * 1.5px)
+        color-mix(in srgb, var(--mason-pill-crease) var(--mason-extrude-mix), transparent),
+      0 calc(var(--mason-extrude) * 3px) calc(var(--mason-extrude) * 5.5px)
+        calc(var(--mason-extrude) * -1px)
+        color-mix(in srgb, var(--mason-pill-cast) var(--mason-extrude-mix), transparent);
+    color: var(--mason-muted);
+    font-family: var(--mason-font-sans);
+    font-size: var(--mason-fs-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition:
+      color var(--mason-dur-enter) var(--mason-ease-out),
+      transform 110ms var(--mason-ease-out),
+      --mason-extrude 250ms var(--mason-ease-depth),
+      --mason-extrude-mix 250ms var(--mason-ease-depth);
+  }
+
+  .mason-toggle-item--sm {
+    height: calc(var(--mason-h-sm) - 4px);
+    padding: 0 10px;
+    font-size: var(--mason-fs-sm);
+    border-radius: calc(var(--mason-radius-sm) - 2px);
+  }
+
+  .mason-toggle-item--lg {
+    height: calc(var(--mason-h-lg) - 6px);
+    padding: 0 14px;
+    font-size: var(--mason-fs-md);
+  }
+
+  .mason-toggle-item--icon {
+    padding: 0;
+    aspect-ratio: 1;
+  }
+
+  .mason-toggle-item svg {
+    flex-shrink: 0;
+    stroke-width: 1.75;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-toggle-item:not(.is-selected):not([data-disabled]):hover {
+      color: var(--mason-ink);
+    }
+  }
+
+  .mason-toggle-item:not([data-disabled]):active,
+  .mason-toggle-item[data-pressed]:not([data-disabled]) {
+    transform: scale(0.955);
+  }
+
+  /* Active item inside ToggleButtonGroup smoothly extrudes out of the carved track */
+  .mason-toggle-item.is-selected,
+  .mason-toggle-item[data-selected] {
+    --mason-extrude: 1;
+    --mason-extrude-mix: 100%;
+    color: var(--mason-rail-active-ink);
+    font-weight: 600;
+  }
+
+  .mason-toggle-item[data-focus-visible] {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .mason-toggle-item[data-disabled] {
+    opacity: var(--mason-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* --- Button & IconButton Base --- */
+  .mason-btn {
+    --mason-rim-power: 0%;
+    --mason-carve: 0;
+    --mason-carve-mix: 0%;
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: var(--mason-font-sans);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+    border-radius: var(--mason-radius-md);
+    border: 1px solid transparent;
+    overflow: hidden;
+    transition:
+      transform var(--mason-dur-press-out) var(--mason-ease-depth),
+      --mason-carve var(--mason-dur-press-out) var(--mason-ease-depth),
+      --mason-carve-mix var(--mason-dur-press-out) var(--mason-ease-depth),
+      --mason-rim-power 260ms var(--mason-ease-out),
+      border-color 180ms var(--mason-ease-out),
+      color 160ms var(--mason-ease-out),
+      opacity 160ms var(--mason-ease-out);
+  }
+
+  .mason-btn svg {
+    flex-shrink: 0;
+    stroke-width: 1.75;
+    transition:
+      transform 160ms var(--mason-ease-out),
+      color 220ms var(--mason-ease-out),
+      filter 220ms var(--mason-ease-out);
+  }
+
+  .mason-btn[data-focus-visible],
+  .mason-btn:focus-visible {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .mason-btn:disabled,
+  .mason-btn[data-disabled] {
+    --mason-rim-power: 0%;
+    cursor: not-allowed;
+    opacity: var(--mason-disabled-opacity);
+  }
+
+  .mason-btn--sm {
+    height: var(--mason-h-sm);
+    padding: 0 var(--mason-px-sm);
+    font-size: var(--mason-fs-sm);
+    border-radius: var(--mason-radius-sm);
+  }
+
+  .mason-btn--md {
+    height: var(--mason-control-h);
+    padding: 0 var(--mason-px-md);
+    font-size: var(--mason-fs-md);
+    border-radius: var(--mason-radius-md);
+  }
+
+  .mason-btn--lg {
+    height: var(--mason-h-lg);
+    padding: 0 var(--mason-px-lg);
+    font-size: var(--mason-fs-lg);
+    border-radius: var(--mason-radius-md);
+  }
+
+  .mason-btn--icon.mason-btn--sm {
+    width: var(--mason-h-sm);
+    padding: 0;
+  }
+
+  .mason-btn--icon.mason-btn--md {
+    width: var(--mason-control-h);
+    padding: 0;
+  }
+
+  .mason-btn--icon.mason-btn--lg {
+    width: var(--mason-h-lg);
+    padding: 0;
+  }
+
+  /* --- Unified Monolithic Extruded ↔ Carved 3D Relief Lighting (Primary, Stone, Secondary, Danger) ---
+     Continuously morphs between convex extruded bevel (--mason-carve: 0) and carved concave well
+     (--mason-carve: 1) via Houdini @property interpolation along the live 360° directional light axis. */
+  .mason-btn--primary,
+  .mason-btn--stone,
+  .mason-btn--secondary,
+  .mason-btn--danger,
+  .mason-btn--danger-soft {
+    --mason-bc-face-top: var(--mason-b-face-bot);
+    --mason-bc-face-mid: var(--mason-b-face-mid);
+    --mason-bc-face-bot: var(--mason-b-face-top);
+    --mason-bc-lip-top: var(--mason-b-lip-lo);
+    --mason-bc-lip-mid1: var(--mason-b-lip-mid2);
+    --mason-bc-lip-mid2: var(--mason-b-lip-mid1);
+    --mason-bc-lip-bot: var(--mason-b-lip-hi);
+    --mason-bc-in-deep: var(--mason-b-in-lo);
+    --mason-bc-in-crease: var(--mason-b-crease);
+    --mason-bc-in-hi: var(--mason-b-in-hi);
+    --mason-bc-out-hi: var(--mason-b-out-hi);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(
+            in srgb,
+            var(--mason-bc-face-top) var(--mason-carve-mix),
+            color-mix(in srgb, var(--mason-b-face-hi) var(--mason-rim-power), var(--mason-b-face-top))
+          )
+          0%,
+        color-mix(in srgb, var(--mason-bc-face-mid) var(--mason-carve-mix), var(--mason-b-face-mid))
+          54%,
+        color-mix(in srgb, var(--mason-bc-face-bot) var(--mason-carve-mix), var(--mason-b-face-bot))
+          100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(
+            in srgb,
+            var(--mason-bc-lip-top) var(--mason-carve-mix),
+            color-mix(in srgb, var(--mason-b-lip-hi-hover) var(--mason-rim-power), var(--mason-b-lip-hi))
+          )
+          0%,
+        color-mix(in srgb, var(--mason-bc-lip-mid1) var(--mason-carve-mix), var(--mason-b-lip-mid1))
+          24%,
+        color-mix(in srgb, var(--mason-bc-lip-mid2) var(--mason-carve-mix), var(--mason-b-lip-mid2))
+          70%,
+        color-mix(in srgb, var(--mason-bc-lip-bot) var(--mason-carve-mix), var(--mason-b-lip-lo))
+          100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1.5px * (1 - var(--mason-carve)))
+        calc(2px * (1 - var(--mason-carve)))
+        color-mix(
+          in srgb,
+          transparent var(--mason-carve-mix),
+          color-mix(in srgb, var(--mason-b-in-hi-hover) var(--mason-rim-power), var(--mason-b-in-hi))
+        ),
+      inset calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(2.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-b-in-lo)),
+      calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(3px * (1 - var(--mason-carve)))
+        color-mix(
+          in srgb,
+          transparent var(--mason-carve-mix),
+          color-mix(in srgb, var(--mason-b-out-hi-hover) var(--mason-rim-power), var(--mason-b-out-hi))
+        ),
+      calc(var(--mason-lx, 0) * -1px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1px * (1 - var(--mason-carve)))
+        calc(1.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-b-crease)),
+      calc(var(--mason-lx, 0) * -3px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -3px * (1 - var(--mason-carve)))
+        calc(5.5px * (1 - var(--mason-carve)))
+        calc(-1px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-b-cast)),
+      inset calc(var(--mason-lx, 0) * -4.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -4.5px * var(--mason-carve))
+        calc(10px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-bc-in-deep) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-bc-in-crease) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * 1.2px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * 1.2px * var(--mason-carve))
+        calc(1.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-bc-in-hi) var(--mason-carve-mix), transparent),
+      calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-bc-out-hi) var(--mason-carve-mix), transparent);
+  }
+
+  /* Primary CTA: Honed Obsidian (Light / Limestone) / Glazed Ceramic (Dark / Basalt) */
+  .mason-btn--primary {
+    --mason-b-face-top: var(--mason-bp-face-top);
+    --mason-b-face-hi: var(--mason-bp-face-hi);
+    --mason-b-face-mid: var(--mason-bp-face-mid);
+    --mason-b-face-bot: var(--mason-bp-face-bot);
+    --mason-b-lip-hi: var(--mason-bp-lip-hi);
+    --mason-b-lip-hi-hover: var(--mason-bp-lip-hi-hover);
+    --mason-b-lip-mid1: var(--mason-bp-lip-mid1);
+    --mason-b-lip-mid2: var(--mason-bp-lip-mid2);
+    --mason-b-lip-lo: var(--mason-bp-lip-lo);
+    --mason-b-in-hi: var(--mason-bp-in-hi);
+    --mason-b-in-hi-hover: var(--mason-bp-in-hi-hover);
+    --mason-b-in-lo: var(--mason-bp-in-lo);
+    --mason-b-out-hi: var(--mason-bp-out-hi);
+    --mason-b-out-hi-hover: var(--mason-bp-out-hi-hover);
+    --mason-b-crease: var(--mason-bp-crease);
+    --mason-b-cast: var(--mason-bp-cast);
+    color: var(--mason-cta-ink);
+    font-weight: 600;
+  }
+
+  .mason-btn--primary:disabled,
+  .mason-btn--primary[data-disabled] {
+    background:
+      linear-gradient(var(--mason-cta-disabled-bg), var(--mason-cta-disabled-bg)) padding-box,
+      linear-gradient(var(--mason-cta-disabled-border), var(--mason-cta-disabled-border)) border-box;
+    color: var(--mason-cta-disabled-ink);
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  /* Always Monolithic Extruded Volcanic Obsidian Stone in BOTH modes */
+  .mason-btn--stone {
+    --mason-b-face-top: #32343b;
+    --mason-b-face-hi: #32343b;
+    --mason-b-face-mid: #25272d;
+    --mason-b-face-bot: #1a1c21;
+    --mason-b-lip-hi: #545863;
+    --mason-b-lip-hi-hover: #545863;
+    --mason-b-lip-mid1: #343740;
+    --mason-b-lip-mid2: #1c1e23;
+    --mason-b-lip-lo: #0d0e11;
+    --mason-b-in-hi: rgba(255, 255, 255, 0.14);
+    --mason-b-in-hi-hover: rgba(255, 255, 255, 0.14);
+    --mason-b-in-lo: rgba(0, 0, 0, 0.44);
+    --mason-b-out-hi: rgba(255, 255, 255, 0.055);
+    --mason-b-out-hi-hover: rgba(255, 255, 255, 0.055);
+    --mason-b-crease: rgba(0, 0, 0, 0.52);
+    --mason-b-cast: rgba(0, 0, 0, 0.42);
+    color: var(--mason-stone-ink);
+    font-weight: 600;
+  }
+
+  /* Monolithic Extruded Stone Key (exact convex inverse of carved recessed well) */
+  .mason-btn--secondary {
+    --mason-b-face-top: var(--mason-bs-face-top);
+    --mason-b-face-hi: var(--mason-bs-face-hi);
+    --mason-b-face-mid: var(--mason-bs-face-mid);
+    --mason-b-face-bot: var(--mason-bs-face-bot);
+    --mason-b-lip-hi: var(--mason-bs-lip-hi);
+    --mason-b-lip-hi-hover: var(--mason-bs-lip-hi-hover);
+    --mason-b-lip-mid1: var(--mason-bs-lip-mid1);
+    --mason-b-lip-mid2: var(--mason-bs-lip-mid2);
+    --mason-b-lip-lo: var(--mason-bs-lip-lo);
+    --mason-b-in-hi: var(--mason-bs-in-hi);
+    --mason-b-in-hi-hover: var(--mason-bs-in-hi-hover);
+    --mason-b-in-lo: var(--mason-bs-in-lo);
+    --mason-b-out-hi: var(--mason-bs-out-hi);
+    --mason-b-out-hi-hover: var(--mason-bs-out-hi-hover);
+    --mason-b-crease: var(--mason-bs-crease);
+    --mason-b-cast: var(--mason-bs-cast);
+    --mason-bc-face-top: var(--mason-cw-face-dark);
+    --mason-bc-face-mid: var(--mason-cw-face-mid);
+    --mason-bc-face-bot: var(--mason-cw-face-lit);
+    --mason-bc-lip-top: var(--mason-cw-lip-lo);
+    --mason-bc-lip-mid1: var(--mason-cw-lip-mid2);
+    --mason-bc-lip-mid2: var(--mason-cw-lip-mid1);
+    --mason-bc-lip-bot: var(--mason-cw-lip-hi);
+    --mason-bc-in-deep: var(--mason-cw-in-deep);
+    --mason-bc-in-crease: var(--mason-cw-in-crease);
+    --mason-bc-in-hi: var(--mason-cw-in-hi);
+    --mason-bc-out-hi: var(--mason-cw-out-hi);
+    color: var(--mason-ink);
+  }
+
+  /* Semantic Rose Danger & Soft Danger (Extruded Rose-Mineral Relief, zero harsh flat stroke) */
+  .mason-btn--danger,
+  .mason-btn--danger-soft {
+    --mason-b-face-top: var(--mason-bd-face-top);
+    --mason-b-face-hi: var(--mason-bd-face-hi);
+    --mason-b-face-mid: var(--mason-bd-face-mid);
+    --mason-b-face-bot: var(--mason-bd-face-bot);
+    --mason-b-lip-hi: var(--mason-bd-lip-hi);
+    --mason-b-lip-hi-hover: var(--mason-bd-lip-hi-hover);
+    --mason-b-lip-mid1: var(--mason-bd-lip-mid1);
+    --mason-b-lip-mid2: var(--mason-bd-lip-mid2);
+    --mason-b-lip-lo: var(--mason-bd-lip-lo);
+    --mason-b-in-hi: var(--mason-bd-in-hi);
+    --mason-b-in-hi-hover: var(--mason-bd-in-hi-hover);
+    --mason-b-in-lo: var(--mason-bd-in-lo);
+    --mason-b-out-hi: var(--mason-bd-out-hi);
+    --mason-b-out-hi-hover: var(--mason-bd-out-hi-hover);
+    --mason-b-crease: var(--mason-bd-crease);
+    --mason-b-cast: var(--mason-bd-cast);
+    color: var(--mason-rose);
+    font-weight: 600;
+  }
+
+  .mason-btn--danger-soft {
+    font-weight: 500;
+  }
+
+  /* --- Flush / Quiet Variants (Continuously Morph From Transparent/Flush Into CNC Carved Concave Socket) --- */
+  .mason-btn--outline,
+  .mason-btn--tertiary,
+  .mason-btn--ghost {
+    --mason-btn-base-fill: transparent;
+    --mason-btn-hover-fill: var(--mason-btn-ghost-wash);
+    --mason-btn-flush-border: transparent;
+    border: 1px solid color-mix(in srgb, var(--mason-cw-lip-mid2) var(--mason-carve-mix), var(--mason-btn-flush-border));
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(
+            in srgb,
+            var(--mason-cw-face-dark) var(--mason-carve-mix),
+            color-mix(in srgb, var(--mason-btn-sheen-hover) var(--mason-rim-power), transparent)
+          )
+          0%,
+        color-mix(in srgb, var(--mason-cw-face-mid) var(--mason-carve-mix), transparent) 52%,
+        color-mix(in srgb, var(--mason-cw-face-lit) var(--mason-carve-mix), transparent) 100%
+      ),
+      color-mix(
+        in srgb,
+        transparent var(--mason-carve-mix),
+        color-mix(in srgb, var(--mason-btn-hover-fill) var(--mason-rim-power), var(--mason-btn-base-fill))
+      );
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1.5px * (1 - var(--mason-carve)))
+        calc(2px * (1 - var(--mason-carve)))
+        color-mix(
+          in srgb,
+          transparent var(--mason-carve-mix),
+          color-mix(in srgb, var(--mason-bs-in-hi-hover) calc(var(--mason-rim-power) * 0.65), transparent)
+        ),
+      calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(3px * (1 - var(--mason-carve)))
+        color-mix(
+          in srgb,
+          transparent var(--mason-carve-mix),
+          color-mix(in srgb, var(--mason-bs-out-hi-hover) calc(var(--mason-rim-power) * 0.65), transparent)
+        ),
+      inset 0 calc(var(--mason-carve) * 1px) 0
+        color-mix(in srgb, var(--mason-cw-lip-lo) var(--mason-carve-mix), transparent),
+      inset 0 calc(var(--mason-carve) * -1px) 0
+        color-mix(in srgb, var(--mason-cw-lip-hi) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * -4.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -4.5px * var(--mason-carve))
+        calc(10px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-deep) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-crease) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * 1.2px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * 1.2px * var(--mason-carve))
+        calc(1.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-hi) var(--mason-carve-mix), transparent),
+      calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-out-hi) var(--mason-carve-mix), transparent);
+  }
+
+  /* Crisp Hairline Outline */
+  .mason-btn--outline {
+    --mason-btn-flush-border: var(--mason-border-strong);
+    --mason-btn-base-fill: transparent;
+    --mason-btn-hover-fill: var(--mason-btn-ghost-wash);
+    color: var(--mason-ink);
+  }
+
+  /* Quiet Tertiary */
+  .mason-btn--tertiary {
+    --mason-btn-flush-border: var(--mason-border);
+    --mason-btn-base-fill: var(--mason-subtle);
+    --mason-btn-hover-fill: var(--mason-hover-bg);
+    color: var(--mason-body);
+  }
+
+  /* Quiet Ghost & IconButton */
+  .mason-btn--ghost {
+    --mason-btn-flush-border: transparent;
+    --mason-btn-base-fill: transparent;
+    --mason-btn-hover-fill: var(--mason-btn-ghost-wash);
+    color: var(--mason-muted);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-btn:not(:disabled):not([data-disabled]):not(:active):not([data-pressed]):not([aria-expanded='true']):hover,
+    .mason-btn[data-mason-light='hover']:not(:disabled):not([data-disabled]):not(:active):not([data-pressed]):not([aria-expanded='true']) {
+      --mason-rim-power: 100%;
+      transition:
+        transform var(--mason-dur-press-out) var(--mason-ease-depth),
+        --mason-carve var(--mason-dur-press-out) var(--mason-ease-depth),
+        --mason-carve-mix var(--mason-dur-press-out) var(--mason-ease-depth),
+        --mason-rim-power 175ms var(--mason-ease-out),
+        border-color 160ms var(--mason-ease-out),
+        color 140ms var(--mason-ease-out),
+        opacity 140ms var(--mason-ease-out);
+    }
+    .mason-btn--ghost:not(:disabled):not([data-disabled]):not(:active):not([data-pressed]):not([aria-expanded='true']):hover,
+    .mason-btn--ghost[data-mason-light='hover']:not(:disabled):not([data-disabled]):not(:active):not([data-pressed]):not([aria-expanded='true']) {
+      --mason-btn-flush-border: var(--mason-btn-ghost-border);
+    }
+    .mason-btn--outline:not(:disabled):not([data-disabled]):not(:active):not([data-pressed]):not([aria-expanded='true']):hover,
+    .mason-btn--tertiary:not(:disabled):not([data-disabled]):not(:active):not([data-pressed]):not([aria-expanded='true']):hover,
+    .mason-btn--ghost:not(:disabled):not([data-disabled]):not(:active):not([data-pressed]):not([aria-expanded='true']):hover {
+      color: var(--mason-ink);
+    }
+  }
+
+  /* --- Smooth Convex → Concave Press, Open & Locked Transitions (Always After Hover) --- */
+  .mason-btn:not(:disabled):not([data-disabled]):active,
+  .mason-btn[data-pressed]:not(:disabled):not([data-disabled]) {
+    --mason-rim-power: 0%;
+    --mason-carve: 1;
+    --mason-carve-mix: 100%;
+    transform: translateY(1px) scale(0.974);
+    transition:
+      transform var(--mason-dur-press-in) var(--mason-ease-depth),
+      --mason-carve var(--mason-dur-press-in) var(--mason-ease-depth),
+      --mason-carve-mix var(--mason-dur-press-in) var(--mason-ease-depth),
+      --mason-rim-power 80ms var(--mason-ease-out),
+      color 110ms var(--mason-ease-out);
+  }
+
+  /* Sustained open state (DropdownMenu / Popover / Disclosure): deliberate smooth sink into concave well */
+  .mason-btn[aria-expanded='true']:not(:disabled):not([data-disabled]) {
+    --mason-rim-power: 0%;
+    --mason-carve: 1;
+    --mason-carve-mix: 100%;
+    transform: none;
+    transition:
+      transform 260ms var(--mason-ease-depth),
+      --mason-carve 260ms var(--mason-ease-depth),
+      --mason-carve-mix 260ms var(--mason-ease-depth),
+      --mason-rim-power 180ms var(--mason-ease-out),
+      color 180ms var(--mason-ease-out);
+  }
+
+  .mason-btn--outline:not(:disabled):not([data-disabled]):active,
+  .mason-btn--outline[data-pressed]:not(:disabled):not([data-disabled]),
+  .mason-btn--outline[aria-expanded='true']:not(:disabled):not([data-disabled]),
+  .mason-btn--tertiary:not(:disabled):not([data-disabled]):active,
+  .mason-btn--tertiary[data-pressed]:not(:disabled):not([data-disabled]),
+  .mason-btn--tertiary[aria-expanded='true']:not(:disabled):not([data-disabled]),
+  .mason-btn--ghost:not(:disabled):not([data-disabled]):active,
+  .mason-btn--ghost[data-pressed]:not(:disabled):not([data-disabled]),
+  .mason-btn--ghost[aria-expanded='true']:not(:disabled):not([data-disabled]) {
+    color: var(--mason-ink);
+  }
+
+  /* Standalone ToggleButton: smoothly sinks into CNC-carved concave socket with luminous emerald accent */
+  .mason-btn.mason-toggle-standalone {
+    transition:
+      transform 280ms var(--mason-ease-depth),
+      --mason-carve 280ms var(--mason-ease-depth),
+      --mason-carve-mix 280ms var(--mason-ease-depth),
+      --mason-rim-power 220ms var(--mason-ease-out),
+      color 200ms var(--mason-ease-out),
+      opacity 160ms var(--mason-ease-out);
+  }
+
+  .mason-btn.mason-toggle-standalone.is-selected:not(:disabled):not([data-disabled]),
+  .mason-btn.mason-toggle-standalone[data-selected]:not(:disabled):not([data-disabled]) {
+    --mason-rim-power: 0%;
+    --mason-carve: 1;
+    --mason-carve-mix: 100%;
+    color: var(--mason-ink);
+    font-weight: 600;
+  }
+
+  .mason-btn.mason-toggle-standalone.is-selected svg,
+  .mason-btn.mason-toggle-standalone[data-selected] svg {
+    color: var(--mason-emerald);
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.38));
+  }
+}

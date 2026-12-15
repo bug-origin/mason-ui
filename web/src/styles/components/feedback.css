@@ -1,0 +1,1557 @@
+/* ==========================================================================
+   Mason UI — Badge, Toast, TagGroup, Progress, Alert, Skeleton, Avatar & Kbd
+   ========================================================================== */
+
+@layer mason.components {
+  /* --- ProgressCircle (Machined Circular Stone Bezel + Luminous Jewel Arc + Central Hub) --- */
+  .mason-progress-circle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mason-progress-dial {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 66px;
+    aspect-ratio: 1;
+    padding: 4px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        0deg,
+        var(--mason-cw-face-lit) 0%,
+        var(--mason-cw-face-mid) 48%,
+        var(--mason-cw-face-dark) 100%
+      ) padding-box,
+      linear-gradient(
+        0deg,
+        var(--mason-cw-lip-hi) 0%,
+        var(--mason-cw-lip-mid1) 32%,
+        var(--mason-cw-lip-mid2) 76%,
+        var(--mason-cw-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 4.5px 10px var(--mason-cw-in-deep),
+      inset 0 1.5px 3px var(--mason-cw-in-crease),
+      inset 0 -1.2px 1.5px var(--mason-cw-in-hi),
+      0 1.5px 3px var(--mason-cw-out-hi);
+    color: var(--mason-emerald);
+    --mason-dial-glow: rgba(16, 185, 129, 0.36);
+  }
+
+  .mason-progress-circle[data-tone='stone'] .mason-progress-dial {
+    color: var(--mason-ink);
+    --mason-dial-glow: rgba(255, 255, 255, 0.16);
+  }
+
+  .mason-progress-circle[data-tone='amber'] .mason-progress-dial {
+    color: var(--mason-amber);
+    --mason-dial-glow: rgba(245, 158, 11, 0.36);
+  }
+
+  .mason-progress-circle[data-tone='rose'] .mason-progress-dial {
+    color: var(--mason-rose);
+    --mason-dial-glow: rgba(244, 63, 94, 0.34);
+  }
+
+  .mason-progress-circle[data-size='sm'] .mason-progress-dial {
+    width: 44px;
+    padding: 3px;
+  }
+
+  .mason-progress-circle[data-size='lg'] .mason-progress-dial {
+    width: 86px;
+    padding: 5px;
+  }
+
+  .mason-progress-dial svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .mason-progress-orbit {
+    stroke: var(--mason-slider-track-off);
+    stroke-width: 4;
+    opacity: 0.55;
+  }
+
+  .mason-progress-arc {
+    stroke-width: 4.2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 3.5px var(--mason-dial-glow));
+    transition: stroke-dashoffset var(--mason-dur-panel) var(--mason-ease-out);
+  }
+
+  /* Raised Central Honed Stone Cabochon Hub */
+  .mason-progress-hub {
+    position: absolute;
+    inset: 11px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(
+        180deg,
+        var(--mason-bs-face-top) 0%,
+        var(--mason-bs-face-mid) 54%,
+        var(--mason-bs-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        180deg,
+        var(--mason-bs-lip-hi) 0%,
+        var(--mason-bs-lip-mid1) 30%,
+        var(--mason-bs-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 1px 1.5px var(--mason-bs-in-hi),
+      inset 0 -1px 2px var(--mason-bs-in-lo),
+      0 2px 5px var(--mason-bs-cast);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .mason-progress-circle[data-size='sm'] .mason-progress-hub {
+    inset: 8px;
+  }
+
+  .mason-progress-circle[data-size='lg'] .mason-progress-hub {
+    inset: 14px;
+  }
+
+  .mason-circle-value {
+    position: relative;
+    z-index: 3;
+    grid-area: 1 / 1;
+    color: var(--mason-ink);
+    font: 600 12px/1 var(--mason-font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  .mason-progress-dial svg {
+    grid-area: 1 / 1;
+  }
+
+  .mason-progress-circle[data-size='sm'] .mason-circle-value {
+    font-size: 9.5px;
+  }
+
+  .mason-progress-circle[data-size='lg'] .mason-circle-value {
+    font-size: 16px;
+  }
+
+  .mason-progress-dial svg[data-indeterminate] {
+    animation: masonSpin 1s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mason-progress-arc {
+      transition: none;
+    }
+    .mason-progress-dial svg[data-indeterminate] {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .mason-progress-orbit {
+      stroke: GrayText;
+    }
+    .mason-progress-arc {
+      stroke: Highlight;
+    }
+  }
+
+  /* --- Badge & StatusBeacon --- */
+  .mason-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: var(--mason-radius-xs);
+    border: 1px solid var(--mason-border);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .mason-badge--mono {
+    font-family: var(--mason-font-mono);
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mason-badge--neutral {
+    background: var(--mason-well);
+    border-color: var(--mason-border);
+    color: var(--mason-body);
+  }
+
+  .mason-badge--stone {
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        180deg,
+        var(--mason-pill-face-top) 0%,
+        var(--mason-pill-face-mid) 54%,
+        var(--mason-pill-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        180deg,
+        var(--mason-pill-lip-hi) 0%,
+        var(--mason-pill-lip-mid1) 24%,
+        var(--mason-pill-lip-mid2) 70%,
+        var(--mason-pill-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 1.2px 1.8px var(--mason-pill-in-hi),
+      inset 0 -1.2px 2px var(--mason-pill-in-lo),
+      0 -1.2px 2.5px var(--mason-pill-out-hi),
+      0 1px 1.5px var(--mason-pill-crease),
+      0 2.5px 4.5px -1px var(--mason-pill-cast);
+    color: var(--mason-rail-active-ink);
+  }
+
+  .mason-badge--emerald {
+    background: var(--mason-emerald-bg);
+    border-color: var(--mason-emerald-border);
+    color: var(--mason-emerald);
+  }
+
+  .mason-badge--amber {
+    background: var(--mason-amber-bg);
+    border-color: var(--mason-amber-border);
+    color: var(--mason-amber);
+  }
+
+  .mason-badge--lavender {
+    background: var(--mason-lavender-bg);
+    border-color: var(--mason-lavender-border);
+    color: var(--mason-lavender);
+  }
+
+  .mason-badge--rose {
+    background: var(--mason-rose-bg);
+    border-color: var(--mason-rose-border);
+    color: var(--mason-rose);
+  }
+
+  .mason-badge--blue {
+    background: var(--mason-blue-bg);
+    border-color: var(--mason-blue-border);
+    color: var(--mason-blue);
+  }
+
+  .mason-beacon-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .mason-beacon-dot--emerald,
+  .mason-status-dot--online,
+  .mason-status-dot--idle {
+    background: var(--mason-emerald-beacon);
+    box-shadow: 0 0 0 2px rgba(25, 184, 138, 0.2);
+  }
+
+  .mason-beacon-dot--amber,
+  .mason-status-dot--working {
+    background: var(--mason-status-working);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+  }
+
+  .mason-beacon-dot--blue,
+  .mason-status-dot--thinking {
+    background: var(--mason-status-thinking);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
+  }
+
+  .mason-beacon-dot--rose,
+  .mason-status-dot--error {
+    background: var(--mason-status-error);
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22);
+  }
+
+  .mason-beacon-dot--lavender {
+    background: var(--mason-lavender);
+  }
+
+  .mason-beacon-dot--neutral,
+  .mason-beacon-dot--stone,
+  .mason-status-dot--offline {
+    background: var(--mason-status-offline);
+  }
+
+  .mason-beacon-dot--pulse {
+    animation: masonPulseBeacon 1.6s var(--mason-ease-in-out) infinite;
+  }
+
+  .mason-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--mason-muted);
+  }
+
+  .mason-status--online,
+  .mason-status--idle {
+    color: var(--mason-emerald);
+  }
+
+  .mason-status--thinking {
+    color: var(--mason-blue);
+  }
+
+  .mason-status--working {
+    color: var(--mason-amber);
+  }
+
+  .mason-status--error {
+    color: var(--mason-rose);
+  }
+
+  /* --- Toast & MasonToaster --- */
+  .mason-toaster {
+    position: fixed;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(360px, calc(100vw - 28px));
+    pointer-events: none;
+  }
+
+  .mason-toaster--bottom-right {
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .mason-toaster--bottom-center {
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+  }
+
+  .mason-toaster--top-right {
+    right: 18px;
+    top: 18px;
+  }
+
+  .mason-toast {
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-face-top) 0%,
+        var(--mason-bs-face-mid) 54%,
+        var(--mason-bs-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-lip-hi) 0%,
+        var(--mason-bs-lip-mid1) 24%,
+        var(--mason-bs-lip-mid2) 70%,
+        var(--mason-bs-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+        var(--mason-bs-in-hi),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+        var(--mason-bs-in-lo),
+      var(--mason-sheet-outer-shadow);
+    color: var(--mason-ink);
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .mason-toast:active {
+    cursor: grabbing;
+  }
+
+  .mason-toast-icon {
+    margin-top: 1px;
+    flex-shrink: 0;
+    color: var(--mason-muted);
+  }
+
+  .mason-toast--emerald .mason-toast-icon {
+    color: var(--mason-emerald);
+    filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.38));
+  }
+
+  .mason-toast--amber .mason-toast-icon {
+    color: var(--mason-amber);
+    filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.36));
+  }
+
+  .mason-toast--rose .mason-toast-icon {
+    color: var(--mason-rose);
+    filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.36));
+  }
+
+  .mason-toast-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mason-toast-title {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--mason-ink);
+    line-height: 1.35;
+  }
+
+  .mason-toast-desc {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: var(--mason-muted);
+    line-height: 1.45;
+  }
+
+  .mason-toast-action {
+    align-self: center;
+    height: 25px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid var(--mason-border-strong);
+    background: var(--mason-well);
+    color: var(--mason-ink);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      transform 110ms var(--mason-ease-out),
+      background-color 140ms var(--mason-ease-out),
+      border-color 140ms var(--mason-ease-out);
+  }
+
+  .mason-toast-action:active {
+    transform: scale(0.94);
+  }
+
+  .mason-toast-close {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--mason-muted);
+    cursor: pointer;
+    transition:
+      transform 110ms var(--mason-ease-out),
+      background-color 140ms var(--mason-ease-out),
+      color 140ms var(--mason-ease-out);
+  }
+
+  .mason-toast-close:active {
+    transform: scale(0.88);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-toast-action:hover {
+      background: var(--mason-hover-bg);
+      border-color: var(--mason-hover-border);
+    }
+    .mason-toast-close:hover {
+      background: var(--mason-hover-bg);
+      color: var(--mason-ink);
+    }
+  }
+
+  /* --- Kbd & Shortcut (Mini Extruded Button-Bevel Keycaps) --- */
+  .mason-kbd,
+  .mason-shortcut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 21px;
+    padding: 0 6px;
+    border-radius: var(--mason-radius-xs);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        180deg,
+        var(--mason-bs-face-top) 0%,
+        var(--mason-bs-face-mid) 54%,
+        var(--mason-bs-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        180deg,
+        var(--mason-bs-lip-hi) 0%,
+        var(--mason-bs-lip-mid1) 24%,
+        var(--mason-bs-lip-mid2) 70%,
+        var(--mason-bs-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 1px 1.2px var(--mason-bs-in-hi),
+      inset 0 -1px 1.5px var(--mason-bs-in-lo),
+      0 -1px 1.5px var(--mason-bs-out-hi),
+      0 1px 1.5px var(--mason-bs-crease),
+      0 2px 3.5px -1px var(--mason-bs-cast);
+    color: var(--mason-body);
+    font-family: var(--mason-font-mono);
+    font-size: 10.5px;
+    font-weight: 550;
+    line-height: 1;
+  }
+
+  /* --- Avatar (Machined 1.5px Beveled Stone Tile + Precision Mineral Inlay Spline) --- */
+  .mason-avatar {
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    --mason-avatar-accent: var(--mason-muted);
+    --mason-avatar-glaze: 0%;
+    --mason-avatar-radius: 9px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: var(--mason-avatar-radius);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(
+          in srgb,
+          var(--mason-avatar-accent) var(--mason-avatar-glaze),
+          var(--mason-bs-face-top)
+        ) 0%,
+        color-mix(
+          in srgb,
+          var(--mason-avatar-accent) calc(var(--mason-avatar-glaze) * 0.45),
+          var(--mason-bs-face-mid)
+        ) 54%,
+        var(--mason-bs-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-lip-hi) 0%,
+        var(--mason-bs-lip-mid1) 24%,
+        var(--mason-bs-lip-mid2) 70%,
+        var(--mason-bs-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.4px) calc(var(--mason-ly, -1) * -1.4px) 1.8px
+        var(--mason-bs-in-hi),
+      inset calc(var(--mason-lx, 0) * 1.4px) calc(var(--mason-ly, -1) * 1.4px) 2.2px
+        var(--mason-bs-in-lo),
+      calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
+        var(--mason-bs-crease),
+      calc(var(--mason-lx, 0) * -2.5px) calc(var(--mason-ly, -1) * -2.5px) 5px -1px
+        var(--mason-bs-cast);
+    color: var(--mason-ink);
+    font-weight: 560;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .mason-avatar--sm {
+    width: 26px;
+    height: 26px;
+    --mason-avatar-radius: 7px;
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .mason-avatar--md {
+    width: 34px;
+    height: 34px;
+    --mason-avatar-radius: 9px;
+    font-size: 11.5px;
+    letter-spacing: -0.01em;
+  }
+
+  .mason-avatar--lg {
+    width: 44px;
+    height: 44px;
+    --mason-avatar-radius: 11px;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+
+  .mason-avatar--default {
+    --mason-avatar-accent: var(--mason-muted);
+    --mason-avatar-glaze: 0%;
+  }
+
+  .mason-avatar--tone-0 {
+    --mason-avatar-accent: var(--mason-blue);
+    --mason-avatar-glaze: 6%;
+  }
+
+  .mason-avatar--tone-1 {
+    --mason-avatar-accent: var(--mason-lavender);
+    --mason-avatar-glaze: 6%;
+  }
+
+  .mason-avatar--tone-2 {
+    --mason-avatar-accent: var(--mason-emerald);
+    --mason-avatar-glaze: 6%;
+  }
+
+  .mason-avatar--tone-3 {
+    --mason-avatar-accent: var(--mason-amber);
+    --mason-avatar-glaze: 6%;
+  }
+
+  .mason-avatar--tone-4 {
+    --mason-avatar-accent: var(--mason-rose);
+    --mason-avatar-glaze: 6%;
+  }
+
+  /* Precision inlaid mineral spline along the lower bevel of monogram tiles */
+  .mason-avatar:where(
+    :not(.mason-avatar--default):not(.mason-avatar-overflow):not([data-media])
+  )::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 3.5px;
+    width: 9px;
+    height: 2px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: color-mix(in srgb, var(--mason-avatar-accent) 76%, transparent);
+    box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--mason-avatar-accent) 18%, transparent);
+    opacity: 0.78;
+    pointer-events: none;
+    transition:
+      opacity 180ms var(--mason-ease-out),
+      width 180ms var(--mason-ease-out),
+      box-shadow 180ms var(--mason-ease-out);
+  }
+
+  .mason-avatar.mason-avatar--sm:where(
+    :not(.mason-avatar--default):not(.mason-avatar-overflow):not([data-media])
+  )::after {
+    bottom: 2.5px;
+    width: 7px;
+    height: 1.5px;
+  }
+
+  .mason-avatar.mason-avatar--lg:where(
+    :not(.mason-avatar--default):not(.mason-avatar-overflow):not([data-media])
+  )::after {
+    bottom: 4.5px;
+    width: 12px;
+    height: 2px;
+  }
+
+  .mason-avatar.mason-avatar--sm[data-status]::after {
+    content: none;
+  }
+
+  .mason-avatar-initials {
+    display: inline-block;
+    line-height: 1;
+  }
+
+  .mason-avatar:where(
+    :not(.mason-avatar--default):not(.mason-avatar-overflow):not([data-media])
+  ) .mason-avatar-initials {
+    transform: translateY(-1.5px);
+  }
+
+  .mason-avatar.mason-avatar--sm:where(
+    :not(.mason-avatar--default):not(.mason-avatar-overflow):not([data-media])
+  ) .mason-avatar-initials {
+    transform: translateY(-1px);
+  }
+
+  .mason-avatar.mason-avatar--sm[data-status] .mason-avatar-initials {
+    transform: none;
+  }
+
+  .mason-avatar-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: calc(var(--mason-avatar-radius) - 1.5px);
+  }
+
+  .mason-avatar-emoji {
+    font-size: 1.15em;
+    line-height: 1;
+  }
+
+  .mason-avatar-presence {
+    position: absolute;
+    inset-inline-end: -2.5px;
+    bottom: -2.5px;
+    z-index: 2;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--mason-presence-ring);
+  }
+
+  /* --- AvatarGroup (CNC-Carved Mineral Dock + Seated Machined Stone Tiles + Overflow Keycap) --- */
+  .mason-avatar-group {
+    --mason-rim-power: 0%;
+    --mason-lx: 0;
+    --mason-ly: 1;
+    --mason-light-angle: 0deg;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 13px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-face-lit) 0%,
+        var(--mason-cw-face-mid) 48%,
+        var(--mason-cw-face-dark) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 0deg),
+        var(--mason-cw-lip-hi) 0%,
+        var(--mason-cw-lip-mid1) 32%,
+        var(--mason-cw-lip-mid2) 76%,
+        var(--mason-cw-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * 4.5px) calc(var(--mason-ly, 1) * 4.5px) 10px
+        var(--mason-cw-in-deep),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-in-crease),
+      inset calc(var(--mason-lx, 0) * -1.2px) calc(var(--mason-ly, 1) * -1.2px) 1.5px
+        var(--mason-cw-in-hi),
+      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, 1) * 1.5px) 3px
+        var(--mason-cw-out-hi);
+  }
+
+  .mason-avatar-group[data-size='sm'] {
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+  }
+
+  .mason-avatar-group[data-size='md'] {
+    gap: 5px;
+    padding: 4px;
+    border-radius: 13px;
+  }
+
+  .mason-avatar-group[data-size='lg'] {
+    gap: 6px;
+    padding: 4px;
+    border-radius: 15px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-avatar-group > .mason-avatar:not(.mason-avatar-overflow):hover::after {
+      opacity: 1;
+      width: 15px;
+      box-shadow: 0 0 8px color-mix(in srgb, var(--mason-avatar-accent) 42%, transparent);
+    }
+    .mason-avatar-group[data-size='sm'] > .mason-avatar:not(.mason-avatar-overflow):hover::after {
+      width: 10px;
+    }
+    .mason-avatar-group[data-size='md'] > .mason-avatar:not(.mason-avatar-overflow):hover::after {
+      width: 12px;
+    }
+  }
+
+  .mason-avatar.mason-avatar-overflow {
+    --mason-rim-power: 0%;
+    --mason-carve: 0;
+    --mason-carve-mix: 0%;
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    width: auto;
+    min-width: 34px;
+    padding: 0 6px;
+    cursor: pointer;
+    font-family: var(--mason-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-face-dark) var(--mason-carve-mix), var(--mason-bs-face-top)) 0%,
+        color-mix(in srgb, var(--mason-cw-face-mid) var(--mason-carve-mix), var(--mason-bs-face-mid)) 54%,
+        color-mix(in srgb, var(--mason-cw-face-lit) var(--mason-carve-mix), var(--mason-bs-face-bot)) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-lip-lo) var(--mason-carve-mix), var(--mason-bs-lip-hi)) 0%,
+        color-mix(in srgb, var(--mason-cw-lip-mid2) var(--mason-carve-mix), var(--mason-bs-lip-mid1)) 24%,
+        color-mix(in srgb, var(--mason-cw-lip-mid1) var(--mason-carve-mix), var(--mason-bs-lip-mid2)) 70%,
+        color-mix(in srgb, var(--mason-cw-lip-hi) var(--mason-carve-mix), var(--mason-bs-lip-lo)) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.4px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1.4px * (1 - var(--mason-carve)))
+        calc(1.8px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-in-hi)),
+      inset calc(var(--mason-lx, 0) * 1.4px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.4px * (1 - var(--mason-carve)))
+        calc(2.2px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-in-lo)),
+      calc(var(--mason-lx, 0) * -1px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1px * (1 - var(--mason-carve)))
+        calc(1.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-crease)),
+      calc(var(--mason-lx, 0) * -2.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -2.5px * (1 - var(--mason-carve)))
+        calc(5px * (1 - var(--mason-carve)))
+        calc(-1px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-cast)),
+      inset calc(var(--mason-lx, 0) * -4px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -4px * var(--mason-carve))
+        calc(8px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-deep) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(2.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-crease) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * 1px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * 1px * var(--mason-carve))
+        calc(1.2px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-hi) var(--mason-carve-mix), transparent);
+    color: color-mix(in srgb, var(--mason-ink) 78%, var(--mason-muted));
+    outline: none;
+    transition:
+      transform var(--mason-dur-press-out) var(--mason-ease-depth),
+      color 180ms var(--mason-ease-out),
+      --mason-carve 260ms var(--mason-ease-depth),
+      --mason-carve-mix 260ms var(--mason-ease-depth);
+  }
+
+  .mason-avatar.mason-avatar-overflow.mason-avatar--sm {
+    min-width: 26px;
+    padding: 0 5px;
+    font-size: 10.5px;
+  }
+
+  .mason-avatar.mason-avatar-overflow.mason-avatar--lg {
+    min-width: 44px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-avatar.mason-avatar-overflow:hover {
+      --mason-rim-power: 100%;
+      color: var(--mason-ink);
+    }
+  }
+
+  .mason-avatar.mason-avatar-overflow[data-pressed],
+  .mason-avatar.mason-avatar-overflow:active,
+  .mason-avatar.mason-avatar-overflow[aria-expanded='true'] {
+    --mason-carve: 1;
+    --mason-carve-mix: 100%;
+    color: var(--mason-ink);
+  }
+
+  .mason-avatar.mason-avatar-overflow[aria-expanded='true'] {
+    color: var(--mason-emerald);
+  }
+
+  .mason-avatar.mason-avatar-overflow[data-pressed]:not([aria-expanded='true']),
+  .mason-avatar.mason-avatar-overflow:active:not([aria-expanded='true']) {
+    transform: scale(0.94);
+    transition:
+      transform var(--mason-dur-press-in) var(--mason-ease-depth),
+      color 140ms var(--mason-ease-out),
+      --mason-carve var(--mason-dur-press-in) var(--mason-ease-depth),
+      --mason-carve-mix var(--mason-dur-press-in) var(--mason-ease-depth);
+  }
+
+  .mason-avatar.mason-avatar-overflow[data-focus-visible] {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .mason-member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 168px;
+    max-height: min(240px, 45vh);
+    overflow: auto;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mason-member-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 5px;
+    padding-inline-start: 6px;
+    padding-inline-end: 8px;
+    border-radius: 8px;
+    color: var(--mason-ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    transition: background-color 140ms var(--mason-ease-out);
+  }
+
+  .mason-member-list li .mason-avatar {
+    width: 28px;
+    height: 28px;
+    --mason-avatar-radius: 7.5px;
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-member-list li:hover {
+      background: color-mix(in srgb, var(--mason-ink) 6.5%, transparent);
+    }
+  }
+
+  /* --- EmptyState & Machined Cove Emblem --- */
+  .mason-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 16px;
+  }
+
+  .mason-empty--hero {
+    padding: 40px 24px;
+  }
+
+  .mason-empty-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--mason-radius-md);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        0deg,
+        var(--mason-cw-face-lit) 0%,
+        var(--mason-cw-face-mid) 48%,
+        var(--mason-cw-face-dark) 100%
+      ) padding-box,
+      linear-gradient(
+        0deg,
+        var(--mason-cw-lip-hi) 0%,
+        var(--mason-cw-lip-mid1) 32%,
+        var(--mason-cw-lip-mid2) 76%,
+        var(--mason-cw-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 3.5px 7px var(--mason-cw-in-deep),
+      inset 0 1px 2px var(--mason-cw-in-crease),
+      inset 0 -1px 1.2px var(--mason-cw-in-hi),
+      0 1px 2px var(--mason-cw-out-hi);
+    color: var(--mason-muted);
+    margin-bottom: 10px;
+  }
+
+  .mason-cove-emblem {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--mason-stone-bg);
+    border: 1px solid var(--mason-stone-border);
+    box-shadow: var(--mason-stone-shadow);
+    color: var(--mason-stone-ink);
+    margin-bottom: 14px;
+  }
+
+  .mason-cove-emblem-beacon {
+    position: absolute;
+    top: 7px;
+    inset-inline-end: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mason-emerald-beacon);
+    box-shadow: 0 0 8px rgba(25, 184, 138, 0.85);
+  }
+
+  .mason-empty-title {
+    margin: 0;
+    font-family: var(--mason-font-display);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--mason-ink);
+  }
+
+  .mason-empty--hero .mason-empty-title {
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+
+  .mason-empty-desc {
+    display: block;
+    margin-top: 5px;
+    max-width: 360px;
+    font-size: 12px;
+    color: var(--mason-muted);
+    line-height: 1.55;
+  }
+
+  .mason-empty-action {
+    margin-top: 14px;
+  }
+
+  /* --- TagGroup & Tag (Filter & Removable Stone/Porcelain Chips) --- */
+  .mason-tag-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mason-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .mason-tag {
+    --mason-carve: 1;
+    --mason-carve-mix: 100%;
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    border-radius: var(--mason-radius-sm);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-face-dark) var(--mason-carve-mix), var(--mason-pill-face-top)) 0%,
+        color-mix(in srgb, var(--mason-cw-face-mid) var(--mason-carve-mix), var(--mason-pill-face-mid)) 54%,
+        color-mix(in srgb, var(--mason-cw-face-lit) var(--mason-carve-mix), var(--mason-pill-face-bot)) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-lip-lo) var(--mason-carve-mix), var(--mason-pill-lip-hi)) 0%,
+        color-mix(in srgb, var(--mason-cw-lip-mid2) var(--mason-carve-mix), var(--mason-pill-lip-mid1)) 24%,
+        color-mix(in srgb, var(--mason-cw-lip-mid1) var(--mason-carve-mix), var(--mason-pill-lip-mid2)) 70%,
+        color-mix(in srgb, var(--mason-cw-lip-hi) var(--mason-carve-mix), var(--mason-pill-lip-lo)) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1.5px * (1 - var(--mason-carve)))
+        calc(2px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-pill-in-hi)),
+      inset calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(2.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-pill-in-lo)),
+      calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(3px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-pill-out-hi)),
+      calc(var(--mason-lx, 0) * -1px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1px * (1 - var(--mason-carve)))
+        calc(1.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-pill-crease)),
+      calc(var(--mason-lx, 0) * -3px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -3px * (1 - var(--mason-carve)))
+        calc(5.5px * (1 - var(--mason-carve)))
+        calc(-1px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-pill-cast)),
+      inset calc(var(--mason-lx, 0) * -3.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -3.5px * var(--mason-carve))
+        calc(7.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-deep) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * -1.2px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.2px * var(--mason-carve))
+        calc(2.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-crease) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * 1px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * 1px * var(--mason-carve))
+        calc(1.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-hi) var(--mason-carve-mix), transparent),
+      calc(var(--mason-lx, 0) * -1.2px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.2px * var(--mason-carve))
+        calc(2.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-out-hi) var(--mason-carve-mix), transparent);
+    color: var(--mason-body);
+    font-size: 12px;
+    font-weight: 500;
+    overflow: hidden;
+    transition:
+      color var(--mason-dur-enter) var(--mason-ease-out),
+      --mason-carve 280ms var(--mason-ease-depth),
+      --mason-carve-mix 280ms var(--mason-ease-depth);
+  }
+
+  .mason-tag.is-selected,
+  .mason-tag--stone {
+    --mason-carve: 0;
+    --mason-carve-mix: 0%;
+    color: var(--mason-rail-active-ink);
+    font-weight: 600;
+  }
+
+  .mason-tag--emerald {
+    background: var(--mason-emerald-bg);
+    border: 1px solid var(--mason-emerald-border);
+    box-shadow: none;
+    color: var(--mason-emerald);
+  }
+
+  .mason-tag--amber {
+    background: var(--mason-amber-bg);
+    border: 1px solid var(--mason-amber-border);
+    box-shadow: none;
+    color: var(--mason-amber);
+  }
+
+  .mason-tag--lavender {
+    background: var(--mason-lavender-bg);
+    border: 1px solid var(--mason-lavender-border);
+    box-shadow: none;
+    color: var(--mason-lavender);
+  }
+
+  .mason-tag--rose {
+    background: var(--mason-rose-bg);
+    border: 1px solid var(--mason-rose-border);
+    box-shadow: none;
+    color: var(--mason-rose);
+  }
+
+  .mason-tag.is-disabled {
+    opacity: var(--mason-disabled-opacity);
+  }
+
+  .mason-tag-btn,
+  .mason-tag-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 100%;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  .mason-tag-btn {
+    cursor: pointer;
+  }
+
+  .mason-tag-btn:focus-visible {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .mason-tag-icon {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mason-tag-remove {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-inline-end: 3px;
+    border: 0;
+    border-radius: var(--mason-radius-xs);
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    transition:
+      transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 120ms var(--mason-ease-out),
+      background-color 120ms var(--mason-ease-out);
+  }
+
+  .mason-tag-remove:active {
+    transform: scale(0.84);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-tag.is-selectable:not(.is-disabled):not(.is-selected):hover {
+      color: var(--mason-ink);
+    }
+    .mason-tag-remove:hover {
+      opacity: 1;
+      transform: scale(1.1);
+      background: rgba(128, 128, 128, 0.2);
+    }
+  }
+
+  /* --- ProgressBar & Spinner (Level -1 Carved Trough + Luminous Jewel Fill) --- */
+  .mason-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .mason-progress-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mason-progress-value {
+    font-family: var(--mason-font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mason-ink);
+  }
+
+  .mason-progress-track {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    padding: 2px;
+    border-radius: var(--mason-radius-pill);
+    background: var(--mason-well);
+    border: 1px solid var(--mason-border-strong);
+    box-shadow: var(--mason-recess);
+    overflow: hidden;
+  }
+
+  .mason-progress--sm .mason-progress-track {
+    height: 7px;
+    padding: 1px;
+  }
+
+  .mason-progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--mason-radius-pill);
+    transform-origin: left center;
+  }
+
+  .mason-progress-fill--emerald {
+    background: var(--mason-emerald-fill-bg);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.36);
+  }
+
+  .mason-progress-fill--amber {
+    background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
+  }
+
+  .mason-progress-fill--rose {
+    background: linear-gradient(90deg, #b91c1c 0%, #f87171 100%);
+  }
+
+  .mason-progress-fill--stone {
+    background: var(--mason-stone-bg);
+  }
+
+  @keyframes masonProgressBeam {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(300%);
+    }
+  }
+
+  .mason-progress-beam {
+    display: block;
+    width: 34%;
+    height: 100%;
+    border-radius: var(--mason-radius-pill);
+    animation: masonProgressBeam 1.4s var(--mason-ease-in-out) infinite;
+  }
+
+  .mason-spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mason-spinner--emerald {
+    color: var(--mason-emerald);
+  }
+
+  .mason-spinner--current {
+    color: currentColor;
+  }
+
+  .mason-spinner-svg {
+    width: 100%;
+    height: 100%;
+    animation: masonSpin 0.8s linear infinite;
+  }
+
+  /* --- Alert (Monolithic Extruded Stone Plaque + Recessed Jewel Icon Socket + Slow Directional Light) --- */
+  .mason-alert {
+    --mason-rim-power: 0%;
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    --mason-alert-accent: var(--mason-muted);
+    --mason-alert-glow: transparent;
+    --mason-alert-icon-glow: transparent;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 15px;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-face-top) 0%,
+        var(--mason-bs-face-mid) 54%,
+        var(--mason-bs-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-lip-hi) 0%,
+        var(--mason-bs-lip-mid1) 24%,
+        var(--mason-bs-lip-mid2) 70%,
+        var(--mason-bs-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+        var(--mason-bs-in-hi),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+        var(--mason-bs-in-lo),
+      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
+        var(--mason-bs-out-hi),
+      calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
+        var(--mason-bs-crease),
+      calc(var(--mason-lx, 0) * -3px) calc(var(--mason-ly, -1) * -3px) 5.5px -1px
+        var(--mason-bs-cast);
+    color: var(--mason-body);
+    overflow: hidden;
+    contain: layout style;
+  }
+
+  /* Subtle corner mineral aura strictly behind the carved icon socket (never floods the card) */
+  .mason-alert-bar {
+    position: absolute;
+    inset-inline-start: -26px;
+    top: -26px;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--mason-alert-glow) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* CNC-Carved Concave Stone Icon Socket (Harmonized with Radio/Checkbox/Accordion) */
+  .mason-alert-icon {
+    position: relative;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-top: 1px;
+    border-radius: 9px;
+    border: 1.5px solid transparent;
+    background:
+      var(--mason-radio-well) padding-box,
+      var(--mason-radio-lip) border-box;
+    box-shadow:
+      var(--mason-radio-shadow),
+      0 0 12px -2px var(--mason-alert-icon-glow);
+    flex-shrink: 0;
+    color: var(--mason-alert-accent);
+  }
+
+  .mason-alert--emerald {
+    --mason-alert-accent: var(--mason-emerald);
+    --mason-alert-glow: rgba(16, 185, 129, 0.13);
+    --mason-alert-icon-glow: rgba(16, 185, 129, 0.22);
+  }
+
+  .mason-alert--amber {
+    --mason-alert-accent: var(--mason-amber);
+    --mason-alert-glow: rgba(245, 158, 11, 0.13);
+    --mason-alert-icon-glow: rgba(245, 158, 11, 0.22);
+  }
+
+  .mason-alert--rose {
+    --mason-alert-accent: var(--mason-rose);
+    --mason-alert-glow: rgba(239, 68, 68, 0.13);
+    --mason-alert-icon-glow: rgba(239, 68, 68, 0.22);
+  }
+
+  .mason-alert--blue {
+    --mason-alert-accent: var(--mason-blue);
+    --mason-alert-glow: rgba(59, 130, 246, 0.13);
+    --mason-alert-icon-glow: rgba(59, 130, 246, 0.22);
+  }
+
+  .mason-alert-body {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mason-alert-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.014em;
+    color: var(--mason-ink);
+    line-height: 1.35;
+  }
+
+  .mason-alert-desc {
+    margin: 3.5px 0 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--mason-muted);
+  }
+
+  .mason-alert-action {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  .mason-alert-close {
+    position: relative;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: var(--mason-radius-xs);
+    background: transparent;
+    color: var(--mason-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      transform 110ms var(--mason-ease-out),
+      background-color 140ms var(--mason-ease-out),
+      color 140ms var(--mason-ease-out);
+  }
+
+  .mason-alert-close:active {
+    transform: scale(0.88);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-alert:hover,
+    .mason-alert[data-mason-light='hover'] {
+      --mason-rim-power: 100%;
+    }
+    .mason-alert-close:hover {
+      background: var(--mason-hover-bg);
+      color: var(--mason-ink);
+    }
+  }
+
+  /* --- Skeleton (Carved Mineral Shimmer) --- */
+  @keyframes masonSkeletonSweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .mason-skeleton-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .mason-skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--mason-radius-sm);
+    background: var(--mason-well);
+    border: 1px solid var(--mason-border);
+    box-shadow: var(--mason-recess);
+  }
+
+  .mason-skeleton--text {
+    border-radius: var(--mason-radius-xs);
+  }
+
+  .mason-skeleton--circle {
+    border-radius: 50%;
+  }
+
+  .mason-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.14) 50%,
+      transparent 100%
+    );
+    animation: masonSkeletonSweep 1.6s var(--mason-ease-in-out) infinite;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-toast-close:hover {
+      background: var(--mason-hover-bg);
+      color: var(--mason-ink);
+    }
+    .mason-tag.is-selectable:not(.is-selected):not(.is-disabled):hover {
+      color: var(--mason-ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mason-progress-beam,
+    .mason-skeleton::after {
+      animation: none !important;
+    }
+  }
+}

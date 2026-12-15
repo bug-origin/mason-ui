@@ -1,0 +1,841 @@
+/* ==========================================================================
+   Mason UI — Architectural Layout System (@layer mason.components)
+   Stack, Cluster, Grid, Container, Spacer, PageHeader, Section, Panel,
+   ScrollArea & 120fps Resizable SplitPane
+   ========================================================================== */
+
+@layer mason.components {
+  /* --- Stack (Vertical / Horizontal Flex Rhythm + Optional CNC Etched Dividers) --- */
+  .mason-stack {
+    display: flex;
+    gap: var(--mason-stack-gap, 14px);
+    min-width: 0;
+  }
+
+  .mason-stack--vertical {
+    flex-direction: column;
+  }
+
+  .mason-stack--horizontal {
+    flex-direction: row;
+  }
+
+  .mason-stack--wrap {
+    flex-wrap: wrap;
+  }
+
+  .mason-stack--full {
+    width: 100%;
+  }
+
+  .mason-stack--divided.mason-stack--vertical > * + * {
+    position: relative;
+    padding-top: var(--mason-stack-gap, 14px);
+    border-top: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    box-shadow: inset 0 1px 0 var(--mason-sheet-seam-etch, transparent);
+  }
+
+  .mason-stack--divided.mason-stack--horizontal > * + * {
+    position: relative;
+    padding-inline-start: var(--mason-stack-gap, 14px);
+    border-inline-start: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    box-shadow: inset 1px 0 0 var(--mason-sheet-seam-etch, transparent);
+  }
+
+  /* --- Cluster (Wrapping Inline Action / Metadata Row) --- */
+  .mason-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mason-cluster-gap, 8px);
+    min-width: 0;
+  }
+
+  /* --- Container (Centered Architectural Width Framing) --- */
+  .mason-container {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mason-container--centered {
+    margin-inline: auto;
+  }
+
+  .mason-container--sm {
+    max-width: 640px;
+  }
+
+  .mason-container--md {
+    max-width: 860px;
+  }
+
+  .mason-container--lg {
+    max-width: 1120px;
+  }
+
+  .mason-container--xl {
+    max-width: 1360px;
+  }
+
+  .mason-container--full {
+    max-width: none;
+  }
+
+  .mason-container-gutter--none {
+    padding-inline: 0;
+  }
+
+  .mason-container-gutter--sm {
+    padding-inline: 12px;
+  }
+
+  .mason-container-gutter--md {
+    padding-inline: clamp(16px, 3vw, 28px);
+  }
+
+  .mason-container-gutter--lg {
+    padding-inline: clamp(20px, 4vw, 44px);
+  }
+
+  /* --- Grid & GridItem (Fixed Columns or Intrinsic Auto-Fit Bento Grid) --- */
+  .mason-grid {
+    display: grid;
+    gap: var(--mason-grid-gap, 14px);
+    grid-template-columns: repeat(var(--mason-grid-cols, 2), minmax(0, 1fr));
+    min-width: 0;
+  }
+
+  .mason-grid--auto {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--mason-grid-min, 200px), 100%), 1fr));
+  }
+
+  .mason-grid-item {
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .mason-grid--cols-3,
+    .mason-grid--cols-4,
+    .mason-grid--cols-5,
+    .mason-grid--cols-6 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 440px) {
+    .mason-grid--cols-2,
+    .mason-grid--cols-3,
+    .mason-grid--cols-4,
+    .mason-grid--cols-5,
+    .mason-grid--cols-6 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* --- PageHeader (Architectural View Header with Carved Icon Socket & Etched Seam) --- */
+  .mason-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    min-width: 0;
+  }
+
+  .mason-page-header--compact {
+    padding: 10px 0;
+    gap: 12px;
+  }
+
+  .mason-page-header--bordered {
+    border-bottom: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    box-shadow: 0 1px 0 var(--mason-sheet-seam-etch, transparent);
+  }
+
+  .mason-page-header--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding-inline: 20px;
+    background: var(--mason-header-bg);
+    backdrop-filter: blur(14px) saturate(1.12);
+    -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  }
+
+  .mason-page-header-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mason-page-header-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--mason-radius-md);
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        180deg,
+        var(--mason-cw-face-dark) 0%,
+        var(--mason-cw-face-mid) 52%,
+        var(--mason-cw-face-lit) 100%
+      ) padding-box,
+      linear-gradient(
+        180deg,
+        var(--mason-cw-lip-lo) 0%,
+        var(--mason-cw-lip-mid2) 28%,
+        var(--mason-cw-lip-mid1) 70%,
+        var(--mason-cw-lip-hi) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 3.5px 7px var(--mason-cw-in-deep),
+      inset 0 1px 2px var(--mason-cw-in-crease),
+      inset 0 -1px 1.2px var(--mason-cw-in-hi),
+      0 1px 2px var(--mason-cw-out-hi);
+    color: var(--mason-ink);
+    flex-shrink: 0;
+  }
+
+  .mason-page-header--compact .mason-page-header-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--mason-radius-sm);
+  }
+
+  .mason-page-header-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .mason-page-header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mason-muted);
+    line-height: 1.2;
+  }
+
+  .mason-page-header-title {
+    margin: 0;
+    font-family: var(--mason-font-display);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.28;
+    color: var(--mason-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mason-page-header--compact .mason-page-header-title {
+    font-size: 14.5px;
+  }
+
+  .mason-page-header-desc {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--mason-muted);
+  }
+
+  .mason-page-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* --- Section (Structured Content Region) --- */
+  .mason-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mason-section-gap, 14px);
+    min-width: 0;
+  }
+
+  .mason-section--plate,
+  .mason-section--well {
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    --mason-carve: 0;
+    --mason-carve-mix: 0%;
+    position: relative;
+    padding: 16px 18px;
+    border-radius: 15px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-face-dark) var(--mason-carve-mix), var(--mason-bs-face-top)) 0%,
+        color-mix(in srgb, var(--mason-cw-face-mid) var(--mason-carve-mix), var(--mason-bs-face-mid)) 54%,
+        color-mix(in srgb, var(--mason-cw-face-lit) var(--mason-carve-mix), var(--mason-bs-face-bot)) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-lip-lo) var(--mason-carve-mix), var(--mason-bs-lip-hi)) 0%,
+        color-mix(in srgb, var(--mason-cw-lip-mid2) var(--mason-carve-mix), var(--mason-bs-lip-mid1)) 24%,
+        color-mix(in srgb, var(--mason-cw-lip-mid1) var(--mason-carve-mix), var(--mason-bs-lip-mid2)) 70%,
+        color-mix(in srgb, var(--mason-cw-lip-hi) var(--mason-carve-mix), var(--mason-bs-lip-lo)) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1.5px * (1 - var(--mason-carve)))
+        calc(2px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-in-hi)),
+      inset calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(2.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-in-lo)),
+      calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(3px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-out-hi)),
+      calc(var(--mason-lx, 0) * -1px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1px * (1 - var(--mason-carve)))
+        calc(1.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-crease)),
+      calc(var(--mason-lx, 0) * -3px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -3px * (1 - var(--mason-carve)))
+        calc(5.5px * (1 - var(--mason-carve)))
+        calc(-1px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-cast)),
+      inset calc(var(--mason-lx, 0) * -4px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -4px * var(--mason-carve))
+        calc(9px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-deep) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-crease) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * 1px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * 1px * var(--mason-carve))
+        calc(1.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-hi) var(--mason-carve-mix), transparent),
+      calc(var(--mason-lx, 0) * -1px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1px * var(--mason-carve))
+        calc(2.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-out-hi) var(--mason-carve-mix), transparent);
+    transition:
+      --mason-carve var(--mason-dur-morph) var(--mason-ease-depth),
+      --mason-carve-mix var(--mason-dur-morph) var(--mason-ease-depth);
+  }
+
+  .mason-section--well {
+    --mason-carve: 1;
+    --mason-carve-mix: 100%;
+  }
+
+  .mason-section--subtle {
+    padding: 16px 18px;
+    border-radius: 15px;
+    background: var(--mason-well-soft);
+    border: 1.5px solid var(--mason-border);
+  }
+
+  .mason-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .mason-section-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .mason-section-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.014em;
+    color: var(--mason-ink);
+  }
+
+  .mason-section-desc {
+    margin: 0;
+    font-size: 12px;
+    color: var(--mason-muted);
+    line-height: 1.45;
+  }
+
+  .mason-section-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .mason-section-body {
+    min-width: 0;
+  }
+
+  /* --- Panel (Architectural Stone Module Matching Refined Dialog/Drawer Craft) --- */
+  .mason-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    color: var(--mason-ink);
+    overflow: hidden;
+    contain: layout style;
+    min-width: 0;
+  }
+
+  .mason-panel--sheet,
+  .mason-panel--carved {
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    --mason-carve: 0;
+    --mason-carve-mix: 0%;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-face-dark) var(--mason-carve-mix), var(--mason-bs-face-top)) 0%,
+        color-mix(in srgb, var(--mason-cw-face-mid) var(--mason-carve-mix), var(--mason-bs-face-mid)) 54%,
+        color-mix(in srgb, var(--mason-cw-face-lit) var(--mason-carve-mix), var(--mason-bs-face-bot)) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-lip-lo) var(--mason-carve-mix), var(--mason-bs-lip-hi)) 0%,
+        color-mix(in srgb, var(--mason-cw-lip-mid2) var(--mason-carve-mix), var(--mason-bs-lip-mid1)) 24%,
+        color-mix(in srgb, var(--mason-cw-lip-mid1) var(--mason-carve-mix), var(--mason-bs-lip-mid2)) 70%,
+        color-mix(in srgb, var(--mason-cw-lip-hi) var(--mason-carve-mix), var(--mason-bs-lip-lo)) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1.5px * (1 - var(--mason-carve)))
+        calc(2px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-in-hi)),
+      inset calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(2.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-in-lo)),
+      calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(3px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-out-hi)),
+      calc(var(--mason-lx, 0) * -1px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1px * (1 - var(--mason-carve)))
+        calc(1.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-crease)),
+      calc(var(--mason-lx, 0) * -3px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -3px * (1 - var(--mason-carve)))
+        calc(5.5px * (1 - var(--mason-carve)))
+        calc(-1px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-cast)),
+      inset calc(var(--mason-lx, 0) * -4px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -4px * var(--mason-carve))
+        calc(9px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-deep) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-crease) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * 1px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * 1px * var(--mason-carve))
+        calc(1.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-hi) var(--mason-carve-mix), transparent),
+      calc(var(--mason-lx, 0) * -1px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1px * var(--mason-carve))
+        calc(2.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-out-hi) var(--mason-carve-mix), transparent);
+    transition:
+      --mason-carve var(--mason-dur-morph) var(--mason-ease-depth),
+      --mason-carve-mix var(--mason-dur-morph) var(--mason-ease-depth);
+  }
+
+  .mason-panel--carved {
+    --mason-carve: 1;
+    --mason-carve-mix: 100%;
+  }
+
+  .mason-panel--flush {
+    background: var(--mason-well-soft);
+    border: 1px solid var(--mason-border);
+  }
+
+  .mason-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    box-shadow: 0 1px 0 var(--mason-sheet-seam-etch, transparent);
+    flex-shrink: 0;
+  }
+
+  .mason-panel-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .mason-panel-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    color: var(--mason-ink);
+    line-height: 1.3;
+  }
+
+  .mason-panel-subtitle {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--mason-muted);
+    line-height: 1.4;
+  }
+
+  .mason-panel-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mason-panel-body {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .mason-panel-pad--none .mason-panel-body {
+    padding: 0;
+  }
+
+  .mason-panel-pad--sm .mason-panel-body {
+    padding: 10px 12px;
+  }
+
+  .mason-panel-pad--md .mason-panel-body {
+    padding: 14px 16px;
+  }
+
+  .mason-panel-pad--lg .mason-panel-body {
+    padding: 20px 22px;
+  }
+
+  .mason-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    background: var(--mason-sheet-footer-bg, transparent);
+    box-shadow: inset 0 1px 0 var(--mason-sheet-seam-etch, transparent);
+    flex-shrink: 0;
+  }
+
+  /* --- ScrollArea (Thin Sculpted Stone Scrollbar + Optical Edge Fades) --- */
+  .mason-scroll-area {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .mason-scroll-area--carved {
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        0deg,
+        var(--mason-cw-face-lit) 0%,
+        var(--mason-cw-face-mid) 50%,
+        var(--mason-cw-face-dark) 100%
+      ) padding-box,
+      linear-gradient(
+        0deg,
+        var(--mason-cw-lip-hi) 0%,
+        var(--mason-cw-lip-mid1) 30%,
+        var(--mason-cw-lip-mid2) 74%,
+        var(--mason-cw-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 4px 9px var(--mason-cw-in-deep),
+      inset 0 1.5px 3px var(--mason-cw-in-crease),
+      inset 0 -1px 1.5px var(--mason-cw-in-hi),
+      0 1px 2.5px var(--mason-cw-out-hi);
+  }
+
+  .mason-scroll-viewport {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mason-scrollbar-thumb) transparent;
+    overscroll-behavior: contain;
+  }
+
+  .mason-scroll-viewport:focus-visible {
+    box-shadow: inset 0 0 0 1.5px var(--mason-focus-ring);
+    border-radius: inherit;
+  }
+
+  .mason-scroll-viewport--vertical {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .mason-scroll-viewport--horizontal {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .mason-scroll-viewport--both {
+    overflow: auto;
+  }
+
+  .mason-scroll-viewport::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .mason-scroll-viewport::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .mason-scroll-viewport::-webkit-scrollbar-thumb {
+    background: var(--mason-scrollbar-thumb);
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    background-clip: content-box;
+  }
+
+  /* Passive Optical Edge Fade Masks */
+  .mason-scroll-viewport--fade[data-fade-top]:not([data-fade-bottom]) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22px, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22px, #000 100%);
+  }
+
+  .mason-scroll-viewport--fade[data-fade-bottom]:not([data-fade-top]) {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 22px), transparent 100%);
+  }
+
+  .mason-scroll-viewport--fade[data-fade-top][data-fade-bottom] {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 20px,
+      #000 calc(100% - 20px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 20px,
+      #000 calc(100% - 20px),
+      transparent 100%
+    );
+  }
+
+  .mason-scroll-viewport--fade[data-fade-left]:not([data-fade-right]) {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 100%);
+  }
+
+  .mason-scroll-viewport--fade[data-fade-right]:not([data-fade-left]) {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+  }
+
+  .mason-scroll-viewport--fade[data-fade-left][data-fade-right] {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 20px,
+      #000 calc(100% - 20px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 20px,
+      #000 calc(100% - 20px),
+      transparent 100%
+    );
+  }
+
+  /* --- SplitPane (120fps Pointer-Capture Resizable Stone Panes) --- */
+  .mason-split {
+    --mason-split-ratio: 42%;
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 120px;
+    overflow: hidden;
+    contain: layout style;
+  }
+
+  .mason-split--horizontal {
+    flex-direction: row;
+  }
+
+  .mason-split--vertical {
+    flex-direction: column;
+  }
+
+  .mason-split--framed {
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    border-radius: 16px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-face-top) 0%,
+        var(--mason-bs-face-mid) 54%,
+        var(--mason-bs-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-lip-hi) 0%,
+        var(--mason-bs-lip-mid1) 24%,
+        var(--mason-bs-lip-mid2) 70%,
+        var(--mason-bs-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+        var(--mason-bs-in-hi),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+        var(--mason-bs-in-lo),
+      calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 3px
+        var(--mason-bs-out-hi),
+      calc(var(--mason-lx, 0) * -1px) calc(var(--mason-ly, -1) * -1px) 1.5px
+        var(--mason-bs-crease),
+      calc(var(--mason-lx, 0) * -3px) calc(var(--mason-ly, -1) * -3px) 5.5px -1px
+        var(--mason-bs-cast);
+  }
+
+  .mason-split.is-dragging {
+    user-select: none;
+  }
+
+  .mason-split--horizontal.is-dragging {
+    cursor: col-resize;
+  }
+
+  .mason-split--vertical.is-dragging {
+    cursor: row-resize;
+  }
+
+  .mason-split-pane {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .mason-split--horizontal > .mason-split-primary {
+    flex: 0 0 calc(var(--mason-split-ratio) - 5px);
+  }
+
+  .mason-split--vertical > .mason-split-primary {
+    flex: 0 0 calc(var(--mason-split-ratio) - 5px);
+  }
+
+  .mason-split-secondary {
+    flex: 1 1 0%;
+  }
+
+  .mason-split-handle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    touch-action: none;
+    outline: none;
+    background: var(--mason-sheet-footer-bg, transparent);
+    transition: background-color 140ms var(--mason-ease-out);
+  }
+
+  .mason-split--horizontal > .mason-split-handle {
+    width: 10px;
+    cursor: col-resize;
+    border-inline-start: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    border-inline-end: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    box-shadow:
+      inset 1px 0 0 var(--mason-sheet-seam-etch, transparent),
+      inset -1px 0 0 var(--mason-sheet-seam-etch, transparent);
+  }
+
+  .mason-split--vertical > .mason-split-handle {
+    height: 10px;
+    cursor: row-resize;
+    border-top: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    border-bottom: 1px solid var(--mason-sheet-seam, var(--mason-divider));
+    box-shadow:
+      inset 0 1px 0 var(--mason-sheet-seam-etch, transparent),
+      inset 0 -1px 0 var(--mason-sheet-seam-etch, transparent);
+  }
+
+  .mason-split-grip {
+    display: block;
+    border-radius: 999px;
+    background: var(--mason-muted);
+    opacity: 0.42;
+    transition:
+      opacity 140ms var(--mason-ease-out),
+      transform 140ms var(--mason-ease-out),
+      background-color 140ms var(--mason-ease-out);
+  }
+
+  .mason-split--horizontal .mason-split-grip {
+    width: 3px;
+    height: 28px;
+  }
+
+  .mason-split--vertical .mason-split-grip {
+    width: 28px;
+    height: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mason-split-handle:hover .mason-split-grip {
+      opacity: 0.85;
+      background: var(--mason-ink);
+    }
+  }
+
+  .mason-split.is-dragging .mason-split-grip,
+  .mason-split-handle:focus-visible .mason-split-grip {
+    opacity: 1;
+    background: var(--mason-ink);
+  }
+
+  .mason-split--horizontal.is-dragging .mason-split-grip {
+    transform: scaleY(1.22);
+  }
+
+  .mason-split--vertical.is-dragging .mason-split-grip {
+    transform: scaleX(1.22);
+  }
+
+  .mason-split-handle:focus-visible {
+    background: var(--mason-hover-bg);
+  }
+
+  .mason-split-handle:focus-visible .mason-split-grip {
+    box-shadow: 0 0 0 2px var(--mason-focus-ring);
+  }
+}

@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Mason UI (石匠 UI) — Authoritative CSS Cascade Layer Order
+   Every Mason stylesheet lives inside these ordered layers so:
+   1. Tailwind v4 Preflight (`theme`, `base`) always stays BELOW Mason components,
+      even when `@mason-ui/react/styles.css` is imported before `@import 'tailwindcss'`.
+   2. Hover / Active / Material / Workbench precedence is deterministic.
+   3. Zero structural !important hacks are ever needed.
+   4. Tailwind `utilities` and unlayered consumer CSS still override cleanly.
+   ========================================================================== */
+
+@layer theme, base, mason.tokens, mason.base, mason.primitives, mason.components, mason.materials, mason.workbench, components, mason.overrides, utilities;

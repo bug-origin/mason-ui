@@ -1,0 +1,143 @@
+@layer mason.base {
+  /* ==========================================================================
+     Mason UI (石匠 UI) — Base Accessibility, Typography & Motion Invariants
+     Low-specificity (:where) defaults so consumer styles and Tailwind never clash.
+     ========================================================================== */
+
+  :where(:root) {
+    font-family: var(--mason-font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    color: var(--mason-ink);
+    background: var(--mason-canvas);
+    scrollbar-color: var(--mason-scrollbar-thumb) var(--mason-scrollbar-track);
+  }
+
+  :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
+
+  :where(body) {
+    margin: 0;
+    background: var(--mason-canvas);
+    color: var(--mason-ink);
+    /* Prevent horizontal overflow without creating a scroll container that breaks position: sticky when React Aria locks html overflow */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(25, 184, 138, 0.24);
+    color: var(--mason-ink);
+  }
+
+  @supports not (scrollbar-color: auto) {
+    *::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: var(--mason-scrollbar-thumb);
+      border-radius: 6px;
+    }
+    *::-webkit-scrollbar-track {
+      background: var(--mason-scrollbar-track);
+    }
+  }
+
+  .mason-sr-only:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .mason-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes masonSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes masonPulseBeacon {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.42;
+    }
+  }
+
+  .mason-spin {
+    animation: masonSpin 0.85s linear infinite;
+  }
+
+  /* Reduced Motion Accessibility Degradation (Opacity-Only, Zero Travel) */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --mason-dur-press-in: 0ms;
+      --mason-dur-press-out: 0ms;
+      --mason-dur-morph: 0ms;
+    }
+    .mason-btn:active,
+    .mason-surface--interactive:active,
+    .mason-theme-toggle:active,
+    .mason-theme-option:active,
+    .mason-btn:hover,
+    .mason-surface--interactive:hover,
+    .mason-theme-toggle:hover,
+    .mason-theme-option:hover,
+    .mason-input-shell:focus-within .mason-input-icon {
+      transform: none !important;
+    }
+    .mason-surface--stone::after {
+      display: none !important;
+    }
+    .mason-beacon-dot--pulse {
+      animation: none !important;
+    }
+  }
+
+  /* Forced Colors / High Contrast Accessibility Fallback */
+  @media (forced-colors: active) {
+    .mason-btn,
+    .mason-surface,
+    .mason-dialog,
+    .mason-drawer-modal,
+    .mason-popover,
+    .mason-tooltip-inner,
+    .mason-toast,
+    .mason-input,
+    .mason-input-shell,
+    .mason-textarea,
+    .mason-select,
+    .mason-switch-track,
+    .mason-checkbox-box,
+    .mason-radio-ring,
+    .mason-slider-trough,
+    .mason-code-slab,
+    .mason-console-trace,
+    .mason-diff,
+    .mason-approval {
+      border: 1px solid CanvasText !important;
+      box-shadow: none !important;
+    }
+    .mason-btn--primary,
+    .mason-btn--stone {
+      border: 1px solid ButtonText !important;
+    }
+    .mason-theme-option[aria-checked='true'],
+    .mason-tab[data-selected] {
+      outline: 2px solid Highlight;
+    }
+  }
+}

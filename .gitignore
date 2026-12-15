@@ -1,0 +1,23 @@
+# Node & Web build artifacts
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# SwiftPM & Xcode artifacts
+.build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+
+# OS & editor files
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+*.log

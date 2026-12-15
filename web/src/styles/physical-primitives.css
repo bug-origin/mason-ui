@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Mason UI (石匠 UI) — Shared Physical Primitives (@layer mason.primitives)
+   Orthogonal data-attribute contracts so ANY new component automatically
+   inherits Mason's 4-level elevation grammar, 3-tier height scale, and
+   calibrated hover / press / monochrome-focus physics.
+   ========================================================================== */
+
+@layer mason.primitives {
+  /* --- 1. Four-Level Physical Depth Grammar (data-mason-depth) ---
+     Unified Houdini convex ↔ concave relief equation: switching depth between
+     `raised` and `carved` smoothly sinks or extrudes the stone along the Z-axis. */
+  [data-mason-depth='raised'],
+  [data-mason-depth='carved'] {
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    --mason-carve: 0;
+    --mason-carve-mix: 0%;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-face-dark) var(--mason-carve-mix), var(--mason-bs-face-top)) 0%,
+        color-mix(in srgb, var(--mason-cw-face-mid) var(--mason-carve-mix), var(--mason-bs-face-mid)) 54%,
+        color-mix(in srgb, var(--mason-cw-face-lit) var(--mason-carve-mix), var(--mason-bs-face-bot)) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        color-mix(in srgb, var(--mason-cw-lip-lo) var(--mason-carve-mix), var(--mason-bs-lip-hi)) 0%,
+        color-mix(in srgb, var(--mason-cw-lip-mid2) var(--mason-carve-mix), var(--mason-bs-lip-mid1)) 24%,
+        color-mix(in srgb, var(--mason-cw-lip-mid1) var(--mason-carve-mix), var(--mason-bs-lip-mid2)) 70%,
+        color-mix(in srgb, var(--mason-cw-lip-hi) var(--mason-carve-mix), var(--mason-bs-lip-lo)) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1.5px * (1 - var(--mason-carve)))
+        calc(2px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-in-hi)),
+      inset calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(2.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-in-lo)),
+      calc(var(--mason-lx, 0) * 1.5px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * 1.5px * (1 - var(--mason-carve)))
+        calc(3px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-out-hi)),
+      calc(var(--mason-lx, 0) * -1px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -1px * (1 - var(--mason-carve)))
+        calc(1.5px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-crease)),
+      calc(var(--mason-lx, 0) * -3px * (1 - var(--mason-carve)))
+        calc(var(--mason-ly, -1) * -3px * (1 - var(--mason-carve)))
+        calc(5.5px * (1 - var(--mason-carve)))
+        calc(-1px * (1 - var(--mason-carve)))
+        color-mix(in srgb, transparent var(--mason-carve-mix), var(--mason-bs-cast)),
+      inset calc(var(--mason-lx, 0) * -4.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -4.5px * var(--mason-carve))
+        calc(10px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-deep) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-crease) var(--mason-carve-mix), transparent),
+      inset calc(var(--mason-lx, 0) * 1.2px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * 1.2px * var(--mason-carve))
+        calc(1.5px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-in-hi) var(--mason-carve-mix), transparent),
+      calc(var(--mason-lx, 0) * -1.5px * var(--mason-carve))
+        calc(var(--mason-ly, -1) * -1.5px * var(--mason-carve))
+        calc(3px * var(--mason-carve))
+        color-mix(in srgb, var(--mason-cw-out-hi) var(--mason-carve-mix), transparent);
+    transition:
+      --mason-carve var(--mason-dur-morph) var(--mason-ease-depth),
+      --mason-carve-mix var(--mason-dur-morph) var(--mason-ease-depth);
+  }
+
+  [data-mason-depth='carved'] {
+    --mason-carve: 1;
+    --mason-carve-mix: 100%;
+  }
+
+  [data-mason-depth='flush'] {
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+  }
+
+  [data-mason-depth='float'] {
+    --mason-lx: 0;
+    --mason-ly: -1;
+    --mason-light-angle: 180deg;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-face-top) 0%,
+        var(--mason-bs-face-mid) 54%,
+        var(--mason-bs-face-bot) 100%
+      ) padding-box,
+      linear-gradient(
+        var(--mason-light-angle, 180deg),
+        var(--mason-bs-lip-hi) 0%,
+        var(--mason-bs-lip-mid1) 24%,
+        var(--mason-bs-lip-mid2) 70%,
+        var(--mason-bs-lip-lo) 100%
+      ) border-box;
+    box-shadow:
+      inset calc(var(--mason-lx, 0) * -1.5px) calc(var(--mason-ly, -1) * -1.5px) 2px
+        var(--mason-bs-in-hi),
+      inset calc(var(--mason-lx, 0) * 1.5px) calc(var(--mason-ly, -1) * 1.5px) 2.5px
+        var(--mason-bs-in-lo),
+      var(--mason-sheet-outer-shadow);
+  }
+
+  /* --- 2. Unified 3-Tier Control Geometry Scale (data-mason-control) --- */
+  [data-mason-control='sm'] {
+    --mason-control-h: var(--mason-h-sm);
+    height: var(--mason-h-sm);
+    font-size: var(--mason-fs-sm);
+    border-radius: var(--mason-radius-sm);
+  }
+
+  [data-mason-control='md'] {
+    --mason-control-h: var(--mason-h-md);
+    height: var(--mason-h-md);
+    font-size: var(--mason-fs-md);
+    border-radius: var(--mason-radius-md);
+  }
+
+  [data-mason-control='lg'] {
+    --mason-control-h: var(--mason-h-lg);
+    height: var(--mason-h-lg);
+    font-size: var(--mason-fs-lg);
+    border-radius: var(--mason-radius-md);
+  }
+
+  /* --- 3. Shared Interactive Physics Contracts (data-mason-interactive) --- */
+  [data-mason-interactive='key'] {
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+    transition:
+      transform var(--mason-dur-press) var(--mason-ease-out),
+      background-color var(--mason-dur-enter) var(--mason-ease-out),
+      border-color var(--mason-dur-enter) var(--mason-ease-out),
+      color var(--mason-dur-enter) var(--mason-ease-out),
+      box-shadow var(--mason-dur-press) var(--mason-ease-out),
+      filter var(--mason-dur-press) var(--mason-ease-out),
+      opacity var(--mason-dur-enter) var(--mason-ease-out);
+  }
+
+  [data-mason-interactive='key']:focus-visible,
+  [data-mason-interactive='key'][data-focus-visible] {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 2px;
+  }
+
+  [data-mason-interactive='well'] {
+    transition:
+      background-color var(--mason-dur-enter) var(--mason-ease-out),
+      border-color var(--mason-dur-enter) var(--mason-ease-out),
+      box-shadow var(--mason-dur-enter) var(--mason-ease-out);
+  }
+
+  [data-mason-interactive='well']:focus,
+  [data-mason-interactive='well']:focus-within {
+    outline: none;
+    background: var(--mason-well-focus);
+    border-color: var(--mason-focus-border);
+    box-shadow: var(--mason-recess-focus);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-mason-interactive='well']:not(:disabled):not([data-disabled]):not(:focus):not(:focus-within):not([aria-invalid='true']):not([data-invalid]):hover {
+      border-color: var(--mason-hover-border);
+    }
+  }
+
+  [data-mason-interactive='key']:not(:disabled):not([data-disabled]):active,
+  [data-mason-interactive='key'][data-pressed]:not(:disabled):not([data-disabled]) {
+    transform: translateY(1px) scale(0.972);
+    transition-duration: 55ms;
+  }
+
+  /* Shared Portal Overlay Motion Wrapper */
+  .mason-overlay-motion {
+    transform-origin: inherit;
+  }
+}

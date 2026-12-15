@@ -1,0 +1,858 @@
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createElement as h, createRef } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  Accordion,
+  Alert,
+  AppShell,
+  ApprovalCard,
+  Avatar,
+  AvatarGroup,
+  Badge,
+  Breadcrumbs,
+  Button,
+  Calendar,
+  Checkbox,
+  CheckboxGroup,
+  Cluster,
+  CodeSlab,
+  ComboBox,
+  CommandPalette,
+  ConsoleTrace,
+  Container,
+  CoveWell,
+  DateField,
+  DatePicker,
+  DateRangePicker,
+  Dialog,
+  DiffViewer,
+  Divider,
+  Drawer,
+  DropdownMenu,
+  EmptyState,
+  Field,
+  Grid,
+  GridItem,
+  HStack,
+  HoldButton,
+  IconButton,
+  Input,
+  Kbd,
+  ListBox,
+  MasonNumber,
+  MasonProvider,
+  MasonReveal,
+  MasonStagePresence,
+  MasonSurfaceProvider,
+  MasonToaster,
+  NativeSelect,
+  NumberField,
+  ObsidianSlab,
+  PageHeader,
+  Pagination,
+  Panel,
+  PanelBody,
+  PanelFooter,
+  PanelHeader,
+  Popover,
+  ProgressBar,
+  ProgressCircle,
+  Radio,
+  RadioGroup,
+  RangeCalendar,
+  ScrollArea,
+  SearchField,
+  Section,
+  SegmentedControl,
+  SelectField,
+  Shortcut,
+  Skeleton,
+  Slider,
+  Spacer,
+  Spinner,
+  SplitPane,
+  Stack,
+  StatusBeacon,
+  StoneCard,
+  StoneFinishSelector,
+  StoneKnob,
+  StoneMeter,
+  StoneShaderSurface,
+  Surface,
+  Switch,
+  Tab,
+  TabList,
+  TabPanel,
+  Table,
+  Tabs,
+  TagGroup,
+  TelemetryCard,
+  TelemetryGrid,
+  TextArea,
+  ThemeModeSelector,
+  ThemeToggle,
+  TimeField,
+  ToggleButton,
+  ToggleButtonGroup,
+  Tooltip,
+  VStack,
+  assignRef,
+  attachCarvedPointerLight,
+  createToastStore,
+  getCustomStonesStyleText,
+  getMasonStoneDefinition,
+  getPointerLightMetrics,
+  getStoneShaderProfile,
+  isLightStoneFinish,
+  listMasonStones,
+  mergeRefs,
+  registerMasonStone,
+  registerStoneShaderProfile,
+  subscribeMasonStones,
+  unregisterMasonStone,
+  useMasonStone,
+  useMasonTheme,
+} from '@mason-ui/react';
+
+// ---------------------------------------------------------------------------
+// 1. Pointer-Light Engine Hardening (Nested Arbitration, Cached matchMedia, GC)
+// ---------------------------------------------------------------------------
+
+interface MockEl {
+  parentNode: MockEl | null;
+  children: MockEl[];
+  isConnected: boolean;
+  attrs: Map<string, string>;
+  styles: Map<string, string>;
+  listeners: Map<string, Set<(e: any) => void>>;
+  disabled: boolean;
+  rect: { left: number; top: number; width: number; height: number };
+  getAttribute: (name: string) => string | null;
+  setAttribute: (name: string, value: string) => void;
+  removeAttribute: (name: string) => void;
+  matches: (selector: string) => boolean;
+  contains: (other: MockEl | null) => boolean;
+  getBoundingClientRect: () => { left: number; top: number; width: number; height: number };
+  addEventListener: (type: string, fn: (e: any) => void) => void;
+  removeEventListener: (type: string, fn: (e: any) => void) => void;
+  dispatch: (type: string, event?: Record<string, unknown>) => void;
+  style: {
+    setProperty: (k: string, v: string) => void;
+    removeProperty: (k: string) => void;
+  };
+}
+
+function createMockElement(parent: MockEl | null = null): MockEl {
+  const attrs = new Map<string, string>();
+  const styles = new Map<string, string>();
+  const listeners = new Map<string, Set<(e: any) => void>>();
+  const el: MockEl = {
+    parentNode: parent,
+    children: [],
+    isConnected: true,
+    attrs,
+    styles,
+    listeners,
+    disabled: false,
+    rect: { left: 0, top: 0, width: 120, height: 40 },
+    getAttribute: (name) => attrs.get(name) ?? null,
+    setAttribute: (name, value) => {
+      attrs.set(name, value);
+    },
+    removeAttribute: (name) => {
+      attrs.delete(name);
+    },
+    matches: () => el.disabled,
+    contains: (other) => {
+      let cur = other;
+      while (cur) {
+        if (cur === el) return true;
+        cur = cur.parentNode;
+      }
+      return false;
+    },
+    getBoundingClientRect: () => el.rect,
+    addEventListener: (type, fn) => {
+      let set = listeners.get(type);
+      if (!set) {
+        set = new Set();
+        listeners.set(type, set);
+      }
+      set.add(fn);
+    },
+    removeEventListener: (type, fn) => {
+      listeners.get(type)?.delete(fn);
+    },
+    dispatch: (type, event = {}) => {
+      const set = listeners.get(type);
+      if (!set) return;
+      for (const fn of Array.from(set)) fn(event);
+    },
+    style: {
+      setProperty: (k, v) => {
+        styles.set(k, v);
+      },
+      removeProperty: (k) => {
+        styles.delete(k);
+      },
+    },
+  };
+  parent?.children.push(el);
+  return el;
+}
+
+describe('Mason UI — Pointer-Light Engine Hardening', () => {
+  const origWindow = globalThis.window;
+  const origDocument = globalThis.document;
+
+  afterEach(() => {
+    if (origWindow === undefined) {
+      delete (globalThis as Record<string, unknown>).window;
+    } else {
+      globalThis.window = origWindow;
+    }
+    if (origDocument === undefined) {
+      delete (globalThis as Record<string, unknown>).document;
+    } else {
+      globalThis.document = origDocument;
+    }
+  });
+
+  function installMockDom() {
+    const winListeners = new Map<string, Set<(e: any) => void>>();
+    const docListeners = new Map<string, Set<(e: any) => void>>();
+    const mqlListeners = new Set<(e: { matches: boolean }) => void>();
+    let rafCounter = 0;
+    const pendingRafs = new Map<number, (ts: number) => void>();
+    let matchMediaCalls = 0;
+
+    const mql = {
+      matches: false,
+      addEventListener: (_: string, fn: (e: { matches: boolean }) => void) => mqlListeners.add(fn),
+      removeEventListener: (_: string, fn: (e: { matches: boolean }) => void) =>
+        mqlListeners.delete(fn),
+    };
+
+    const mockWindow = {
+      matchMedia: () => {
+        matchMediaCalls += 1;
+        return mql;
+      },
+      addEventListener: (type: string, fn: (e: any) => void) => {
+        let set = winListeners.get(type);
+        if (!set) {
+          set = new Set();
+          winListeners.set(type, set);
+        }
+        set.add(fn);
+      },
+      removeEventListener: (type: string, fn: (e: any) => void) => {
+        winListeners.get(type)?.delete(fn);
+      },
+      requestAnimationFrame: (cb: (ts: number) => void) => {
+        const id = ++rafCounter;
+        pendingRafs.set(id, cb);
+        return id;
+      },
+      cancelAnimationFrame: (id: number) => {
+        pendingRafs.delete(id);
+      },
+    };
+
+    const mockDocument = {
+      hidden: false,
+      addEventListener: (type: string, fn: (e: any) => void) => {
+        let set = docListeners.get(type);
+        if (!set) {
+          set = new Set();
+          docListeners.set(type, set);
+        }
+        set.add(fn);
+      },
+      removeEventListener: (type: string, fn: (e: any) => void) => {
+        docListeners.get(type)?.delete(fn);
+      },
+    };
+
+    (globalThis as Record<string, unknown>).window = mockWindow;
+    (globalThis as Record<string, unknown>).document = mockDocument;
+
+    return {
+      getMatchMediaCalls: () => matchMediaCalls,
+      pendingRafs,
+      dispatchWindow: (type: string, event: Record<string, unknown> = {}) => {
+        for (const fn of Array.from(winListeners.get(type) ?? [])) fn(event);
+      },
+      setHidden: (hidden: boolean) => {
+        mockDocument.hidden = hidden;
+        for (const fn of Array.from(docListeners.get('visibilitychange') ?? [])) fn({});
+      },
+      setReducedMotion: (matches: boolean) => {
+        mql.matches = matches;
+        for (const fn of Array.from(mqlListeners)) fn({ matches });
+      },
+    };
+  }
+
+  it('arbitrates deeply nested hover layers (caps active depth to 2), caches matchMedia, pauses when hidden, and auto-GCs disconnected nodes', () => {
+    const env = installMockDom();
+    const root = createMockElement(null);
+    const panel = createMockElement(root);
+    const group = createMockElement(panel);
+    const leaf = createMockElement(group);
+
+    const hRoot = attachCarvedPointerLight(root as unknown as HTMLElement);
+    const hPanel = attachCarvedPointerLight(panel as unknown as HTMLElement);
+    const hGroup = attachCarvedPointerLight(group as unknown as HTMLElement);
+    const hLeaf = attachCarvedPointerLight(leaf as unknown as HTMLElement);
+
+    try {
+      // Hover all 4 nested ancestors simultaneously (StoneCard -> Panel -> AvatarGroup -> Avatar)
+      for (const node of [root, panel, group, leaf]) {
+        node.dispatch('pointerenter', { pointerType: 'mouse', clientX: 90, clientY: 10 });
+      }
+
+      const metrics = getPointerLightMetrics();
+      expect(metrics.trackedCount).toBe(4);
+      expect(metrics.activeCount).toBe(2);
+      expect(metrics.suppressedCount).toBe(2);
+      expect(metrics.listening).toBe(true);
+
+      // Deepest 2 layers stay actively lit; outer 2 ancestors are cleanly suppressed
+      expect(leaf.getAttribute('data-mason-light')).toBe('hover');
+      expect(group.getAttribute('data-mason-light')).toBe('hover');
+      expect(panel.getAttribute('data-mason-light')).toBeNull();
+      expect(root.getAttribute('data-mason-light')).toBeNull();
+
+      // Leaving the leaf promotes panel back into the active 2-layer window
+      leaf.dispatch('pointerleave');
+      expect(getPointerLightMetrics().activeCount).toBe(2);
+      expect(group.getAttribute('data-mason-light')).toBe('hover');
+      expect(panel.getAttribute('data-mason-light')).toBe('hover');
+      expect(root.getAttribute('data-mason-light')).toBeNull();
+
+      // Pump 25 pointermoves — matchMedia must NEVER be called per move
+      const beforeCalls = env.getMatchMediaCalls();
+      for (let i = 0; i < 25; i += 1) {
+        env.dispatchWindow('pointermove', { pointerType: 'mouse', clientX: 20 + i * 3, clientY: 14 });
+      }
+      expect(env.getMatchMediaCalls()).toBe(beforeCalls);
+
+      // Hiding the document cancels scheduled rAF loops immediately
+      expect(env.pendingRafs.size).toBeGreaterThan(0);
+      env.setHidden(true);
+      expect(env.pendingRafs.size).toBe(0);
+      env.setHidden(false);
+
+      // Disconnected element is automatically garbage-collected on next pointermove
+      const orphan = createMockElement(null);
+      attachCarvedPointerLight(orphan as unknown as HTMLElement);
+      expect(getPointerLightMetrics().trackedCount).toBe(5);
+      orphan.isConnected = false;
+      env.dispatchWindow('pointermove', { pointerType: 'mouse', clientX: 50, clientY: 18 });
+      expect(getPointerLightMetrics().trackedCount).toBe(4);
+    } finally {
+      hLeaf.detach();
+      hGroup.detach();
+      hPanel.detach();
+      hRoot.detach();
+    }
+
+    const cleaned = getPointerLightMetrics();
+    expect(cleaned.trackedCount).toBe(0);
+    expect(cleaned.activeCount).toBe(0);
+    expect(cleaned.listening).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 2. Toast Store Isolation & SSR Theme Safety
+// ---------------------------------------------------------------------------
+
+describe('Mason UI — Toast Store Isolation & SSR Theme Hydration Safety', () => {
+  it('isolates independent createToastStore instances with zero cross-request bleed and frozen SSR snapshots', () => {
+    const storeA = createToastStore(2);
+    const storeB = createToastStore(4);
+
+    const serverSnap1 = storeA.getServerSnapshot();
+    const serverSnap2 = storeA.getServerSnapshot();
+    expect(serverSnap1).toBe(serverSnap2);
+    expect(Object.isFrozen(serverSnap1)).toBe(true);
+    expect(serverSnap1).toHaveLength(0);
+
+    const listenerA = vi.fn();
+    const listenerB = vi.fn();
+    const unsubA = storeA.subscribe(listenerA);
+    const unsubB = storeB.subscribe(listenerB);
+
+    const id1 = storeA.toast('Alpha');
+    const id2 = storeA.toast.success('Beta', { description: 'OK' });
+    const id3 = storeA.toast.warning('Gamma');
+
+    // storeA respects maxVisible = 2 and never touches storeB
+    expect(storeA.getSnapshot().map((t) => t.id)).toEqual([id2, id3]);
+    expect(storeB.getSnapshot()).toHaveLength(0);
+    expect(listenerA).toHaveBeenCalledTimes(3);
+    expect(listenerB).not.toHaveBeenCalled();
+
+    // Update-by-id replaces payload in place
+    storeA.toast.error('Beta Failed', { id: id2 });
+    expect(storeA.getSnapshot().find((t) => t.id === id2)?.tone).toBe('rose');
+    expect(storeA.getSnapshot().find((t) => t.id === id2)?.title).toBe('Beta Failed');
+
+    // Dismiss individual and all
+    storeA.toast.dismiss(id2);
+    expect(storeA.getSnapshot().map((t) => t.id)).toEqual([id3]);
+    storeA.toast.dismiss();
+    expect(storeA.getSnapshot()).toHaveLength(0);
+
+    // SSR rendering with MasonProvider + isolated toastStore succeeds cleanly
+    storeB.toast('Request B only');
+    const html = renderToStaticMarkup(
+      h(MasonProvider, { toastStore: storeB }, h(MasonToaster)),
+    );
+    expect(html).toContain('data-slot="toaster"');
+    expect(html).not.toContain('Request B only'); // Server snapshot stays deterministic empty
+
+    expect(id1).toBeTruthy();
+    unsubA();
+    unsubB();
+  });
+
+  it('renders useMasonTheme and useMasonStone deterministically during Node SSR without window/localStorage', () => {
+    function ThemeProbe() {
+      const theme = useMasonTheme();
+      const stone = useMasonStone();
+      return h('div', {
+        'data-pref': theme.preference,
+        'data-resolved': theme.resolved,
+        'data-stone': stone.finish,
+      });
+    }
+
+    const html = renderToStaticMarkup(h(ThemeProbe));
+    expect(html).toContain('data-pref="system"');
+    expect(html).toContain('data-resolved="dark"');
+    expect(html).toContain('data-stone="basalt"');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 3. Extensible Custom Stone Registry & WebGL Resilience
+// ---------------------------------------------------------------------------
+
+describe('Mason UI — Custom Stone Registry & WebGL Resilience', () => {
+  afterEach(() => {
+    unregisterMasonStone('jade-slate');
+  });
+
+  it('registers custom stone finishes with polarity, @layer mason.materials CSS, reactive listeners, and StoneFinishSelector integration', () => {
+    const onChange = vi.fn();
+    const unsub = subscribeMasonStones(onChange);
+
+    registerMasonStone({
+      id: 'jade-slate',
+      polarity: 'light',
+      label: 'Jade Slate',
+      hint: 'Celadon honed mineral',
+      tokens: {
+        '--mason-canvas': '#eef3ef',
+        '--mason-ink': '#16211a',
+      },
+    });
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(isLightStoneFinish('jade-slate')).toBe(true);
+    expect(getMasonStoneDefinition('jade-slate')?.label).toBe('Jade Slate');
+    expect(listMasonStones().map((s) => s.id)).toContain('jade-slate');
+
+    const css = getCustomStonesStyleText();
+    expect(css).toContain('@layer mason.materials');
+    expect(css).toContain("[data-mason-stone='jade-slate']");
+    expect(css).toContain('color-scheme: light;');
+    expect(css).toContain('--mason-canvas: #eef3ef;');
+
+    // Surface provider automatically resolves light polarity for custom light stones
+    const surfaceHtml = renderToStaticMarkup(
+      h(
+        MasonSurfaceProvider,
+        { stone: 'jade-slate' },
+        h(StoneFinishSelector),
+      ),
+    );
+    expect(surfaceHtml).toContain('Jade Slate');
+    expect(surfaceHtml).toContain('Celadon honed mineral');
+    expect(surfaceHtml).toContain('data-mason-stone="jade-slate"');
+
+    // Shader profile registry merges polarity defaults & overrides cleanly
+    registerStoneShaderProfile('jade-slate', {
+      roughness: 0.48,
+      topColor: [0.84, 0.91, 0.86],
+    });
+    const shaderProfile = getStoneShaderProfile('jade-slate');
+    expect(shaderProfile.isLight).toBe(1);
+    expect(shaderProfile.roughness).toBe(0.48);
+    expect(shaderProfile.topColor).toEqual([0.84, 0.91, 0.86]);
+
+    // Built-in finishes cannot be unregistered
+    expect(unregisterMasonStone('basalt')).toBe(false);
+    expect(unregisterMasonStone('limestone')).toBe(false);
+    expect(unregisterMasonStone('jade-slate')).toBe(true);
+    expect(getCustomStonesStyleText()).toBe('');
+    expect(onChange).toHaveBeenCalledTimes(2);
+    unsub();
+  });
+
+  it('guards WebGL shader lifecycle against context loss, resize churn, and excessive GPU contexts', () => {
+    const pkgRoot = fileURLToPath(new URL('..', import.meta.url));
+    const shaderSrc = readFileSync(
+      resolve(pkgRoot, 'src/components/StoneShaderSurface.tsx'),
+      'utf8',
+    );
+    expect(shaderSrc).toContain('webglcontextlost');
+    expect(shaderSrc).toContain('webglcontextrestored');
+    expect(shaderSrc).toContain('MAX_LIVE_WEBGL_CONTEXTS');
+    expect(shaderSrc).toContain('registerStoneShaderProfile');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 4. Complete i18n Locale System (zh-CN default, en-US, partial overrides)
+// ---------------------------------------------------------------------------
+
+describe('Mason UI — Internationalization (i18n) Locale & Message Overrides', () => {
+  it('switches component aria labels and default copy cleanly to en-US via MasonProvider', () => {
+    const html = renderToStaticMarkup(
+      h(
+        MasonProvider,
+        { locale: 'en-US' },
+        h(Alert, { title: 'Saved', onDismiss: () => {} }),
+        h(AvatarGroup, {
+          max: 1,
+          members: [
+            { id: '1', name: 'Ada' },
+            { id: '2', name: 'Grace' },
+            { id: '3', name: 'Linus' },
+          ],
+        }),
+        h(Breadcrumbs, { items: [{ id: 'home', label: 'Home' }] }),
+        h(Pagination, { page: 2, totalPages: 4, onChange: () => {} }),
+        h(NumberField, { label: 'Workers', value: 2, onChange: () => {} }),
+        h(ProgressBar, { value: 50 }),
+        h(Spinner),
+        h(ThemeToggle),
+        h(ThemeModeSelector),
+        h(StoneFinishSelector),
+        h(SplitPane, { primary: 'A', secondary: 'B' }),
+        h(CodeSlab, { code: 'const x = 1;' }),
+        h(ApprovalCard, {
+          title: 'Merge PR',
+          details: 'git merge main',
+        }),
+        h(DiffViewer, {
+          files: [{ path: 'src/app.ts', status: 'M', additions: 2, deletions: 1 }],
+          diff: '+export const ok = true;',
+          truncated: true,
+        }),
+        h(Table, {
+          'aria-label': 'Empty ledger',
+          columns: [{ id: 'name', label: 'Name', render: (r: { name: string }) => r.name }],
+          rows: [],
+        }),
+        h(ListBox, { 'aria-label': 'Empty list', options: [] }),
+      ),
+    );
+
+    expect(html).toContain('Dismiss alert');
+    expect(html).toContain('2 more members');
+    expect(html).toContain('Breadcrumb');
+    expect(html).toContain('Pagination');
+    expect(html).toContain('Previous page');
+    expect(html).toContain('Next page');
+    expect(html).toContain('Decrease');
+    expect(html).toContain('Increase');
+    expect(html).toContain('Progress');
+    expect(html).toContain('Loading');
+    expect(html).toContain('Switch to light mode');
+    expect(html).toContain('Honed Basalt');
+    expect(html).toContain('Honed Limestone');
+    expect(html).toContain('Resize split pane');
+    expect(html).toContain('Copy');
+    expect(html).toContain('Approval required');
+    expect(html).toContain('View action details');
+    expect(html).toContain('Changed files (1)');
+    expect(html).toContain('Truncated to first 80KB');
+    expect(html).toContain('No records');
+    expect(html).toContain('No options');
+    // Zero accidental hardcoded Chinese leaked in en-US mode
+    expect(html).not.toMatch(/[\u4e00-\u9fff]/);
+  });
+
+  it('supports partial message overrides while preserving remaining locale defaults', () => {
+    const html = renderToStaticMarkup(
+      h(
+        MasonProvider,
+        {
+          locale: 'en-US',
+          messages: {
+            codeCopyText: 'Yank',
+            approvalActionOrigin: 'Ready to Ship',
+          },
+        },
+        h(CodeSlab, { code: 'echo ok' }),
+        h(ApprovalCard, { title: 'Release', details: 'Check diff' }),
+      ),
+    );
+    expect(html).toContain('Yank');
+    expect(html).toContain('Ready to Ship');
+    expect(html).toContain('View action details');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 5. Universal Ref Forwarding & Ref Utilities
+// ---------------------------------------------------------------------------
+
+describe('Mason UI — Universal Ref Forwarding Parity', () => {
+  it('assignRef and mergeRefs synchronize callback refs and RefObjects cleanly', () => {
+    const objRef = createRef<string>();
+    const seen: (string | null)[] = [];
+    const cbRef = (val: string | null) => seen.push(val);
+
+    assignRef(objRef, 'node-1');
+    expect(objRef.current).toBe('node-1');
+
+    const merged = mergeRefs(objRef, cbRef, undefined, null);
+    merged('node-2');
+    expect(objRef.current).toBe('node-2');
+    expect(seen).toEqual(['node-2']);
+
+    merged(null);
+    expect(objRef.current).toBeNull();
+    expect(seen).toEqual(['node-2', null]);
+  });
+
+  it('exposes React forwardRef across all public DOM-bearing components', () => {
+    const FORWARD_REF_SYMBOL = Symbol.for('react.forward_ref');
+    const components: Record<string, unknown> = {
+      Accordion,
+      Alert,
+      AppShell,
+      ApprovalCard,
+      Avatar,
+      AvatarGroup,
+      Badge,
+      Breadcrumbs,
+      Button,
+      Calendar,
+      Checkbox,
+      CheckboxGroup,
+      Cluster,
+      CodeSlab,
+      ComboBox,
+      CommandPalette,
+      ConsoleTrace,
+      Container,
+      CoveWell,
+      DateField,
+      DatePicker,
+      DateRangePicker,
+      Dialog,
+      DiffViewer,
+      Divider,
+      Drawer,
+      DropdownMenu,
+      EmptyState,
+      Field,
+      Grid,
+      GridItem,
+      HStack,
+      HoldButton,
+      IconButton,
+      Input,
+      Kbd,
+      ListBox,
+      MasonNumber,
+      MasonReveal,
+      MasonStagePresence,
+      MasonToaster,
+      NativeSelect,
+      NumberField,
+      ObsidianSlab,
+      PageHeader,
+      Pagination,
+      Panel,
+      PanelBody,
+      PanelFooter,
+      PanelHeader,
+      Popover,
+      ProgressBar,
+      ProgressCircle,
+      Radio,
+      RadioGroup,
+      RangeCalendar,
+      ScrollArea,
+      SearchField,
+      Section,
+      SegmentedControl,
+      SelectField,
+      Shortcut,
+      Skeleton,
+      Slider,
+      Spacer,
+      Spinner,
+      SplitPane,
+      Stack,
+      StatusBeacon,
+      StoneCard,
+      StoneFinishSelector,
+      StoneKnob,
+      StoneMeter,
+      StoneShaderSurface,
+      Surface,
+      Switch,
+      Tab,
+      TabList,
+      TabPanel,
+      Table,
+      Tabs,
+      TagGroup,
+      TelemetryCard,
+      TelemetryGrid,
+      TextArea,
+      ThemeModeSelector,
+      ThemeToggle,
+      TimeField,
+      ToggleButton,
+      ToggleButtonGroup,
+      Tooltip,
+      VStack,
+    };
+
+    for (const [name, comp] of Object.entries(components)) {
+      const symbol = (comp as { $$typeof?: symbol } | null)?.$$typeof;
+      expect(symbol, `${name} must support ref forwarding via forwardRef`).toBe(FORWARD_REF_SYMBOL);
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 6. Modular Minified CSS, Package Peer-Dependency Hygiene & RTL Logical Props
+// ---------------------------------------------------------------------------
+
+describe('Mason UI — Packaging, Minified Modular CSS & RTL Logical Contracts', () => {
+  const pkgRoot = fileURLToPath(new URL('..', import.meta.url));
+
+  it('keeps peer dependencies cleanly out of runtime dependencies to avoid split React Contexts', () => {
+    const pkg = JSON.parse(readFileSync(resolve(pkgRoot, 'package.json'), 'utf8'));
+    const runtimeDeps = Object.keys(pkg.dependencies ?? {});
+    for (const peer of ['react', 'react-dom', 'react-aria-components', 'motion', 'lucide-react']) {
+      expect(runtimeDeps, `${peer} must not be duplicated in dependencies`).not.toContain(peer);
+      expect(pkg.peerDependencies).toHaveProperty(peer);
+    }
+    expect(pkg.exports).toHaveProperty('./styles/core.css');
+    expect(pkg.publishConfig.exports).toHaveProperty('./styles/core.css');
+  });
+
+  it('emits minified dist/styles.css and compact modular dist/styles/core.css preserving modern CSS features', () => {
+    const fullPath = resolve(pkgRoot, 'dist/styles.css');
+    const corePath = resolve(pkgRoot, 'dist/styles/core.css');
+    if (!existsSync(fullPath) || !existsSync(corePath)) return;
+
+    const fullCss = readFileSync(fullPath, 'utf8');
+    const coreCss = readFileSync(corePath, 'utf8');
+    expect(statSync(fullPath).size).toBeLessThan(310_000);
+    expect(statSync(corePath).size).toBeLessThan(110_000);
+
+    for (const feature of [
+      '@layer theme,base,mason.tokens',
+      '@property --mason-rim-power',
+      'light-dark(',
+      'color-mix(',
+      '::picker(select)',
+      ':dir(rtl)',
+      'inset-inline-start',
+      'inset-inline-end',
+    ]) {
+      expect(fullCss, `minified dist/styles.css missing ${feature}`).toContain(feature);
+    }
+    expect(coreCss).toContain('@layer theme,base,mason.tokens');
+    expect(coreCss).toContain('@property --mason-rim-power');
+  });
+
+  it('uses CSS logical properties for RTL directionality across form, overlay, feedback, layout, and workbench stylesheets', () => {
+    const stylesDir = resolve(pkgRoot, 'src/styles');
+    expect(readFileSync(resolve(stylesDir, 'components/form.css'), 'utf8')).toContain(
+      'inset-inline-end:',
+    );
+    expect(readFileSync(resolve(stylesDir, 'components/overlay.css'), 'utf8')).toContain(
+      'margin-inline-start: 8px',
+    );
+    expect(readFileSync(resolve(stylesDir, 'components/feedback.css'), 'utf8')).toContain(
+      'inset-inline-start: -26px',
+    );
+    expect(readFileSync(resolve(stylesDir, 'components/layout.css'), 'utf8')).toContain(
+      'border-inline-start:',
+    );
+    expect(readFileSync(resolve(stylesDir, 'workbench.css'), 'utf8')).toContain(
+      '.mason-shell-rail:dir(rtl)',
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 7. Worst-Case & Extreme Data Stress Resilience
+// ---------------------------------------------------------------------------
+
+describe('Mason UI — Worst-Case Data & Extreme Scale Resilience', () => {
+  it('renders empty collections, max=0 AvatarGroup, unbreakable tokens, RTL text, emoji, and 1,000-row tables without throwing', () => {
+    const unbreakable = 'supercalifragilisticexpialidocious'.repeat(8);
+    const thousandRows = Array.from({ length: 1000 }, (_, i) => ({
+      id: `row-${i}`,
+      name: i === 0 ? `${unbreakable} 🪨 العربية` : `Specimen #${i}`,
+      weight: (i * 13) % 97,
+    }));
+
+    const start = performance.now();
+    const html = renderToStaticMarkup(
+      h(
+        'div',
+        { dir: 'rtl' },
+        h(AvatarGroup, { members: [], max: 0 }),
+        h(AvatarGroup, {
+          members: [
+            { id: 'a', name: 'A' },
+            { id: 'b', name: '🪨' },
+          ],
+          max: 0,
+        }),
+        h(TagGroup, { items: [] }),
+        h(Accordion, { items: [] }),
+        h(Breadcrumbs, { items: [] }),
+        h(ProgressBar, { value: 999, max: 100 }),
+        h(ProgressBar, { value: -50, max: 100 }),
+        h(ProgressBar, { value: Number.NaN, min: 10, max: 100 }),
+        h(StoneMeter, { value: 150, label: unbreakable }),
+        h(EmptyState, { title: 'مرحبا بالعالم 🪨', description: unbreakable }),
+        h(Table<(typeof thousandRows)[number]>, {
+          'aria-label': 'Large dataset',
+          rows: thousandRows,
+          columns: [
+            { id: 'name', label: 'Name', render: (r) => r.name },
+            { id: 'weight', label: 'Weight', align: 'end', render: (r) => `${r.weight} kg` },
+          ],
+        }),
+      ),
+    );
+    const elapsedMs = performance.now() - start;
+
+    expect(html).toContain('Specimen #999');
+    expect(html).toContain('مرحبا بالعالم');
+    expect(html).toContain('aria-valuenow="100"');
+    expect(html).toContain('aria-valuenow="0"');
+    expect(elapsedMs).toBeLessThan(2000);
+  });
+});

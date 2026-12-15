@@ -1,0 +1,40 @@
+{
+  "name": "mason-ui-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mason UI (石匠 UI) — Hand-polished black & white architectural stone design system for Web (React + WebGL) and Apple platforms (SwiftUI + Metal).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bug-origin/mason-ui.git"
+  },
+  "homepage": "https://github.com/bug-origin/mason-ui#readme",
+  "bugs": {
+    "url": "https://github.com/bug-origin/mason-ui/issues"
+  },
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run typecheck && npm run build -w @mason-ui/react",
+    "typecheck": "npm run typecheck -w @mason-ui/react",
+    "showcase": "npm run showcase -w @mason-ui/react",
+    "showcase:build": "npm run showcase:build -w @mason-ui/react",
+    "test": "vitest run",
+    "test:e2e": "npm run test:showcase -w @mason-ui/react",
+    "swift:build": "swift build",
+    "swift:test": "swift test",
+    "swift:showcase": "swift run MasonUIShowcase"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vitest": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
