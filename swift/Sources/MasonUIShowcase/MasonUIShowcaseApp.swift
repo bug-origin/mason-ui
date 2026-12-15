@@ -199,7 +199,7 @@ struct ShowcaseRootView: View {
     HStack(spacing: 14) {
       HStack(spacing: 10) {
         MasonLogoMark(palette: palette)
-          .frame(width: 32, height: 32)
+          .frame(width: 34, height: 34)
         VStack(alignment: .leading, spacing: 1) {
           Text("Mason UI")
             .font(.system(size: 13.5, weight: .bold))
@@ -599,112 +599,63 @@ struct ShowcaseRootView: View {
 private struct MasonLogoMark: View {
   let palette: MasonPalette
 
-  var body: some View {
-    Canvas { context, size in
-      let sx = size.width / 64.0
-      let sy = size.height / 64.0
-      let scale = CGAffineTransform(scaleX: sx, y: sy)
-
-      func poly(_ pts: [(CGFloat, CGFloat)], cornerRadius: CGFloat, outerRadius: CGFloat) -> Path {
-        let count = pts.count
-        let mapped = pts.map { CGPoint(x: $0.0, y: $0.1) }
-        var p = Path()
-        for i in 0..<count {
-          let prev = mapped[(i - 1 + count) % count]
-          let curr = mapped[i]
-          let next = mapped[(i + 1) % count]
-          let isOuter = (curr.x <= 5 || curr.x >= 59) && (curr.y <= 5 || curr.y >= 59)
-          let r = isOuter ? outerRadius : cornerRadius
-          let v1 = CGPoint(x: prev.x - curr.x, y: prev.y - curr.y)
-          let v2 = CGPoint(x: next.x - curr.x, y: next.y - curr.y)
-          let l1 = hypot(v1.x, v1.y)
-          let l2 = hypot(v2.x, v2.y)
-          let d = min(r, min(l1, l2) * 0.42)
-          let start = CGPoint(x: curr.x + v1.x / l1 * d, y: curr.y + v1.y / l1 * d)
-          let end = CGPoint(x: curr.x + v2.x / l2 * d, y: curr.y + v2.y / l2 * d)
-          if i == 0 {
-            p.move(to: start)
-          } else {
-            p.addLine(to: start)
-          }
-          p.addQuadCurve(to: end, control: curr)
-        }
-        p.closeSubpath()
-        return p.applying(scale)
-      }
-
-      // Interior seam substrate
-      let sub = Path(roundedRect: CGRect(x: 6, y: 6, width: 52, height: 52), cornerRadius: 8, style: .continuous).applying(scale)
-      context.fill(sub, with: .color(palette.carved.lipLo.color))
-
-      let topGradStart = CGPoint(x: 0, y: 0)
-      let botGradEnd = CGPoint(x: 0, y: size.height)
-
-      let cwLip = GraphicsContext.Shading.linearGradient(
-        Gradient(colors: [palette.carved.lipLo.color, palette.carved.lipHi.color]),
-        startPoint: topGradStart,
-        endPoint: botGradEnd
-      )
-      let cwFace = GraphicsContext.Shading.linearGradient(
-        Gradient(colors: [palette.carved.faceDark.color, palette.carved.faceLit.color]),
-        startPoint: topGradStart,
-        endPoint: botGradEnd
-      )
-      let bsLip = GraphicsContext.Shading.linearGradient(
-        Gradient(colors: [palette.extruded.lipHi.color, palette.extruded.lipLo.color]),
-        startPoint: topGradStart,
-        endPoint: botGradEnd
-      )
-      let bsFace = GraphicsContext.Shading.linearGradient(
-        Gradient(colors: [palette.extruded.faceTop.color, palette.extruded.faceBot.color]),
-        startPoint: topGradStart,
-        endPoint: botGradEnd
-      )
-      let bpLip = GraphicsContext.Shading.linearGradient(
-        Gradient(colors: [palette.primary.lipHi.color, palette.primary.lipLo.color]),
-        startPoint: topGradStart,
-        endPoint: botGradEnd
-      )
-      let bpFace = GraphicsContext.Shading.linearGradient(
-        Gradient(colors: [palette.primary.faceTop.color, palette.primary.faceBot.color]),
-        startPoint: topGradStart,
-        endPoint: botGradEnd
-      )
-
-      // 1. Central carved flat-floor keystone
-      let centerLip = poly([(20.1, 22.8), (30.9, 22.8), (39.6, 33.8), (44.9, 40.7), (32.1, 48.2), (16.4, 35.2)], cornerRadius: 2.8, outerRadius: 2.8)
-      let centerFace = poly([(21.0, 24.0), (30.4, 24.0), (38.7, 34.5), (43.2, 40.4), (32.2, 46.8), (17.7, 34.9)], cornerRadius: 2.2, outerRadius: 2.2)
-      context.fill(centerLip, with: cwLip)
-      context.fill(centerFace, with: cwFace)
-
-      // 2. Three extruded surrounding interlocking stone blocks
-      let blocks: [([(CGFloat, CGFloat)], [(CGFloat, CGFloat)])] = [
-        (
-          [(3.0, 3.0), (34.4, 3.0), (30.6, 20.8), (18.7, 20.8), (14.5, 34.6), (3.0, 34.6)],
-          [(4.2, 4.2), (33.0, 4.2), (29.7, 19.7), (17.8, 19.7), (13.6, 33.5), (4.2, 33.5)]
-        ),
-        (
-          [(3.0, 36.6), (14.8, 36.6), (31.0, 49.9), (31.0, 61.0), (3.0, 61.0)],
-          [(4.2, 37.8), (14.4, 37.8), (29.9, 50.4), (29.9, 59.9), (4.2, 59.9)]
-        ),
-        (
-          [(61.0, 24.6), (61.0, 61.0), (33.0, 61.0), (33.0, 50.0), (47.9, 41.3), (42.0, 33.6)],
-          [(59.9, 26.4), (59.9, 59.9), (34.2, 59.9), (34.2, 50.6), (49.6, 41.6), (43.7, 34.0)]
-        ),
-      ]
-      for (lipPts, facePts) in blocks {
-        context.fill(poly(lipPts, cornerRadius: 2.8, outerRadius: 10.5), with: bsLip)
-        context.fill(poly(facePts, cornerRadius: 2.2, outerRadius: 9.4), with: bsFace)
-      }
-
-      // 3. Upper-right primary dual-polarity keystone
-      let primaryLip = poly([(36.4, 3.0), (61.0, 3.0), (61.0, 22.4), (40.7, 32.0), (32.5, 21.6)], cornerRadius: 2.8, outerRadius: 10.5)
-      let primaryFace = poly([(37.3, 4.2), (59.9, 4.2), (59.9, 21.6), (41.0, 30.5), (33.7, 21.3)], cornerRadius: 2.2, outerRadius: 9.4)
-      context.fill(primaryLip, with: bpLip)
-      context.fill(primaryFace, with: bpFace)
+  #if os(macOS)
+  private static let bundledLogoImage: NSImage? = {
+    guard let url = Bundle.module.url(forResource: "mason-logo", withExtension: "png") else {
+      return nil
     }
-    .shadow(color: palette.extruded.cast.color, radius: 2.5, x: 0, y: 1.5)
+    return NSImage(contentsOf: url)
+  }()
+  #endif
+
+  var body: some View {
+    Group {
+      #if os(macOS)
+      if let logo = Self.bundledLogoImage {
+        Image(nsImage: logo)
+          .resizable()
+          .interpolation(.high)
+          .aspectRatio(contentMode: .fit)
+      } else {
+        fallbackCube
+      }
+      #else
+      fallbackCube
+      #endif
+    }
+    .shadow(color: palette.extruded.cast.color, radius: 3, x: 0, y: 2)
     .accessibilityHidden(true)
+  }
+
+  private var fallbackCube: some View {
+    Canvas { context, size in
+      let w = size.width
+      let h = size.height
+      let top = Path { p in
+        p.move(to: CGPoint(x: w * 0.50, y: h * 0.08))
+        p.addLine(to: CGPoint(x: w * 0.88, y: h * 0.25))
+        p.addLine(to: CGPoint(x: w * 0.50, y: h * 0.44))
+        p.addLine(to: CGPoint(x: w * 0.12, y: h * 0.25))
+        p.closeSubpath()
+      }
+      let left = Path { p in
+        p.move(to: CGPoint(x: w * 0.12, y: h * 0.28))
+        p.addLine(to: CGPoint(x: w * 0.50, y: h * 0.47))
+        p.addLine(to: CGPoint(x: w * 0.50, y: h * 0.92))
+        p.addLine(to: CGPoint(x: w * 0.13, y: h * 0.72))
+        p.closeSubpath()
+      }
+      let right = Path { p in
+        p.move(to: CGPoint(x: w * 0.50, y: h * 0.47))
+        p.addLine(to: CGPoint(x: w * 0.88, y: h * 0.28))
+        p.addLine(to: CGPoint(x: w * 0.87, y: h * 0.72))
+        p.addLine(to: CGPoint(x: w * 0.50, y: h * 0.92))
+        p.closeSubpath()
+      }
+      context.fill(left, with: .color(MasonPalette.basalt.extruded.faceMid.color))
+      context.fill(right, with: .color(MasonPalette.basalt.extruded.faceBot.color))
+      context.fill(top, with: .color(MasonPalette.basalt.primary.faceTop.color))
+    }
   }
 }
 

@@ -33,6 +33,9 @@ let package = Package(
       name: "MasonUIShowcase",
       dependencies: ["MasonUI"],
       path: "swift/Sources/MasonUIShowcase",
+      resources: [
+        .copy("Resources/mason-logo.png"),
+      ],
       swiftSettings: [
         .defaultIsolation(MainActor.self),
         .enableUpcomingFeature("NonisolatedNonsendingByDefault"),

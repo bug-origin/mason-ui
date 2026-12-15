@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/mason-logo-basalt.png" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/mason-logo-limestone.png" />
-    <img alt="Mason UI Logo" src="assets/mason-logo-basalt.png" width="112" height="112" />
-  </picture>
+  <img alt="Mason UI Logo" src="assets/mason-logo.png" width="128" height="128" />
 </p>
 
 # Mason UI（石匠 UI）

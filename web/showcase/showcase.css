@@ -81,11 +81,17 @@ body {
 .ms-brand-mark {
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 7px;
-  filter: drop-shadow(0 2px 4px var(--mason-bs-cast));
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
+}
+
+.ms-brand-logo {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px var(--mason-bs-cast));
 }
 
 .ms-brand-text {
