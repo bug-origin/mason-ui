@@ -18,25 +18,30 @@ import {
   type TabsProps as AriaTabsProps,
 } from 'react-aria-components';
 import { motion } from 'motion/react';
-import { masonSpringIndicator, masonSpringPill } from '../motion';
+import { masonSpringIndicator, masonSpringPill, useReducedMotionPreference } from '../motion';
 import { cn, mergeRefs, useCarvedPointerLight, type SlotClassNames } from '../core';
 
 export type MasonTabsVariant = 'pill' | 'underline';
-export type TabsSlot = 'root' | 'list' | 'tab' | 'indicator' | 'label' | 'panel';
+export type MasonTabsSize = 'sm' | 'md';
+export type TabsSlot = 'root' | 'bar' | 'list' | 'tab' | 'indicator' | 'label' | 'endContent' | 'panel';
 
 interface TabsContextValue {
   variant: MasonTabsVariant;
+  size: MasonTabsSize;
   indicatorId: string;
   classNames?: SlotClassNames<TabsSlot>;
 }
 
 const TabsContext = createContext<TabsContextValue>({
   variant: 'pill',
+  size: 'md',
   indicatorId: 'mason-tab-indicator',
 });
 
 export interface TabsProps extends Omit<AriaTabsProps, 'className'> {
   variant?: MasonTabsVariant;
+  /** Compact `'sm'` (30px) bar height for worksheet / panel strips, or standard `'md'` (38px). */
+  size?: MasonTabsSize;
   /** Optional custom Motion `layoutId` for the sliding active indicator. */
   indicatorLayoutId?: string;
   className?: string;
@@ -44,22 +49,24 @@ export interface TabsProps extends Omit<AriaTabsProps, 'className'> {
 }
 
 export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
-  { variant = 'pill', indicatorLayoutId, className, classNames, children, ...props },
+  { variant = 'pill', size = 'md', indicatorLayoutId, className, classNames, children, ...props },
   ref,
 ) {
   const autoId = useId();
   const indicatorId = indicatorLayoutId ?? `mason-tab-ind-${autoId}`;
 
   return (
-    <TabsContext.Provider value={{ variant, indicatorId, classNames }}>
+    <TabsContext.Provider value={{ variant, size, indicatorId, classNames }}>
       <AriaTabs
         {...props}
         ref={ref}
         data-slot="tabs"
         data-variant={variant}
+        data-size={size}
         className={cn(
           'mason-tabs flex flex-col gap-3',
           `mason-tabs--${variant}`,
+          `mason-tabs--${size}`,
           classNames?.root,
           className,
         )}
@@ -71,34 +78,90 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 });
 
 export interface TabListProps<T extends object> extends Omit<AriaTabListProps<T>, 'className'> {
+  /** Optional trailing slot pinned beside the tab strip (e.g. a `+ New Sheet` button). */
+  endContent?: ReactNode;
+  /** Enables horizontal smooth scrolling when tabs exceed available width. */
+  scrollable?: boolean;
   className?: string;
 }
 
 function TabListInner<T extends object>(
-  { className, ...props }: TabListProps<T>,
+  { endContent, scrollable = false, className, ...props }: TabListProps<T>,
   ref: Ref<HTMLDivElement>,
 ) {
-  const { variant, classNames } = useContext(TabsContext);
+  const { variant, size, classNames } = useContext(TabsContext);
   const listLightRef = useCarvedPointerLight<HTMLDivElement>({
     disabled: variant !== 'pill',
     trackFocus: false,
     restEdge: 'bottom',
   });
-  return (
+
+  const hasBar = scrollable || endContent !== undefined;
+
+  const listEl = (
     <AriaTabList
       {...props}
       ref={mergeRefs(listLightRef, ref)}
       data-slot="list"
+      data-size={size}
       data-mason-depth={variant === 'pill' ? 'carved' : 'flush'}
       className={cn(
         'mason-tab-list',
         variant === 'pill'
-          ? 'inline-flex items-center gap-[3px] h-mason-control p-[3px] rounded-mason-md mason-carved w-fit'
-          : 'flex items-center gap-1 border-b border-mason-border',
+          ? size === 'sm'
+            ? 'mason-tab-list--sm inline-flex items-center gap-0.5 h-[30px] p-0.5 rounded-mason-sm mason-carved w-fit'
+            : 'mason-tab-list--md inline-flex items-center gap-[3px] h-mason-control p-[3px] rounded-mason-md mason-carved w-fit'
+          : size === 'sm'
+            ? cn(
+                'mason-tab-list--sm flex items-center gap-0.5',
+                !hasBar && 'border-b border-mason-border',
+              )
+            : cn(
+                'mason-tab-list--md flex items-center gap-1',
+                !hasBar && 'border-b border-mason-border',
+              ),
+        scrollable && variant === 'underline' && 'w-max min-w-full',
         classNames?.list,
         className,
       )}
     />
+  );
+
+  if (!hasBar) {
+    return listEl;
+  }
+
+  return (
+    <div
+      data-slot="tab-bar"
+      data-size={size}
+      data-scrollable={scrollable ? '' : undefined}
+      className={cn(
+        'mason-tab-bar flex items-center gap-1.5 min-w-0 max-w-full',
+        variant === 'underline' && 'border-b border-mason-border',
+        classNames?.bar,
+      )}
+    >
+      <div
+        data-slot="tab-scroll"
+        className={cn(
+          'mason-tab-scroll min-w-0',
+          scrollable
+            ? 'flex-1 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+            : 'flex-initial',
+        )}
+      >
+        {listEl}
+      </div>
+      {endContent !== undefined && endContent !== null && (
+        <div
+          data-slot="end-content"
+          className={cn('mason-tab-end shrink-0 inline-flex items-center gap-1', classNames?.endContent)}
+        >
+          {endContent}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -115,17 +178,24 @@ export const Tab = forwardRef<HTMLDivElement, TabProps>(function Tab(
   { className, children, ...props },
   ref,
 ) {
-  const { variant, indicatorId, classNames } = useContext(TabsContext);
+  const { variant, size, indicatorId, classNames } = useContext(TabsContext);
+  const reducedMotion = useReducedMotionPreference();
+
   return (
     <AriaTab
       {...props}
       ref={ref}
       data-slot="tab"
+      data-size={size}
       className={cn(
-        'mason-tab relative inline-flex items-center justify-center cursor-pointer outline-none',
+        'mason-tab relative inline-flex shrink-0 items-center justify-center whitespace-nowrap cursor-pointer outline-none',
         variant === 'pill'
-          ? 'h-full px-3 rounded-[calc(var(--mason-radius-md)-3px)] text-mason-sm'
-          : 'px-3 py-2 text-[12.5px] -mb-px',
+          ? size === 'sm'
+            ? 'h-full px-2.5 rounded-[calc(var(--mason-radius-sm)-2px)] text-[11.5px]'
+            : 'h-full px-3 rounded-[calc(var(--mason-radius-md)-3px)] text-mason-sm'
+          : size === 'sm'
+            ? 'px-2.5 py-1.5 text-[11.5px] -mb-px'
+            : 'px-3 py-2 text-[12.5px] -mb-px',
         classNames?.tab,
         className,
       )}
@@ -134,7 +204,7 @@ export const Tab = forwardRef<HTMLDivElement, TabProps>(function Tab(
         <>
           {isSelected && (
             <motion.span
-              layoutId={indicatorId}
+              layoutId={reducedMotion ? undefined : indicatorId}
               data-slot="indicator"
               className={cn(
                 variant === 'pill'
@@ -142,7 +212,13 @@ export const Tab = forwardRef<HTMLDivElement, TabProps>(function Tab(
                   : 'mason-tab-underline-indicator absolute left-1.5 right-1.5 bottom-0 h-0.5 rounded-[2px] bg-[var(--mason-selection-border)] z-0',
                 classNames?.indicator,
               )}
-              transition={variant === 'pill' ? masonSpringPill : masonSpringIndicator}
+              transition={
+                reducedMotion
+                  ? { duration: 0 }
+                  : variant === 'pill'
+                    ? masonSpringPill
+                    : masonSpringIndicator
+              }
               aria-hidden="true"
             />
           )}

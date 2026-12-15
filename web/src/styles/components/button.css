@@ -7,47 +7,16 @@
    ========================================================================== */
 
 @layer mason.components {
-  /* --- ToggleButtonGroup Orientation & Item Extrusion --- */
+  /* --- ToggleButtonGroup Orientation & Motion-Backed Item States --- */
   .mason-toggle-group[data-orientation='vertical'] {
     flex-direction: column;
   }
 
   .mason-toggle-item {
-    --mason-extrude: 0;
-    --mason-extrude-mix: 0%;
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--mason-pill-face-top) var(--mason-extrude-mix), transparent) 0%,
-        color-mix(in srgb, var(--mason-pill-face-mid) var(--mason-extrude-mix), transparent) 54%,
-        color-mix(in srgb, var(--mason-pill-face-bot) var(--mason-extrude-mix), transparent) 100%
-      ) padding-box,
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--mason-pill-lip-hi) var(--mason-extrude-mix), transparent) 0%,
-        color-mix(in srgb, var(--mason-pill-lip-mid1) var(--mason-extrude-mix), transparent) 24%,
-        color-mix(in srgb, var(--mason-pill-lip-mid2) var(--mason-extrude-mix), transparent) 70%,
-        color-mix(in srgb, var(--mason-pill-lip-lo) var(--mason-extrude-mix), transparent) 100%
-      ) border-box;
-    box-shadow:
-      inset 0 calc(var(--mason-extrude) * 1.5px) calc(var(--mason-extrude) * 2px)
-        color-mix(in srgb, var(--mason-pill-in-hi) var(--mason-extrude-mix), transparent),
-      inset 0 calc(var(--mason-extrude) * -1.5px) calc(var(--mason-extrude) * 2.5px)
-        color-mix(in srgb, var(--mason-pill-in-lo) var(--mason-extrude-mix), transparent),
-      0 calc(var(--mason-extrude) * -1.5px) calc(var(--mason-extrude) * 3px)
-        color-mix(in srgb, var(--mason-pill-out-hi) var(--mason-extrude-mix), transparent),
-      0 calc(var(--mason-extrude) * 1px) calc(var(--mason-extrude) * 1.5px)
-        color-mix(in srgb, var(--mason-pill-crease) var(--mason-extrude-mix), transparent),
-      0 calc(var(--mason-extrude) * 3px) calc(var(--mason-extrude) * 5.5px)
-        calc(var(--mason-extrude) * -1px)
-        color-mix(in srgb, var(--mason-pill-cast) var(--mason-extrude-mix), transparent);
+    border: 0;
+    background: transparent;
     color: var(--mason-muted);
-    transition:
-      color var(--mason-dur-enter) var(--mason-ease-out),
-      transform 110ms var(--mason-ease-out),
-      --mason-extrude 250ms var(--mason-ease-depth),
-      --mason-extrude-mix 250ms var(--mason-ease-depth);
+    transition: color var(--mason-dur-enter) var(--mason-ease-out);
   }
 
   .mason-toggle-item svg {
@@ -55,21 +24,27 @@
     stroke-width: 1.75;
   }
 
+  .mason-toggle-label {
+    transition: transform 110ms var(--mason-ease-out);
+  }
+
   @media (hover: hover) and (pointer: fine) {
+    .mason-toggle-group:hover,
+    .mason-toggle-group[data-mason-light='hover'] {
+      --mason-rim-power: 100%;
+    }
     .mason-toggle-item:not(.is-selected):not([data-disabled]):hover {
       color: var(--mason-ink);
     }
   }
 
-  .mason-toggle-item:not([data-disabled]):active,
-  .mason-toggle-item[data-pressed]:not([data-disabled]) {
+  .mason-toggle-item:not([data-disabled]):active .mason-toggle-label,
+  .mason-toggle-item[data-pressed]:not([data-disabled]) .mason-toggle-label {
     transform: scale(0.955);
   }
 
   .mason-toggle-item.is-selected,
   .mason-toggle-item[data-selected] {
-    --mason-extrude: 1;
-    --mason-extrude-mix: 100%;
     color: var(--mason-rail-active-ink);
   }
 

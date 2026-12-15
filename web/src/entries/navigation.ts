@@ -9,11 +9,13 @@ export {
   type TabProps,
   type TabPanelProps,
   type MasonTabsVariant,
+  type MasonTabsSize,
 } from '../components/Tabs';
 export {
   SegmentedControl,
   type SegmentedControlProps,
   type SegmentedControlSlot,
+  type SegmentedControlSize,
   type SegmentedOption,
 } from '../components/SegmentedControl';
 export {
@@ -22,6 +24,27 @@ export {
   type RailNavItem,
   type RailNavSlot,
 } from '../components/RailNav';
+export {
+  Toolbar,
+  ToolbarGroup,
+  ToolbarButton,
+  ToolbarSeparator,
+  type ToolbarProps,
+  type ToolbarGroupProps,
+  type ToolbarButtonProps,
+  type ToolbarSeparatorProps,
+  type ToolbarSize,
+  type ToolbarOrientation,
+  type ToolbarButtonSlot,
+} from '../components/Toolbar';
+export {
+  StepDots,
+  Stepper,
+  type StepDotsProps,
+  type StepDotItem,
+  type StepDotsSize,
+  type StepDotsSlot,
+} from '../components/StepDots';
 export {
   Accordion,
   AccordionRoot,

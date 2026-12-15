@@ -37,6 +37,7 @@
 @source "../components/SegmentedControl.tsx";
 @source "../components/Skeleton.tsx";
 @source "../components/Slider.tsx";
+@source "../components/StepDots.tsx";
 @source "../components/Surface.tsx";
 @source "../components/Switch.tsx";
 @source "../components/Tabs.tsx";
@@ -44,6 +45,7 @@
 @source "../components/ThemeToggle.tsx";
 @source "../components/Toast.tsx";
 @source "../components/ToggleButton.tsx";
+@source "../components/Toolbar.tsx";
 @source "../components/Tooltip.tsx";
 
 @import './layers.css';

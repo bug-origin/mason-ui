@@ -77,6 +77,8 @@ import {
   SplitPane,
   Stack,
   StatusBeacon,
+  StepDots,
+  Stepper,
   StoneCard,
   StoneFinishSelector,
   StoneKnob,
@@ -98,6 +100,10 @@ import {
   TimeField,
   ToggleButton,
   ToggleButtonGroup,
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarSeparator,
   Tooltip,
   VStack,
   assignRef,
@@ -710,6 +716,7 @@ describe('Mason UI — Universal Ref Forwarding Parity', () => {
       SplitPane,
       Stack,
       StatusBeacon,
+      StepDots,
       StoneCard,
       StoneFinishSelector,
       StoneKnob,
@@ -731,6 +738,10 @@ describe('Mason UI — Universal Ref Forwarding Parity', () => {
       TimeField,
       ToggleButton,
       ToggleButtonGroup,
+      Toolbar,
+      ToolbarButton,
+      ToolbarGroup,
+      ToolbarSeparator,
       Tooltip,
       VStack,
     };
@@ -935,6 +946,7 @@ describe('Mason UI — Tailwind CSS v4 Core Engine & Dual-Mode Distribution', ()
 
     for (const exp of [
       './provider',
+      './toolbar',
       './tailwind.css',
       './tailwind-core.css',
       './theme.css',
@@ -1018,6 +1030,7 @@ describe('Mason UI — Tailwind CSS v4 Core Engine & Dual-Mode Distribution', ()
     const html = renderToStaticMarkup(
       h(RailNav, {
         value: 'general',
+        size: 'sm',
         onChange: () => {},
         items: [
           { id: 'general', label: '通用' },
@@ -1029,5 +1042,150 @@ describe('Mason UI — Tailwind CSS v4 Core Engine & Dual-Mode Distribution', ()
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('mason-extruded-pill');
     expect(html).toContain('text-mason-rail-active-ink');
+    // Issue #6: vertical <nav> container must NOT clamp height with data-mason-control; items must keep shrink-0 + data-mason-control
+    expect(html).toMatch(/<nav[^>]*data-slot="rail-nav"[^>]*data-size="sm"/);
+    expect(html).not.toMatch(/<nav[^>]*data-mason-control=/);
+    expect(html).toMatch(/<button[^>]*data-slot="item"[^>]*data-mason-control="sm"/);
+    expect(html).toMatch(/<button[^>]*class="[^"]*shrink-0[^"]*"/);
+  });
+
+  it('implements Toolbar primitives (#7), ToggleButtonGroup Motion thumbs (#8), StepDots (#9), and SegmentedControl / Tabs upgrades (#10)', async () => {
+    const navMod = await import('../src/entries/navigation');
+    const toolbarMod = await import('../src/entries/toolbar');
+    const feedbackMod = await import('../src/entries/feedback');
+
+    expect(toolbarMod.Toolbar).toBe(Toolbar);
+    expect(toolbarMod.ToolbarGroup).toBe(ToolbarGroup);
+    expect(toolbarMod.ToolbarButton).toBe(ToolbarButton);
+    expect(toolbarMod.ToolbarSeparator).toBe(ToolbarSeparator);
+    expect(navMod.Toolbar).toBe(Toolbar);
+    expect(navMod.StepDots).toBe(StepDots);
+    expect(navMod.Stepper).toBe(Stepper);
+    expect(feedbackMod.StepDots).toBe(StepDots);
+    expect(Stepper).toBe(StepDots);
+
+    // #7 Toolbar suite
+    const toolbarHtml = renderToStaticMarkup(
+      h(
+        Toolbar,
+        { 'aria-label': 'Format toolbar', size: 'xs', preventFocusOnPress: true },
+        h(
+          ToolbarGroup,
+          { ariaLabel: 'Text style' },
+          h(ToolbarButton, { isActive: true, isIconOnly: true, tooltip: 'Bold', shortcut: ['⌘', 'B'] }, 'B'),
+          h(ToolbarButton, { isActive: false, isIconOnly: true, tooltip: 'Italic' }, 'I'),
+        ),
+        h(ToolbarSeparator, {}),
+        h(ToolbarButton, { tooltip: 'Undo' }, 'Undo'),
+      ),
+    );
+    expect(toolbarHtml).toContain('role="toolbar"');
+    expect(toolbarHtml).toContain('data-slot="toolbar"');
+    expect(toolbarHtml).toContain('data-size="xs"');
+    expect(toolbarHtml).toContain('data-slot="toolbar-group"');
+    expect(toolbarHtml).toContain('mason-carved');
+    expect(toolbarHtml).toContain('data-slot="toolbar-button"');
+    expect(toolbarHtml).toContain('aria-pressed="true"');
+    expect(toolbarHtml).toContain('aria-pressed="false"');
+    expect(toolbarHtml).toContain('mason-toolbar-thumb');
+    expect(toolbarHtml).toContain('mason-extruded-pill');
+    expect(toolbarHtml).toContain('text-mason-rail-active-ink');
+    expect(toolbarHtml).toContain('data-slot="toolbar-separator"');
+    expect(toolbarHtml).toContain('data-orientation="vertical"');
+
+    // #8 ToggleButtonGroup single + multiple Motion thumbs
+    const toggleHtml = renderToStaticMarkup(
+      h(
+        'div',
+        null,
+        h(
+          ToggleButtonGroup,
+          { selectionMode: 'single', selectedKeys: ['left'], size: 'xs', preventFocusOnPress: true },
+          h(ToggleButton, { id: 'left' }, 'Left'),
+          h(ToggleButton, { id: 'center' }, 'Center'),
+        ),
+        h(
+          ToggleButtonGroup,
+          { selectionMode: 'multiple', selectedKeys: ['bold', 'underline'], size: 'sm', preventFocusOnPress: true },
+          h(ToggleButton, { id: 'bold' }, 'B'),
+          h(ToggleButton, { id: 'italic' }, 'I'),
+          h(ToggleButton, { id: 'underline' }, 'U'),
+        ),
+      ),
+    );
+    expect(toggleHtml).toContain('data-selection-mode="single"');
+    expect(toggleHtml).toContain('data-selection-mode="multiple"');
+    expect(toggleHtml).toContain('mason-toggle-thumb');
+    expect(toggleHtml).toContain('mason-extruded-pill');
+    expect(toggleHtml).toContain('text-mason-rail-active-ink');
+    expect(toggleHtml.match(/mason-toggle-thumb/g)?.length).toBe(3);
+
+    // #9 StepDots / Stepper
+    const stepDotsHtml = renderToStaticMarkup(
+      h(StepDots, {
+        steps: [
+          { id: 'welcome', label: 'Welcome' },
+          { id: 'theme', label: 'Theme' },
+          { id: 'finish', label: 'Finish' },
+        ],
+        value: 1,
+        onStepChange: () => {},
+        size: 'md',
+      }),
+    );
+    expect(stepDotsHtml).toContain('data-slot="step-dots"');
+    expect(stepDotsHtml).toContain('mason-carved');
+    expect(stepDotsHtml).toContain('aria-current="step"');
+    expect(stepDotsHtml).toContain('data-state="completed"');
+    expect(stepDotsHtml).toContain('data-state="active"');
+    expect(stepDotsHtml).toContain('data-state="upcoming"');
+    expect(stepDotsHtml).toContain('--mason-emerald');
+
+    // #10 SegmentedControl nullable value & iconOnly xs mode
+    const segmentedNullHtml = renderToStaticMarkup(
+      h(SegmentedControl<'left' | 'center' | 'right'>, {
+        value: null,
+        onChange: () => {},
+        size: 'xs',
+        iconOnly: true,
+        preventFocusOnPress: true,
+        options: [
+          { id: 'left', icon: h('span', null, 'L'), ariaLabel: 'Align Left' },
+          { id: 'center', icon: h('span', null, 'C'), ariaLabel: 'Align Center' },
+          { id: 'right', icon: h('span', null, 'R'), ariaLabel: 'Align Right' },
+        ],
+      }),
+    );
+    expect(segmentedNullHtml).toContain('data-size="xs"');
+    expect(segmentedNullHtml).toContain('data-icon-only=""');
+    expect(segmentedNullHtml).toContain('aria-label="Align Left"');
+    expect(segmentedNullHtml).not.toContain('data-mason-control="xs"');
+    expect(segmentedNullHtml).not.toContain('mason-segmented-thumb');
+
+    // #10 Tabs compact size="sm" + scrollable + endContent trailing slot
+    const tabsCompactHtml = renderToStaticMarkup(
+      h(
+        Tabs,
+        { size: 'sm', defaultSelectedKey: 'sheet-1' },
+        h(
+          TabList,
+          {
+            'aria-label': 'Worksheets',
+            scrollable: true,
+            endContent: h(Button, { size: 'sm', variant: 'ghost' }, '+ Sheet'),
+          },
+          h(Tab, { id: 'sheet-1' }, 'Sheet 1'),
+          h(Tab, { id: 'sheet-2' }, 'Sheet 2'),
+        ),
+        h(TabPanel, { id: 'sheet-1' }, 'Grid 1'),
+        h(TabPanel, { id: 'sheet-2' }, 'Grid 2'),
+      ),
+    );
+    expect(tabsCompactHtml).toContain('data-size="sm"');
+    expect(tabsCompactHtml).toContain('data-slot="tab-bar"');
+    expect(tabsCompactHtml).toContain('data-scrollable=""');
+    expect(tabsCompactHtml).toContain('data-slot="end-content"');
+    expect(tabsCompactHtml).toContain('+ Sheet');
+    expect(tabsCompactHtml).toContain('h-[30px]');
   });
 });

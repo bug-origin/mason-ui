@@ -32,7 +32,7 @@
 6. **通用 `data-slot` 契约、`classNames` 槽位定制与 Open-Code `registry.json`**：
    - 内置基于 `tailwind-merge` 扩展的 `cn()`、`slotClass()`、`createVariants()` 与 `createSlotVariants()`。
    - 所有复杂组件暴露语义化 `data-slot="..."` 属性与强类型 `classNames={{ trigger, popover, item, ... }}` 精细覆写接口。
-   - 支持 `@mason-ui/react/core`、`/button`、`/surface`、`/layout`、`/field`、`/collections`、`/dates`、`/overlays`、`/controls`、`/feedback`、`/navigation`、`/workbench` 子路径导入及 `@mason-ui/react/registry.json` Open-Code 清单。
+   - 支持 `@mason-ui/react/core`、`/provider`、`/button`、`/surface`、`/layout`、`/field`、`/collections`、`/dates`、`/overlays`、`/controls`、`/feedback`、`/navigation`、`/toolbar`、`/workbench` 子路径导入及 `@mason-ui/react/registry.json` Open-Code 清单。
 
 ## 统一度量衡与凹凸物理规范（Design Grammar）
 
@@ -172,8 +172,9 @@ export function CustomControls() {
 | `@mason-ui/react/layout` | `Stack`、`VStack`、`HStack`、`Cluster`、`Spacer`、`Container`、`Grid`、`GridItem`、`PageHeader`、`Section`、`Panel`、`PanelHeader`、`PanelBody`、`PanelFooter`、`ScrollArea`、`SplitPane` |
 | `@mason-ui/react/field` | `Field`、`Input`、`TextArea`、`TextField`、`Label`、`SelectField`、`Select`（组合原语）、`NativeSelect`、`SearchField`、`ComboBox` |
 | `@mason-ui/react/controls` | `Switch`、`Checkbox`、`CheckboxGroup`、`RadioGroup`、`Radio`、`Slider`、`NumberField`、`ToggleButton`、`ToggleButtonGroup`、`HoldButton`、`StoneKnob`、`StoneMeter`、`ThemeToggle`、`ThemeModeSelector`、`StoneFinishSelector`、`useStoneAudio` |
-| `@mason-ui/react/navigation` | `Tabs`、`TabList`、`Tab`、`TabPanel`、`SegmentedControl`、`RailNav`、`Accordion`、`Breadcrumbs`、`Pagination`、`Divider` |
-| `@mason-ui/react/feedback` | `Alert`、`Badge`、`StatusBeacon`、`TagGroup`、`ProgressBar`、`ProgressCircle`、`Spinner`、`Skeleton`、`Avatar`、`AvatarGroup`、`Kbd`、`Shortcut`、`EmptyState`、`toast`、`createToastStore`、`MasonToaster` |
+| `@mason-ui/react/navigation` | `Tabs`、`TabList`、`Tab`、`TabPanel`、`SegmentedControl`、`RailNav`、`Toolbar`、`ToolbarGroup`、`ToolbarButton`、`ToolbarSeparator`、`StepDots`、`Stepper`、`Accordion`、`Breadcrumbs`、`Pagination`、`Divider` |
+| `@mason-ui/react/toolbar` | `Toolbar`、`ToolbarGroup`、`ToolbarButton`、`ToolbarSeparator`（独立轻量编辑器工具栏入口） |
+| `@mason-ui/react/feedback` | `Alert`、`Badge`、`StatusBeacon`、`TagGroup`、`ProgressBar`、`ProgressCircle`、`StepDots`、`Stepper`、`Spinner`、`Skeleton`、`Avatar`、`AvatarGroup`、`Kbd`、`Shortcut`、`EmptyState`、`toast`、`createToastStore`、`MasonToaster` |
 | `@mason-ui/react/overlays` | `Dialog`、`DialogHeader`、`DialogBody`、`DialogFooter`、`Drawer`、`Popover`、`DropdownMenu`、`Menu`（组合原语）、`Tooltip` |
 | `@mason-ui/react/collections` | `ListBox`、`Table` |
 | `@mason-ui/react/dates` | `Calendar`、`RangeCalendar`、`DateField`、`TimeField`、`DatePicker`、`DateRangePicker` |

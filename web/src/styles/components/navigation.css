@@ -144,19 +144,74 @@
     outline-offset: 1px;
   }
 
+  /* --- Toolbar Interactive States --- */
+  .mason-toolbar-btn {
+    color: var(--mason-muted);
+    transition:
+      color var(--mason-dur-enter) var(--mason-ease-out),
+      background-color 140ms var(--mason-ease-out);
+  }
+
+  .mason-toolbar-btn svg {
+    flex-shrink: 0;
+    stroke-width: 1.75;
+  }
+
+  .mason-toolbar-label {
+    transition: transform 110ms var(--mason-ease-out);
+  }
+
+  .mason-toolbar-btn.is-active,
+  .mason-toolbar-btn[data-active] {
+    color: var(--mason-rail-active-ink);
+  }
+
+  .mason-toolbar-btn:not([data-disabled]):active .mason-toolbar-label,
+  .mason-toolbar-btn[data-pressed]:not([data-disabled]) .mason-toolbar-label {
+    transform: scale(0.95);
+  }
+
+  .mason-toolbar-btn[data-focus-visible],
+  .mason-toolbar-btn:focus-visible {
+    outline: 2px solid var(--mason-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .mason-toolbar-btn[data-disabled],
+  .mason-toolbar-btn:disabled {
+    opacity: var(--mason-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* --- StepDots Interactive Hover --- */
+  .mason-step-dots-trigger:not(:disabled):active .mason-step-dot {
+    transform: scale(0.9);
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .mason-segmented:hover,
     .mason-segmented[data-mason-light='hover'],
     .mason-tabs--pill .mason-tab-list:hover,
     .mason-tabs--pill .mason-tab-list[data-mason-light='hover'],
     .mason-pagination:hover,
-    .mason-pagination[data-mason-light='hover'] {
+    .mason-pagination[data-mason-light='hover'],
+    .mason-toolbar-group.mason-carved:hover,
+    .mason-toolbar-group.mason-carved[data-mason-light='hover'],
+    .mason-step-dots:hover,
+    .mason-step-dots[data-mason-light='hover'] {
       --mason-rim-power: 100%;
     }
     .mason-segmented-item:not(.is-active):not(:disabled):hover,
     .mason-page-btn:not(.is-active):not(:disabled):hover,
-    .mason-tab:not([data-selected]):not([data-disabled]):hover {
+    .mason-tab:not([data-selected]):not([data-disabled]):hover,
+    .mason-toolbar-btn:not(.is-active):not([data-disabled]):hover {
       color: var(--mason-ink);
+    }
+    .mason-toolbar-btn:not(.is-active):not([data-disabled]):hover {
+      background: var(--mason-hover-bg);
+    }
+    .mason-step-dots-trigger:not(:disabled):hover .mason-step-dot--upcoming {
+      background: color-mix(in srgb, var(--mason-muted) 72%, transparent);
     }
     .mason-page-nav:first-child:not(:disabled):hover svg {
       transform: translateX(-1.5px);

@@ -200,6 +200,7 @@ export {
   SegmentedControl,
   type SegmentedControlProps,
   type SegmentedControlSlot,
+  type SegmentedControlSize,
   type SegmentedOption,
 } from './components/SegmentedControl';
 export {
@@ -208,6 +209,27 @@ export {
   type RailNavItem,
   type RailNavSlot,
 } from './components/RailNav';
+export {
+  Toolbar,
+  ToolbarGroup,
+  ToolbarButton,
+  ToolbarSeparator,
+  type ToolbarProps,
+  type ToolbarGroupProps,
+  type ToolbarButtonProps,
+  type ToolbarSeparatorProps,
+  type ToolbarSize,
+  type ToolbarOrientation,
+  type ToolbarButtonSlot,
+} from './components/Toolbar';
+export {
+  StepDots,
+  Stepper,
+  type StepDotsProps,
+  type StepDotItem,
+  type StepDotsSize,
+  type StepDotsSlot,
+} from './components/StepDots';
 
 export {
   Tabs,
@@ -220,6 +242,7 @@ export {
   type TabProps,
   type TabPanelProps,
   type MasonTabsVariant,
+  type MasonTabsSize,
 } from './components/Tabs';
 
 export {
@@ -403,7 +426,13 @@ export * from './entries/collections';
 export { SearchField, type SearchFieldProps, type SearchFieldSlot } from './components/SearchField';
 export { ComboBox, type ComboBoxProps, type ComboBoxSlot } from './components/ComboBox';
 export { CheckboxGroup, type CheckboxGroupProps, type CheckboxGroupSlot } from './components/CheckboxGroup';
-export { ToggleButton, ToggleButtonGroup, type ToggleButtonProps, type ToggleButtonGroupProps } from './components/ToggleButton';
+export {
+  ToggleButton,
+  ToggleButtonGroup,
+  type ToggleButtonProps,
+  type ToggleButtonGroupProps,
+  type ToggleButtonSize,
+} from './components/ToggleButton';
 export { AvatarGroup, type AvatarGroupMember, type AvatarGroupProps, type AvatarGroupSlot } from './components/AvatarGroup';
 export { ProgressCircle, type ProgressCircleProps, type ProgressCircleSlot } from './components/ProgressCircle';
 

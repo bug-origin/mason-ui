@@ -63,7 +63,7 @@ function RailNavInner<T extends string = string>(
       aria-label={ariaLabel}
       data-slot="rail-nav"
       data-orientation={orientation}
-      data-mason-control={size}
+      data-size={size}
       className={cn(
         'mason-rail-nav flex gap-1',
         orientation === 'vertical' ? 'flex-col' : 'flex-row items-center',
@@ -81,11 +81,12 @@ function RailNavInner<T extends string = string>(
             aria-current={active ? 'page' : undefined}
             aria-label={item.ariaLabel}
             data-slot="item"
+            data-mason-control={size}
             data-active={active ? '' : undefined}
             onClick={() => onChange(item.id)}
             className={cn(
-              'mason-rail-nav-item relative inline-flex items-center border-0 bg-transparent font-mason-sans text-start cursor-pointer select-none outline-none focus-visible:mason-focus-ring transition-colors duration-150',
-              orientation === 'vertical' ? 'w-full' : 'shrink-0',
+              'mason-rail-nav-item relative inline-flex shrink-0 items-center border-0 bg-transparent font-mason-sans text-start cursor-pointer select-none outline-none focus-visible:mason-focus-ring transition-colors duration-150',
+              orientation === 'vertical' && 'w-full',
               itemSizeClass,
               active
                 ? 'is-active font-semibold text-mason-rail-active-ink'

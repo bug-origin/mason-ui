@@ -27,6 +27,7 @@ export default defineConfig({
         controls: resolve(root, 'src/entries/controls.ts'),
         feedback: resolve(root, 'src/entries/feedback.ts'),
         navigation: resolve(root, 'src/entries/navigation.ts'),
+        toolbar: resolve(root, 'src/entries/toolbar.ts'),
         workbench: resolve(root, 'src/workbench/index.ts'),
         theme: resolve(root, 'src/theme.ts'),
         motion: resolve(root, 'src/motion.ts'),

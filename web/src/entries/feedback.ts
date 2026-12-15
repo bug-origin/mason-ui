@@ -30,6 +30,14 @@ export {
 export { Skeleton, type SkeletonProps } from '../components/Skeleton';
 export { ProgressCircle, type ProgressCircleProps, type ProgressCircleSlot } from '../components/ProgressCircle';
 export {
+  StepDots,
+  Stepper,
+  type StepDotsProps,
+  type StepDotItem,
+  type StepDotsSize,
+  type StepDotsSlot,
+} from '../components/StepDots';
+export {
   Avatar,
   avatarToneIndex,
   type AvatarProps,

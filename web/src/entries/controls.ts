@@ -1,7 +1,13 @@
 export { Switch, type SwitchProps, type SwitchSlot } from '../components/Switch';
 export { Checkbox, type CheckboxProps, type CheckboxSlot } from '../components/Checkbox';
 export { CheckboxGroup, type CheckboxGroupProps, type CheckboxGroupSlot } from '../components/CheckboxGroup';
-export { ToggleButton, ToggleButtonGroup, type ToggleButtonProps, type ToggleButtonGroupProps } from '../components/ToggleButton';
+export {
+  ToggleButton,
+  ToggleButtonGroup,
+  type ToggleButtonProps,
+  type ToggleButtonGroupProps,
+  type ToggleButtonSize,
+} from '../components/ToggleButton';
 export {
   RadioGroup,
   Radio,

@@ -50,6 +50,7 @@
     "./controls": "./src/entries/controls.ts",
     "./feedback": "./src/entries/feedback.ts",
     "./navigation": "./src/entries/navigation.ts",
+    "./toolbar": "./src/entries/toolbar.ts",
     "./workbench": "./src/workbench/index.ts",
     "./theme": "./src/theme.ts",
     "./motion": "./src/motion.ts",
@@ -121,6 +122,10 @@
       "./navigation": {
         "types": "./dist/entries/navigation.d.ts",
         "import": "./dist/navigation.js"
+      },
+      "./toolbar": {
+        "types": "./dist/entries/toolbar.d.ts",
+        "import": "./dist/toolbar.js"
       },
       "./workbench": {
         "types": "./dist/workbench/index.d.ts",
